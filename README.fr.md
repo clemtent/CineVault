@@ -15,6 +15,7 @@
 
 <p align="center">
   <a href="https://lenavireclem.com/v3/#/invitation?code=qkzXDREU"><img alt="Rejoindre la communauté" src="https://img.shields.io/badge/communaut%C3%A9-lenavireclem.com-E8B84B"></a>
+  <a href="https://www.paypal.com/pools/c/9vuvMHnvOQ"><img alt="Faire un don" src="https://img.shields.io/badge/don-PayPal-E8B84B"></a>
   <a href="LICENSE"><img alt="Licence GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-E8B84B"></a>
   <img alt="Windows, Android, Android TV, Web" src="https://img.shields.io/badge/fonctionne%20sur-Windows%20%C2%B7%20Android%20%C2%B7%20Android%20TV%20%C2%B7%20Web-555">
 </p>
@@ -227,9 +228,10 @@ Les autres composants et services tiers (FFmpeg, yt-dlp, iptv-org, guides TV…)
 
 ## Soutenir le projet
 
-CinéVault est gratuit et le restera. Les dons volontaires sont les bienvenus ; les liens arrivent
-bientôt. Tu peux aussi aider sans argent : parles-en autour de toi, signale les bogues et propose des
-idées dans les [issues](../../issues). Nouvelles et discussions : **[CinéVault sur Le Navire](https://lenavireclem.com/v3/#/invitation?code=qkzXDREU)**.
+CinéVault est gratuit et le restera. Les dons volontaires sont les bienvenus :
+**[collecte PayPal](https://www.paypal.com/pools/c/9vuvMHnvOQ)**, ouverte jusqu'en janvier 2027. Tu
+peux aussi aider sans argent : parles-en autour de toi, signale les bogues et propose des idées dans
+les [issues](../../issues). Nouvelles et discussions : **[CinéVault sur Le Navire](https://lenavireclem.com/v3/#/invitation?code=qkzXDREU)**.
 
 ## Contribuer
 
