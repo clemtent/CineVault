@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../api.dart';
 import '../app_state.dart';
 import '../design/cv_sections.dart';
@@ -194,6 +195,37 @@ class _SettingsScreenState extends State<SettingsScreen> {
     } finally {
       if (mounted) setState(() => _musicScanning = false);
     }
+  }
+
+  // ── Communauté ───────────────────────────────────────────────────────────────
+  static const _communityUrl = 'https://lenavireclem.com/v3/#/invitation?code=qkzXDREU';
+
+  Future<void> _openCommunity(bool isTv) async {
+    // Une télé n'a souvent aucun navigateur : on affiche l'adresse à recopier.
+    if (!isTv) {
+      try {
+        if (await launchUrl(Uri.parse(_communityUrl), mode: LaunchMode.externalApplication)) return;
+      } catch (_) {}
+    }
+    if (!mounted) return;
+    await CvSheet.show<void>(
+      context,
+      title: tr('Communauté CinéVault'),
+      builder: (ctx) {
+        final f = CvTokens.of(ctx).format;
+        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+          Text(tr('Ouvre cette adresse sur ton téléphone ou ton ordinateur (les majuscules comptent) :'),
+              style: CvType.bodySm(f).copyWith(color: CvColors.text2)),
+          const SizedBox(height: CvSpace.s3),
+          const SelectableText(_communityUrl),
+          const SizedBox(height: CvSpace.s5),
+          Align(
+            alignment: Alignment.centerRight,
+            child: CvButton.ghost(label: tr('Fermer'), onPressed: () => Navigator.of(ctx).pop()),
+          ),
+        ]);
+      },
+    );
   }
 
   // ── Adresses du serveur ──────────────────────────────────────────────────────
@@ -580,6 +612,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onTap: _changeServer,
           ),
           CvSettingTile(icon: Icons.info_outline_rounded, title: 'Version', value: kAppVersion),
+          CvSettingTile(
+            icon: Icons.forum_outlined,
+            title: tr('Communauté CinéVault'),
+            subtitle: tr('Entraide, idées et nouveautés sur Le Navire.'),
+            onTap: () => _openCommunity(f.isTv),
+          ),
         ]),
         const SizedBox(height: CvSpace.s6),
         Center(

@@ -719,4 +719,7 @@ window.cvI18n && cvI18n.add({
   'Ajouter à ma file': 'Add to my queue',
   'Musique du film': 'Movie soundtrack',
   'Musique de la série': 'Show soundtrack',
+  'Communauté CinéVault': 'CinéVault community',
+  'Entraide, idées et nouveautés sur Le Navire.': 'Help, ideas and news on Le Navire.',
+  'Rejoindre': 'Join',
 });

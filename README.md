@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://lenavireclem.com"><img alt="Join the community" src="https://img.shields.io/badge/community-lenavireclem.com-E8B84B"></a>
+  <a href="https://lenavireclem.com/v3/#/invitation?code=qkzXDREU"><img alt="Join the community" src="https://img.shields.io/badge/community-lenavireclem.com-E8B84B"></a>
   <a href="LICENSE"><img alt="GPL-3.0 licence" src="https://img.shields.io/badge/licence-GPL--3.0-E8B84B"></a>
   <img alt="Windows, Android, Android TV, Web" src="https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20Android%20%C2%B7%20Android%20TV%20%C2%B7%20Web-555">
 </p>
@@ -226,7 +226,7 @@ Other third-party components and services (FFmpeg, yt-dlp, iptv-org, TV guides�
 
 CinéVault is free and will stay free. Voluntary donations are welcome; donation links are coming
 soon. You can also help for free: tell people about it, report bugs and suggest ideas in the
-[issues](../../issues). News and discussion: **https://lenavireclem.com**.
+[issues](../../issues). News and discussion: **[CinéVault on Le Navire](https://lenavireclem.com/v3/#/invitation?code=qkzXDREU)**.
 
 ## Contributing
 

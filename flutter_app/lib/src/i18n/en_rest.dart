@@ -269,4 +269,7 @@ const Map<String, String> cvEnRest = {
   'Continuer': 'Continue',
   'Lecture : {title}': 'Play: {title}',
   'Aucun titre de ta musique ne correspond à cette saga.': 'Nothing in your music matches this saga.',
+  'Communauté CinéVault': 'CinéVault community',
+  'Entraide, idées et nouveautés sur Le Navire.': 'Help, ideas and news on Le Navire.',
+  'Ouvre cette adresse sur ton téléphone ou ton ordinateur (les majuscules comptent) :': 'Open this address on your phone or computer (it is case-sensitive):',
 };
