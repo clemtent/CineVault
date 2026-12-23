@@ -22,13 +22,17 @@ demander à ton routeur d'ouvrir le port (UPnP) et affiche ton adresse publique.
 rediriger toi-même le port TCP `5174` vers le PC serveur dans ton routeur.
 
 > ⚠️ Sache ce que ça veut dire :
-> - **Quiconque trouve l'adresse peut créer un compte** et regarder tes films, séries et musique
->   (voir [Comptes](comptes.md)).
+> - Ta page de connexion est visible de tout Internet. Par défaut, on ne peut pas y créer de compte
+>   de l'extérieur : garde ce réglage (voir [Comptes](comptes.md#qui-peut-créer-un-compte)).
 > - La connexion est en **HTTP** simple : les mots de passe ne sont pas chiffrés en route.
 >
-> Si tu le fais quand même, mets un **relais HTTPS** (Caddy, Nginx, un service de tunnel…) devant
-> le serveur, limite qui peut le joindre et prends un mot de passe long que tu n'utilises nulle
-> part ailleurs.
+> Si tu le fais quand même, limite qui peut joindre le serveur et prends un mot de passe long que tu
+> n'utilises nulle part ailleurs.
+
+> 🚫 **Ne mets pas un relais installé chez toi (Caddy, Nginx…) devant le serveur.** Il croirait que
+> tout le monde est à la maison : les vidéos s'ouvriraient sans connexion et, avec le réglage par
+> défaut, n'importe qui pourrait créer un compte. Pour avoir du HTTPS, utilise Tailscale ou un tunnel
+> Cloudflare, que le serveur reconnaît comme « à distance ».
 
 Pour arrêter : enlève la redirection dans ton routeur.
 

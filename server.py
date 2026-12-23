@@ -13838,12 +13838,32 @@ def _record_auth_connection(status, method, user=None, *, name=''):
         pass
 
 
+def _signup_refusal(udb):
+    """Réglage « Qui peut créer un compte » appliqué à la requête en cours."""
+    from app.core import signup_policy
+
+    return signup_policy.refusal(udb, remote=_is_remote_request(),
+                                 origin=request.headers.get('Origin'), host=request.host)
+
+
+@app.route("/api/auth/signup")
+def api_auth_signup():
+    """Dit à l'écran de connexion s'il peut offrir « Créer un compte » ici."""
+    refused = _signup_refusal(get_user_db())
+    if refused:
+        return jsonify({"ok": True, "allowed": False, "code": refused[0], "reason": refused[1]})
+    return jsonify({"ok": True, "allowed": True})
+
+
 @app.route("/api/auth/register", methods=["POST"])
 def api_auth_register():
     from app.core.userdb import OwnerSetupRequired
 
     d    = request.get_json(force=True) or {}
     udb  = get_user_db()
+    refused = _signup_refusal(udb)
+    if refused:
+        return jsonify({"ok": False, "code": refused[0], "error": refused[1]}), 403
     try:
         user  = udb.create_user(
             d.get("username", "").strip(),

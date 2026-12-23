@@ -96,7 +96,7 @@ const App = {
       <img class="logo" src="img/cinevault-logo.png" alt="CinéVault">
       <h1>Serveur de la maison</h1>
       ${err ? `<div class="auth-err">${esc(err)}</div>` : ""}
-      <div class="field"><label>Adresse publique — IP et port, ou URL https complète (une IP seule utilise le port 5174)</label><input class="input" id="cpub" value="${esc(st.public_url || "")}" placeholder="203.0.113.45:5174"></div>
+      <div class="field"><label>Adresse publique — IP et port, ou URL https complète (une IP seule utilise le port 5174)</label><input class="input" id="cpub" value="${esc(st.public_url || "")}" placeholder="198.51.100.45:5174"></div>
       <div class="field"><label>Adresse locale (facultatif, réseau de la maison)</label><input class="input" id="cloc" value="${esc(st.local_url || "")}" placeholder="192.168.1.50:5174"></div>
       <button class="btn btn-gold" type="submit">Enregistrer et se connecter</button>
       <button class="btn" type="button" id="cretry">Réessayer</button>

@@ -25,6 +25,10 @@ mode. Converting 4K needs a recent processor or graphics card.
 
 **No sound or wrong language.** Choose the audio track in the player settings.
 
+**You cannot create an account from the login screen.** By default this only works from the home
+network (a Tailscale connection counts as remote). Ask for an invitation link, or change the
+setting: see [Accounts](accounts.md#who-can-create-an-account).
+
 **"Create the administrator account first".** Open the console on the server PC and finish the
 first-run assistant.
 

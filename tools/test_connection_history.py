@@ -34,12 +34,14 @@ class _TestGeo:
 def _flask_auth(history, db):
     server_path = Path(__file__).resolve().parents[1] / 'server.py'
     tree = ast.parse(server_path.read_text(encoding='utf-8'))
-    names = {'_ip_obj', '_client_ip', '_record_auth_connection', 'api_auth_login', 'api_auth_register'}
+    names = {'_ip_obj', '_client_ip', '_record_auth_connection', 'api_auth_login', '_signup_refusal',
+             'api_auth_register'}
     nodes = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in names]
     app = Flask(__name__)
     ctx = {'app': app, 'request': request, 'jsonify': jsonify,
            'get_user_db': lambda: db, '_set_token_cookie': lambda resp, token: resp,
            '_user_payload': lambda user: user, '_libraries_for': lambda user: [],
+           '_is_remote_request': lambda: False,
            '_ipaddress': ipaddress, '_connection_history': history}
     exec(compile(ast.Module(body=nodes, type_ignores=[]), 'auth-fixture', 'exec'), ctx)
     return app, ctx

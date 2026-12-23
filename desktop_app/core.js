@@ -79,7 +79,7 @@ function normalizeAddress(input, { optional = false } = {}) {
   const hasScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(raw);
   let url;
   try { url = new URL(hasScheme ? raw : 'http://' + raw); }
-  catch (_) { throw new Error('Adresse invalide. Exemple : 203.0.113.45:5174 ou https://mon-serveur.fr'); }
+  catch (_) { throw new Error('Adresse invalide. Exemple : 198.51.100.45:5174 ou https://mon-serveur.fr'); }
   if (!['http:', 'https:'].includes(url.protocol) || !url.hostname || url.username || url.password || url.search || url.hash) {
     throw new Error('Utilise une adresse HTTP ou HTTPS sans mot de passe ni paramètres.');
   }

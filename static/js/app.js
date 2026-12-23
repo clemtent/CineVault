@@ -13765,6 +13765,17 @@ function _updateUserAvatar() {
   }
 }
 
+/* Le propriétaire peut réserver la création de comptes à la maison ou aux invités :
+   on le dit avant que la personne remplisse le formulaire (le serveur refuse aussi). */
+async function _checkSignupAllowed() {
+  const form = $("auth-register-form"), note = $("reg-closed");
+  if (!form || !note) return;
+  const info = await API.authSignup().catch(() => null);   // serveur ancien : formulaire normal
+  const closed = info?.allowed === false;
+  note.textContent = closed ? info.reason : "";
+  form.classList.toggle("closed", closed);
+}
+
 function _initAuthUI() {
   /* Tab switching */
   document.querySelectorAll(".auth-tab").forEach(btn => {
@@ -13774,6 +13785,7 @@ function _initAuthUI() {
       const tab = btn.dataset.tab;
       $("auth-login-form").classList.toggle("hidden", tab !== "login");
       $("auth-register-form").classList.toggle("hidden", tab !== "register");
+      if (tab === "register") _checkSignupAllowed();
     });
   });
 

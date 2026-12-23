@@ -383,6 +383,7 @@ const API = {
         : tr("Impossible de joindre le serveur. Vérifie ta connexion et réessaie.")};
     } finally { clearTimeout(timeout); }
   },
+  authSignup()         { return this.get("/api/auth/signup"); },
   authRegister(data)   { return this._authSubmit("/api/auth/register", data); },
   authLogin(data)      { return this._authSubmit("/api/auth/login", data); },
   authLogout()         { return this.post("/api/auth/logout", {}); },

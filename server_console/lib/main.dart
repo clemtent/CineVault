@@ -23,6 +23,7 @@ import 'regie_theme.dart';
 import 'community.dart';
 import 'tmdb_settings.dart';
 import 'server_runtime_settings.dart';
+import 'signup_policy_settings.dart';
 import 'telemetry_views.dart';
 import 'ui_kit.dart';
 
@@ -1927,6 +1928,7 @@ class _ConsoleShellState extends State<ConsoleShell>
         ),
       ],
       ServerSettingsSection.household => [
+        SignupPolicySettings(controller: c),
         HouseholdSettings(
           key: _householdSettings,
           controller: c,

@@ -12,12 +12,27 @@ settings.
 - **With an invitation link** (console → Household and invitations): pick an expiry and the allowed
   libraries, then send the link. Set the public address of your server first, or the link only
   works at home.
-- **From the login screen**: "Create an account".
+- **From the login screen**: "Create an account". By default this only works from your home network.
 
-> ⚠️ **Anyone who can reach your server can create an account** from the login screen, and a new
-> account can see your movies, shows, music and YouTube videos (not the private "Other" library).
-> At home this is usually what you want. Before opening your server to the Internet, read
-> [Remote access](remote-access.md).
+## Who can create an account
+
+In the console: **Settings → Household and access → Who can create an account**.
+
+| Choice | What the login screen allows |
+|---|---|
+| **Home network only** (default) | A device at home can create an account. From outside, an invitation is needed. |
+| **By invitation only** | Nobody signs up on their own, even at home. |
+| **Open to everyone** | Anyone who can reach the server can create an account. |
+
+Invitation links and the accounts you create in the console work with all three choices.
+A new account can see your movies, shows, music and YouTube videos (not the private "Other"
+library).
+
+"Home" means a local network address, as the server sees it:
+
+- a connection through **Tailscale** (`100.x.y.z`) or a **Cloudflare tunnel** counts as **remote**;
+- behind a **reverse proxy installed at home** (Caddy, Nginx…), everyone appears to be at home.
+  Read [Remote access](remote-access.md) before adding one.
 
 ## Who sees what
 

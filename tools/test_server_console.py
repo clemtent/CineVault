@@ -464,9 +464,10 @@ class ConsoleTest(unittest.TestCase):
             # Vérifie les fonctions du vrai serveur sans l'importer ni démarrer ses services.
             tree = ast.parse((Path(__file__).resolve().parents[1] / 'server.py').read_text(encoding='utf-8'))
             functions = [node for node in tree.body if isinstance(node, ast.FunctionDef)
-                         and node.name in {'_is_admin', 'api_auth_register'}]
+                         and node.name in {'_is_admin', '_signup_refusal', 'api_auth_register'}]
             app = Flask(__name__)
             scope = {'app': app, 'get_user_db': lambda: db, 'request': request,
+                     '_is_remote_request': lambda: False,
                      'jsonify': jsonify, '_set_token_cookie': lambda response, token: response,
                      '_record_auth_connection': lambda *args: None}
             exec(compile(ast.Module(body=functions, type_ignores=[]), 'auth-fixture', 'exec'), scope)

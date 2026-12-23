@@ -67,6 +67,13 @@ EN: dict[str, str] = {
     "Titre manquant.": "Missing title.",
     "Suggestion vide.": "Empty suggestion.",
     "Sauvegarde temporairement occupée ; réessaie dans un instant.": "Saving is busy right now; try again in a moment.",
+    "La création de comptes est réservée au réseau de la maison. Demande une invitation au propriétaire du serveur.":
+        "Accounts can only be created on the home network. Ask the server owner for an invitation.",
+    "La création de comptes se fait seulement sur invitation. Demande un lien d’invitation au propriétaire du serveur.":
+        "Accounts are by invitation only. Ask the server owner for an invitation link.",
+    "Crée ton compte à partir de la page de ton serveur CinéVault, avec son adresse sur le réseau de la maison.":
+        "Create your account from your CinéVault server's own page, using its home network address.",
+    "Ce choix n’est pas reconnu.": "This choice isn't recognized.",
     "Le service des comptes est indisponible.": "The account service is unavailable.",
     "Le service des comptes est momentanément indisponible.": "The account service is temporarily unavailable.",
     "Les accès aux bibliothèques sont invalides.": "The library access settings are invalid.",
@@ -771,6 +778,7 @@ EN: dict[str, str] = {
     "Compte membre supprimé": "Member account deleted",
     "Invitation créée": "Invitation created",
     "Invitation révoquée": "Invitation revoked",
+    "Réglage de création de comptes modifié": "Account sign-up setting changed",
     "Correspondance corrigée": "Match corrected",
     "Journal d’activité initialisé": "Activity log started",
     "Lecture arrêtée": "Playback stopped",

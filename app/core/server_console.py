@@ -224,6 +224,7 @@ class Console:
                      'library_management_supported': True,
                      'restart_supported': True, 'accounts_supported': self.management.accounts_supported,
                      'invitations_supported': self.management.accounts_supported,
+                     'signup_policy_supported': self.management.accounts_supported,
                      'avatar_upload_supported': self.management.avatar_upload_supported,
                      'journal_supported': True,
                      'connections_supported': self.state.get('_connection_history') is not None}
@@ -380,6 +381,7 @@ class Console:
                         self.reply(200, file)
                 elif self.path == '/accounts': self.account_response(200, console.management.accounts)
                 elif self.path == '/invitations': self.account_response(200, console.management.invitations)
+                elif self.path == '/signup-policy': self.account_response(200, console.management.signup_settings)
                 elif urlsplit(self.path).path == '/browse':
                     try:
                         parameters=parse_qs(urlsplit(self.path).query)
@@ -510,6 +512,9 @@ class Console:
                         return self.account_response(201, console.management.create_invitation, data, event='Invitation créée')
                     elif self.path == '/invitations/revoke':
                         return self.account_response(200, console.management.revoke_invitation, data, event='Invitation révoquée')
+                    elif self.path == '/signup-policy':
+                        return self.account_response(200, console.management.update_signup_settings, data,
+                                                     event='Réglage de création de comptes modifié')
                     elif self.path == '/scan': console.management.scan(data.get('kind','all'))
                     elif self.path in ('/match/apply', '/schedule', '/schedule/run', '/remote/test', '/remote/upnp'):
                         try:

@@ -8,7 +8,7 @@ const core = require('../core');
 const defaults = require('../defaults.json');
 const page = '<html><title>CinéVault</title><main id="views-wrap"></main></html>';
 // Deux adresses d'essai : les tests ne dépendent pas des adresses livrées dans defaults.json.
-const home = { publicUrl: 'http://203.0.113.45:5174', localUrl: 'http://192.168.1.161:5174' };
+const home = { publicUrl: 'http://198.51.100.45:5174', localUrl: 'http://192.168.1.161:5174' };
 
 test('official TV launcher accepts fixed broadcaster IDs, never arbitrary URLs or commands', () => {
   assert.equal(new URL(core.officialTvTarget('telequebec')).hostname, 'players.brightcove.net');
@@ -20,7 +20,7 @@ test('official TV launcher accepts fixed broadcaster IDs, never arbitrary URLs o
 });
 
 test('IP, port, HTTPS and IPv6 addresses normalize without guessing an HTTPS port', () => {
-  assert.equal(core.normalizeAddress(' 203.0.113.45 '), 'http://203.0.113.45:5174');
+  assert.equal(core.normalizeAddress(' 198.51.100.45 '), 'http://198.51.100.45:5174');
   assert.equal(core.normalizeAddress('192.168.1.161:9000/'), 'http://192.168.1.161:9000');
   assert.equal(core.normalizeAddress('https://cinevault.example/'), 'https://cinevault.example');
   assert.equal(core.normalizeAddress('[2001:db8::1]'), 'http://[2001:db8::1]:5174');
@@ -43,13 +43,13 @@ test('settings survive a restart, and an invalid save leaves the saved address i
   assert.deepEqual(core.readSettings(file, defaults), defaults);
 });
 test('a changed public IP is learned, while a chosen domain and private reports are preserved', () => {
-  const learned = core.learnPublicAddress(home, { ok: true, public_ip: '203.0.113.99', port: 5174 });
-  assert.equal(learned.publicUrl, 'http://203.0.113.99:5174');
+  const learned = core.learnPublicAddress(home, { ok: true, public_ip: '198.51.100.99', port: 5174 });
+  assert.equal(learned.publicUrl, 'http://198.51.100.99:5174');
   for (const ip of ['127.0.0.1', '192.168.1.1', '10.0.0.1', '224.0.0.1', '100.64.0.1']) {
     assert.equal(core.learnPublicAddress(home, { ok: true, public_ip: ip, port: 5174 }), home);
   }
   const domain = { publicUrl: 'https://cinevault.example', localUrl: '' };
-  assert.equal(core.learnPublicAddress(domain, { ok: true, public_ip: '203.0.113.99', port: 5174 }), domain);
+  assert.equal(core.learnPublicAddress(domain, { ok: true, public_ip: '198.51.100.99', port: 5174 }), domain);
 });
 test('a server is validated by CineVault identity, not merely by an HTTP 200', async () => {
   const good = await core.probeAddress('http://example.com', async () => new Response(page));

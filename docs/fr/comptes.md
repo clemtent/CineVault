@@ -12,12 +12,29 @@ réglages.
 - **Avec un lien d'invitation** (console → Foyer et invitations) : choisis une échéance et les
   bibliothèques permises, puis envoie le lien. Configure d'abord l'adresse publique de ton serveur,
   sinon le lien ne marche qu'à la maison.
-- **Depuis l'écran de connexion** : « Créer un compte ».
+- **Depuis l'écran de connexion** : « Créer un compte ». Par défaut, ça marche seulement depuis le
+  réseau de la maison.
 
-> ⚠️ **Toute personne qui peut joindre ton serveur peut créer un compte** depuis l'écran de
-> connexion, et un nouveau compte voit tes films, séries, musique et vidéos YouTube (pas la
-> bibliothèque privée « Autre »). À la maison c'est généralement ce qu'on veut. Avant d'ouvrir ton
-> serveur sur Internet, lis [Accès à distance](acces-distant.md).
+## Qui peut créer un compte
+
+Dans la console : **Paramètres → Foyer et accès → Qui peut créer un compte**.
+
+| Choix | Ce que permet l'écran de connexion |
+|---|---|
+| **Réseau de la maison seulement** (par défaut) | Un appareil chez toi peut créer un compte. De l'extérieur, il faut une invitation. |
+| **Sur invitation seulement** | Personne ne s'inscrit seul, même à la maison. |
+| **Ouvert à tous** | Quiconque peut joindre le serveur peut créer un compte. |
+
+Les liens d'invitation et les comptes que tu crées dans la console marchent avec les trois choix.
+Un nouveau compte voit tes films, séries, musique et vidéos YouTube (pas la bibliothèque privée
+« Autre »).
+
+« La maison » veut dire ici une adresse de réseau local, vue par le serveur :
+
+- une connexion par **Tailscale** (`100.x.y.z`) ou par un **tunnel Cloudflare** compte comme **à
+  distance** ;
+- derrière un **relais installé chez toi** (Caddy, Nginx…), tout le monde a l'air d'être à la
+  maison. Lis [Accès à distance](acces-distant.md) avant d'en mettre un.
 
 ## Qui voit quoi
 

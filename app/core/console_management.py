@@ -15,6 +15,7 @@ from app.core import library_access
 from app.core.library_preferences import LibraryPreferences, LibraryPreferenceError, is_custom_id
 from app.core import library_sources as sources
 from app.core import household_invitations
+from app.core import signup_policy
 from app.core.userdb import MemberDeletionRefused, OwnerSetupRequired, OwnerSetupUnavailable
 
 
@@ -252,6 +253,18 @@ class Management:
     def revoke_invitation(self, data):
         with self._account_service() as (db, _):
             return household_invitations.revoke_invitation(db, data)
+
+    def signup_settings(self):
+        with self._account_service() as (db, _):
+            return {'ok': True, 'policy': signup_policy.get_policy(db)}
+
+    def update_signup_settings(self, data):
+        policy = data.get('policy') if isinstance(data, dict) else None
+        if policy not in signup_policy.POLICIES:
+            raise AccountError(400, 'Ce choix n’est pas reconnu.')
+        with self._account_service() as (db, _):
+            signup_policy.set_policy(db, policy)
+        return {'ok': True, 'policy': policy}
 
     def update_account_access(self, data):
         grants = self._account_grants(data)

@@ -80,6 +80,9 @@ class ServerController extends ChangeNotifier {
   bool get avatarUploadSupported =>
       demo || snapshot['avatar_upload_supported'] == true;
   final List<Json> _demoInvitations = [];
+  bool get signupPolicySupported =>
+      demo || snapshot['signup_policy_supported'] == true;
+  String _demoSignupPolicy = 'home';
   DateTime? _overviewRefreshedAt;
   int _accountRevision = 0;
   List<Json> sources = [], requests = [];
@@ -767,6 +770,21 @@ class ServerController extends ChangeNotifier {
     if (image != null) 'avatar_base64': base64Encode(image),
     if (color != null) 'avatar_color': color,
   };
+
+  /// « Qui peut créer un compte » : `home`, `invite` ou `open`.
+  Future<String> loadSignupPolicy() async {
+    if (demo) return _demoSignupPolicy;
+    _requireAccountConnection();
+    final result = await request('/signup-policy');
+    return '${result['policy']}';
+  }
+
+  Future<String> saveSignupPolicy(String policy) async {
+    if (demo) return _demoSignupPolicy = policy;
+    _requireAccountConnection();
+    final result = await request('/signup-policy', data: {'policy': policy});
+    return '${result['policy']}';
+  }
 
   Future<Json> listInvitations() async {
     if (demo) {

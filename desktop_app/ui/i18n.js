@@ -52,7 +52,7 @@
     // Adresse du serveur
     'Indique l’adresse publique ou le domaine de ton serveur.': 'Enter your server’s public address or domain.',
     'Cette adresse contient des caractères invalides.': 'This address contains invalid characters.',
-    'Adresse invalide. Exemple : 203.0.113.45:5174 ou https://mon-serveur.fr': 'Invalid address. Example: 203.0.113.10:5174 or https://my-server.com',
+    'Adresse invalide. Exemple : 198.51.100.45:5174 ou https://mon-serveur.fr': 'Invalid address. Example: 203.0.113.10:5174 or https://my-server.com',
     'Utilise une adresse HTTP ou HTTPS sans mot de passe ni paramètres.': 'Use an HTTP or HTTPS address without a password or parameters.',
     'Le serveur redirige vers une autre adresse. Indique directement son adresse finale.': 'The server redirects to another address. Enter its final address directly.',
     'Cette adresse répond, mais ce n’est pas le site CinéVault.': 'This address responds, but it isn’t the CinéVault site.',

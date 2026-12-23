@@ -2,7 +2,7 @@
 """Adresse PUBLIQUE de la maison (IP de la box) — contrat N1.
 
 Le fournisseur d'accès change cette adresse de temps en temps : l'appli Android, qui
-la gardait en dur (198.51.100.125), ne joignait plus le serveur hors de la maison. Un fil
+la gardait en dur (192.0.2.125), ne joignait plus le serveur hors de la maison. Un fil
 de fond la relit toutes les 10 min auprès de services « quelle est mon IP » (trois, au
 cas où l'un tombe) ; l'appli la redemande à chaque connexion (GET /api/server/addresses,
 compte requis) et la garde pour la prochaine sortie. Un changement est noté dans le

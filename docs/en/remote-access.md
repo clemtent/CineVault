@@ -21,12 +21,17 @@ your router to open the port (UPnP), and shows your public address. You can also
 `5174` to the server PC yourself in the router.
 
 > ⚠️ Know what this means:
-> - **Anyone who finds the address can create an account** and watch your movies, shows and music
->   (see [Accounts](accounts.md)).
+> - Your login page is visible to the whole Internet. By default nobody can create an account there
+>   from outside: keep that setting (see [Accounts](accounts.md#who-can-create-an-account)).
 > - The connection is plain **HTTP**: passwords are not encrypted on the way.
 >
-> If you do it anyway, put an **HTTPS reverse proxy** (Caddy, Nginx, a tunnel service…) in front of
-> the server, restrict who can reach it, and use a strong password that you use nowhere else.
+> If you do it anyway, restrict who can reach the server and use a strong password that you use
+> nowhere else.
+
+> 🚫 **Do not put a reverse proxy installed at home (Caddy, Nginx…) in front of the server.** It would
+> think everyone is at home: videos would open without signing in and, with the default setting,
+> anyone could create an account. For HTTPS, use Tailscale or a Cloudflare tunnel, which the server
+> recognises as remote.
 
 To stop: remove the port rule in your router.
 

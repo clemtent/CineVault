@@ -28,6 +28,10 @@ compatible. Convertir de la 4K demande un processeur ou une carte graphique réc
 
 **Pas de son ou mauvaise langue.** Choisis la piste audio dans les réglages du lecteur.
 
+**Impossible de créer un compte depuis l'écran de connexion.** Par défaut, ça ne marche que depuis
+le réseau de la maison (une connexion Tailscale compte comme « à distance »). Demande un lien
+d'invitation, ou change le réglage : voir [Comptes](comptes.md#qui-peut-créer-un-compte).
+
 **« Crée d'abord le compte administrateur ».** Ouvre la console sur le PC serveur et termine
 l'assistant de premier démarrage.
 
