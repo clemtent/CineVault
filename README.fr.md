@@ -20,10 +20,10 @@
   <img alt="Windows, Android, Android TV, Web" src="https://img.shields.io/badge/fonctionne%20sur-Windows%20%C2%B7%20Android%20%C2%B7%20Android%20TV%20%C2%B7%20Web-555">
 </p>
 
+https://github.com/user-attachments/assets/ec5179b4-a2ee-45b2-b103-ff5fc7888515
+
 <p align="center">
-  <a href="docs/media/cinevault-demo.mp4"><img src="docs/media/cinevault-demo.webp" alt="Tour de CinéVault" width="90%"></a>
-  <br>
-  <sub><a href="docs/media/cinevault-demo.mp4">Voir la vidéo (MP4)</a> · Tous les titres et toutes les affiches de cette page sont inventés pour la démo.</sub>
+  <sub>Tous les titres et toutes les affiches de cette page sont inventés pour la démo.</sub>
 </p>
 
 ---
@@ -49,6 +49,12 @@ CinéVault ne fournit **aucun** film, aucune série ni aucune chaîne : il organ
 | 🌍 **Deux langues** | Français et anglais. Les applications suivent la langue de ton appareil ; le lecteur web et l'appli Android te laissent aussi choisir |
 
 ## Captures d'écran
+
+<p align="center">
+  <a href="docs/media/cinevault-demo.mp4"><img src="docs/media/cinevault-demo.webp" alt="Tour de CinéVault" width="90%"></a>
+  <br>
+  <sub><a href="docs/media/cinevault-demo.mp4">Voir le tour (MP4)</a></sub>
+</p>
 
 Les captures sont prises avec l'interface en anglais.
 

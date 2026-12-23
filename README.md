@@ -20,10 +20,10 @@
   <img alt="Windows, Android, Android TV, Web" src="https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20Android%20%C2%B7%20Android%20TV%20%C2%B7%20Web-555">
 </p>
 
+https://github.com/user-attachments/assets/8d9de446-49a3-4cb6-80a2-122e5fb4fd44
+
 <p align="center">
-  <a href="docs/media/cinevault-demo.mp4"><img src="docs/media/cinevault-demo.webp" alt="A tour of CinéVault" width="90%"></a>
-  <br>
-  <sub><a href="docs/media/cinevault-demo.mp4">Watch the video (MP4)</a> · Every title and poster shown on this page is invented for the demo.</sub>
+  <sub>Every title and poster shown on this page is invented for the demo.</sub>
 </p>
 
 ---
@@ -49,6 +49,12 @@ CinéVault provides **no** movies, shows or channels of its own: it organizes an
 | 🌍 **Two languages** | English and French. The apps follow your device's language; the web player and the Android app also let you choose |
 
 ## Screenshots
+
+<p align="center">
+  <a href="docs/media/cinevault-demo.mp4"><img src="docs/media/cinevault-demo.webp" alt="A tour of CinéVault" width="90%"></a>
+  <br>
+  <sub><a href="docs/media/cinevault-demo.mp4">Watch the tour (MP4)</a></sub>
+</p>
 
 ### Web player
 
