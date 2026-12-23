@@ -31,8 +31,8 @@ library).
 "Home" means a local network address, as the server sees it:
 
 - a connection through **Tailscale** (`100.x.y.z`) or a **Cloudflare tunnel** counts as **remote**;
-- behind a **reverse proxy installed at home** (Caddy, Nginx…), everyone appears to be at home.
-  Read [Remote access](remote-access.md) before adding one.
+- anything coming through a **reverse proxy** (Caddy, Nginx…) also counts as **remote**, even from
+  home: see [Remote access](remote-access.md#https-with-a-reverse-proxy).
 
 ## Who sees what
 

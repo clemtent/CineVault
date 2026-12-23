@@ -618,16 +618,27 @@ def _ip_is_local(s: str) -> bool:
 
 def _behind_tunnel() -> bool:
     """Requête arrivée par le tunnel Cloudflare ? (cloudflared ajoute TOUJOURS ces
-    en-têtes ; waitress ne les filtre pas, contrairement à X-Forwarded-For.)"""
+    en-têtes.)"""
     return bool(request.headers.get("CF-Connecting-IP") or request.headers.get("Cf-Ray"))
 
 
+# En-têtes qu'ajoute un relais (Caddy, Nginx, Apache, Traefik…). Ils n'atteignent
+# l'application que parce que waitress est réglé pour ne pas les effacer.
+_PROXY_HEADERS = ("X-Forwarded-For", "X-Forwarded-Host", "X-Forwarded-Proto", "X-Real-IP", "Forwarded")
+
+
+def _behind_proxy() -> bool:
+    """Requête passée par un relais ? Installé à la maison, il se connecte depuis une
+    adresse locale : sans ce test, tout Internet passerait pour la maison. Un relais qui
+    n'ajoute AUCUN de ces en-têtes reste indétectable (Nginx nu : voir le guide)."""
+    return any(request.headers.get(h) for h in _PROXY_HEADERS)
+
+
 def _is_remote_request() -> bool:
-    """Requête DISTANTE = passée par le tunnel (en-têtes Cloudflare) OU pair non
-    privé. Un client du LAN qui ajouterait ces en-têtes ne fait que se rendre plus
-    strict ; un client d'Internet ne peut pas se faire passer pour le LAN (le pair TCP
-    est réel, et Cloudflare réécrit toujours CF-Connecting-IP)."""
-    if _behind_tunnel():
+    """Requête DISTANTE = passée par le tunnel ou un relais OU pair non privé. Ces
+    en-têtes ne font que rendre plus strict : en forger ne donne aucun droit, et un
+    client d'Internet ne peut pas se faire passer pour le LAN (le pair TCP est réel)."""
+    if _behind_tunnel() or _behind_proxy():
         return True
     return not _ip_is_local(request.remote_addr or "")
 
@@ -635,12 +646,14 @@ def _is_remote_request() -> bool:
 def _client_ip() -> str:
     """IP RÉELLE du client, pour les journaux, les libellés LAN/distant et la clé de
     flux. Les en-têtes de proxy ne sont crus QUE si le pair est la boucle locale
-    (cloudflared tourne sur ce PC) : sinon n'importe qui pourrait les forger."""
+    (cloudflared tourne sur ce PC) : sinon n'importe qui pourrait les forger.
+    Dans X-Forwarded-For, seule la DERNIÈRE adresse vient du relais : les précédentes
+    sont celles que le visiteur a bien voulu écrire."""
     peer = (request.remote_addr or "").strip()
     ip = _ip_obj(peer)
     if ip is not None and ip.is_loopback:
         for h in ("CF-Connecting-IP", "X-Forwarded-For", "X-Real-IP"):
-            v = (request.headers.get(h) or "").split(",")[0].strip()
+            v = (request.headers.get(h) or "").split(",")[-1].strip()
             if _ip_obj(v) is not None:
                 return v
     return peer or "?"
@@ -682,11 +695,21 @@ _remote_ip_seen: dict = {}
 _remote_ip_lock = threading.Lock()
 
 
+def _grace_ip_is_reliable() -> bool:
+    """Peut-on reconnaître UN visiteur à son adresse ? Pair distant direct : oui. Pair
+    local (relais ou tunnel) : seulement cloudflared sur ce PC. Derrière un autre relais,
+    tous les visiteurs peuvent partager la même adresse : la grâce ouvrirait à tous."""
+    peer = request.remote_addr or ""
+    if not _ip_is_local(peer):
+        return True
+    return _ip_obj(peer).is_loopback and bool(request.headers.get("CF-Connecting-IP"))
+
+
 def _remember_remote_ip(user):
     if _MEDIA_IP_GRACE_S <= 0 or not user:
         return
     try:
-        if not _is_remote_request():
+        if not _is_remote_request() or not _grace_ip_is_reliable():
             return
         ip = _client_ip()
         if _ip_obj(ip) is None:
@@ -702,7 +725,7 @@ def _remember_remote_ip(user):
 
 
 def _remote_ip_recently_authed() -> bool:
-    if _MEDIA_IP_GRACE_S <= 0:
+    if _MEDIA_IP_GRACE_S <= 0 or not _grace_ip_is_reliable():
         return False
     ip = _client_ip()
     with _remote_ip_lock:
@@ -1378,8 +1401,8 @@ def _access_log_end(resp):
             p = request.path
             if not (p.startswith(_LOG_SKIP) or p.endswith((".jpg", ".png", ".webp", ".ico"))):
                 dt = int((time.monotonic() - getattr(g, "_t0", time.monotonic())) * 1000)
-                # IP RÉELLE (CF-Connecting-IP derrière le tunnel) : X-Forwarded-For est
-                # effacé par waitress, l'ancien code affichait 127.0.0.1 pour tout distant.
+                # IP RÉELLE (CF-Connecting-IP derrière le tunnel) : le pair seul
+                # afficherait 127.0.0.1 pour tout distant.
                 ip = _client_ip()
                 q = ("?" + request.query_string.decode("utf-8", "ignore")) if request.query_string else ""
                 # Jamais de jeton de session en clair dans les journaux (fichier + /api/admin/logs).
@@ -9406,16 +9429,9 @@ def _client_is_lan() -> bool:
     """Client sur le réseau LOCAL ? Sur le LAN le débit est illimité : on peut servir
     la vraie 4K. À distance il faut rester dans l'upload de la maison, sinon = mises
     en tampon.
-    ⚠️ cloudflared se connecte depuis 127.0.0.1 et waitress EFFACE X-Forwarded-For
-    (pair non « de confiance ») : l'ancien test « X-Forwarded-For présent » ne voyait
-    donc jamais le distant → tout le monde passait pour LAN. On s'appuie désormais
-    sur CF-Connecting-IP / Cf-Ray (jamais filtrés) + la nature du pair."""
-    if _is_remote_request():
-        return False
-    # Serveur de dév (Werkzeug) ou autre proxy local qui laisse passer X-Forwarded-For.
-    if request.headers.get("X-Forwarded-For"):
-        return False
-    return True
+    Le tunnel et les relais se connectent depuis une adresse locale : la seule nature
+    du pair ne suffit pas, d'où _is_remote_request (en-têtes + pair)."""
+    return not _is_remote_request()
 
 
 _SID_RE = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
@@ -15903,7 +15919,9 @@ if __name__ == "__main__":
                    channel_timeout=600,          # laisse le temps aux gros streams / pauses
                    connection_limit=200,          # nb max de connexions simultanées
                    channel_request_lookahead=1,   # détecte les clients SSE déconnectés
-                   ident="CineVault", clear_untrusted_proxy_headers=True)
+                   # Les en-têtes d'un relais doivent parvenir à _behind_proxy, qui s'en
+                   # sert pour traiter ses visiteurs comme distants.
+                   ident="CineVault", clear_untrusted_proxy_headers=False)
             def _prepare_server_stop():
                 # Ne pas attendre les workers occupés par un disque indisponible.
                 # Le contrôleur termine ensuite les processus par identité vérifiée.

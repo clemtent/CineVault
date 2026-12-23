@@ -32,11 +32,12 @@ AWAY = ('203.0.113.7', '100.101.102.103', '203.0.113.1', '2001:db8::5', '::ffff:
 def _server_app(db):
     """Les vraies routes et la vraie détection « à distance » de server.py, sans l'importer."""
     tree = ast.parse((ROOT / 'server.py').read_text(encoding='utf-8'))
-    functions = {'_ip_obj', '_ip_is_local', '_behind_tunnel', '_is_remote_request',
+    functions = {'_ip_obj', '_ip_is_local', '_behind_tunnel', '_behind_proxy', '_is_remote_request',
                  '_signup_refusal', 'api_auth_signup', 'api_auth_register'}
     nodes = [node for node in tree.body
              if isinstance(node, ast.FunctionDef) and node.name in functions
-             or isinstance(node, ast.Assign) and getattr(node.targets[0], 'id', '') == '_LAN_NETS']
+             or isinstance(node, ast.Assign)
+             and getattr(node.targets[0], 'id', '') in ('_LAN_NETS', '_PROXY_HEADERS')]
     app = Flask(__name__)
     scope = {'app': app, 'request': request, 'jsonify': jsonify, '_ipaddress': ipaddress,
              'get_user_db': lambda: db, '_set_token_cookie': lambda response, token: response,
@@ -99,6 +100,9 @@ class SignupPolicyTest(unittest.TestCase):
         # Un inconnu ne se fait pas passer pour la maison avec des en-têtes forgés.
         self.assertRefused('signup_home_only', '203.0.113.7',
                            {'X-Forwarded-For': '192.168.1.10', 'X-Real-IP': '127.0.0.1'})
+        # Un relais installé à la maison (Caddy, Nginx…) se connecte d'une adresse locale.
+        for peer in ('127.0.0.1', '192.168.1.40'):
+            self.assertRefused('signup_home_only', peer, {'X-Forwarded-For': '203.0.113.7'})
 
     def test_another_website_cannot_register_through_a_home_browser(self):
         host = 'localhost'

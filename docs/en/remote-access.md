@@ -28,12 +28,24 @@ your router to open the port (UPnP), and shows your public address. You can also
 > If you do it anyway, restrict who can reach the server and use a strong password that you use
 > nowhere else.
 
-> 🚫 **Do not put a reverse proxy installed at home (Caddy, Nginx…) in front of the server.** It would
-> think everyone is at home: videos would open without signing in and, with the default setting,
-> anyone could create an account. For HTTPS, use Tailscale or a Cloudflare tunnel, which the server
-> recognises as remote.
-
 To stop: remove the port rule in your router.
+
+### HTTPS with a reverse proxy
+
+You can put Caddy, Nginx, Apache or Traefik in front of the server. CinéVault recognises a proxy by
+the headers it adds and then treats its visitors as remote: signing in is required for videos and,
+by default, no account can be created.
+
+- **Caddy, Apache and Traefik** add these headers by themselves.
+- **Nginx adds none**: put this line with your `proxy_pass`, or the server will think the whole
+  Internet is at home.
+
+  ```nginx
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  ```
+
+**Check before sharing the address:** from your phone on mobile data, open it and choose
+"Create an account". The page must say that it is reserved for the home network.
 
 ## Slow connection
 

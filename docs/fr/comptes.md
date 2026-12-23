@@ -33,8 +33,8 @@ Un nouveau compte voit tes films, séries, musique et vidéos YouTube (pas la bi
 
 - une connexion par **Tailscale** (`100.x.y.z`) ou par un **tunnel Cloudflare** compte comme **à
   distance** ;
-- derrière un **relais installé chez toi** (Caddy, Nginx…), tout le monde a l'air d'être à la
-  maison. Lis [Accès à distance](acces-distant.md) avant d'en mettre un.
+- tout ce qui passe par un **relais** (Caddy, Nginx…) compte aussi comme **à distance**, même depuis
+  chez toi : voir [Accès à distance](acces-distant.md#https-avec-un-relais).
 
 ## Qui voit quoi
 

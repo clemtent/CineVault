@@ -29,12 +29,24 @@ rediriger toi-même le port TCP `5174` vers le PC serveur dans ton routeur.
 > Si tu le fais quand même, limite qui peut joindre le serveur et prends un mot de passe long que tu
 > n'utilises nulle part ailleurs.
 
-> 🚫 **Ne mets pas un relais installé chez toi (Caddy, Nginx…) devant le serveur.** Il croirait que
-> tout le monde est à la maison : les vidéos s'ouvriraient sans connexion et, avec le réglage par
-> défaut, n'importe qui pourrait créer un compte. Pour avoir du HTTPS, utilise Tailscale ou un tunnel
-> Cloudflare, que le serveur reconnaît comme « à distance ».
-
 Pour arrêter : enlève la redirection dans ton routeur.
+
+### HTTPS avec un relais
+
+Tu peux mettre Caddy, Nginx, Apache ou Traefik devant le serveur. CinéVault reconnaît un relais aux
+en-têtes qu'il ajoute et traite alors ses visiteurs comme « à distance » : connexion obligatoire pour
+les vidéos et, par défaut, pas de création de compte.
+
+- **Caddy, Apache et Traefik** ajoutent ces en-têtes tout seuls.
+- **Nginx n'en ajoute aucun** : mets cette ligne avec ton `proxy_pass`, sinon le serveur croira que
+  tout Internet est chez toi.
+
+  ```nginx
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  ```
+
+**Vérifie avant de partager l'adresse :** depuis ton téléphone sur les données mobiles, ouvre-la et
+choisis « Créer un compte ». La page doit te dire que c'est réservé au réseau de la maison.
 
 ## Connexion lente
 
