@@ -1,0 +1,22 @@
+.ytx-session-dialog { position:fixed; inset:0; margin:auto; width:min(570px,calc(100vw - 28px)); max-height:calc(100dvh - 32px); overflow:auto; box-sizing:border-box; padding:32px; color:var(--cv-text-1); border:1px solid var(--cv-stroke-3); border-radius:var(--cv-r-xl); background:var(--cv-glass-bg); backdrop-filter:var(--cv-glass-filter-sheet); box-shadow:var(--cv-e3),var(--cv-sheen); }
+.ytx-session-dialog::backdrop { background:var(--cv-scrim); }
+.ytx-session-dialog h2 { margin:10px 0 18px; font-size:27px; }
+.ytx-session-dialog p,.ytx-session-dialog li { font-size:13px; line-height:1.7; color:var(--cv-text-2); }
+.ytx-session-dialog ol { padding-left:20px; }
+.ytx-session-dialog li { padding:4px 0; }
+.ytx-session-label { color:var(--cv-accent); font-size:10px; font-weight:750; letter-spacing:.12em; }
+.ytx-session-dialog a { color:var(--cv-accent); font-size:12px; }
+.ytx-session-close { position:absolute; top:14px; right:14px; width:34px; height:34px; background:var(--cv-stroke-1); border:1px solid var(--cv-stroke-2); border-radius:50%; color:var(--cv-text-1); font-size:22px; cursor:pointer; }
+.ytx-session-state { padding:14px 0; margin-top:15px; border-top:1px solid var(--cv-stroke-2); color:var(--cv-gold-hi); font-size:12px; }
+.ytx-session-file { display:flex; flex-direction:column; gap:8px; padding:18px; border:1px solid var(--cv-stroke-3); border-radius:15px; background:var(--cv-surface-2); }
+.ytx-session-file strong { font-size:14px; }
+.ytx-session-file span { font-size:11px; color:var(--cv-text-2); }
+.ytx-session-file input { max-width:100%; font:inherit; font-size:12px; color:var(--cv-text-2); }
+.ytx-session-file input::file-selector-button { border:0; border-radius:9px; background:var(--cv-accent); color:var(--cv-text-on-light); padding:9px 13px; margin:5px 10px 0 0; font:inherit; cursor:pointer; }
+.ytx-session-dialog .ytx-session-note { font-size:11px; }
+.ytx-session-delete { padding:9px 13px; border:1px solid var(--cv-danger-soft); border-radius:10px; color:var(--cv-danger); background:var(--cv-danger-soft); cursor:pointer; }
+.ytx-session-dialog [data-session-message] { padding:12px; border:1px solid var(--cv-stroke-2); border-radius:12px; background:var(--cv-gold-soft); color:var(--cv-gold-hi); }
+.ytx-session-dialog [hidden],.ytx-session-button[hidden] { display:none; }
+.ytx-session-button { white-space:nowrap; }
+.ytx-session-dialog :focus-visible { outline:2px solid var(--cv-accent); outline-offset:3px; }
+@media(max-width:640px) { .ytx-session-dialog { padding:24px; } .ytx-session-button { margin-left:auto; } }

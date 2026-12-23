@@ -1,0 +1,13 @@
+{
+  "_lisez-moi": [
+    "Liens des fichiers à télécharger, lus par vitrine.js sur la page Applications.",
+    "Tant que « url » est vide, le bouton affiche « Bientôt disponible ».",
+    "url : adresse https complète du fichier (ex. https://github.com/<compte>/<dépôt>/releases/download/v1.11.0/CineVault-Serveur-Setup-1.11.0.exe).",
+    "version : ex. 1.11.0 · taille : ex. 812 Mo · sha256 : empreinte du fichier, (Get-FileHash FICHIER).Hash.",
+    "Aucun besoin de vider le cache : la page relit ce fichier à chaque visite."
+  ],
+  "regie": { "url": "", "version": "", "taille": "", "sha256": "" },
+  "windows": { "url": "", "version": "", "taille": "", "sha256": "" },
+  "android": { "url": "", "version": "", "taille": "", "sha256": "" },
+  "tv": { "url": "", "version": "", "taille": "", "sha256": "" }
+}

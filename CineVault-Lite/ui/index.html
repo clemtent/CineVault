@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>CinéVault Lite</title>
+  <link rel="stylesheet" href="css/lite.css">
+</head>
+<body>
+  <!-- Barre du haut -->
+  <header id="topbar" class="topbar" hidden>
+    <a class="brand" href="#/home" aria-label="Accueil"><img src="img/cinevault-logo.png" alt="CinéVault"><span class="lite-tag">LITE</span></a>
+    <nav class="mainnav" id="mainnav">
+      <a href="#/home" data-nav="home">Accueil</a>
+      <a href="#/movies" data-nav="movies">Films</a>
+      <a href="#/series" data-nav="series">Séries</a>
+      <a href="#/channels" data-nav="channels">Chaînes</a>
+      <a href="#/sagas" data-nav="sagas">Sagas</a>
+      <a href="#/mylist" data-nav="mylist">Ma liste</a>
+      <a href="#/music" data-nav="music">Musique</a>
+      <a href="#/radio" data-nav="radio">Radio</a>
+      <a href="#/live" data-nav="live">TV en direct</a>
+      <button id="morebtn" data-nav="more" aria-haspopup="menu">Plus ▾</button>
+    </nav>
+    <div id="moremenu" class="menu" role="menu" hidden style="left:auto">
+      <a href="#/youtube" role="menuitem">YouTube</a>
+      <a href="#/music/clips" role="menuitem">Clips musicaux</a>
+      <a href="#/music/jam" role="menuitem">Jam (écouter à plusieurs)</a>
+      <a href="#/requests" role="menuitem">Demandes</a>
+      <a href="#/community" role="menuitem">Communauté &amp; idées</a>
+    </div>
+    <div class="topright">
+      <form id="searchform" class="searchbox" autocomplete="off">
+        <svg viewBox="0 0 24 24" class="ico"><path d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.39A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>
+        <input id="searchinput" type="search" placeholder="Titres, artistes, chaînes…" aria-label="Rechercher">
+      </form>
+      <button id="profilebtn" class="avatar-btn" aria-haspopup="menu" aria-label="Profil"><span id="avatar" class="avatar">?</span></button>
+      <div id="profilemenu" class="menu" role="menu" hidden>
+        <div class="menu-head" id="menuname"></div>
+        <a href="#/profile" role="menuitem">Mon profil</a>
+        <a href="#/settings" role="menuitem">Paramètres</a>
+        <button id="logoutbtn" role="menuitem">Se déconnecter</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <!-- Fiche (film / série) en surimpression -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true" id="modalbox"></div>
+  </div>
+
+  <!-- Lecteur vidéo plein fenêtre -->
+  <div id="player" class="player" hidden>
+    <video id="video" playsinline preload="auto"></video>
+    <div class="p-subs" id="psubs" aria-live="off"></div>
+    <div class="p-busy" id="pbusy" hidden><div class="spinner"></div><div class="p-busy-text" id="pbusytext"></div></div>
+    <div class="p-error" id="perror" hidden>
+      <h3 id="perrtitle">Lecture impossible</h3><p id="perrtext"></p>
+      <div class="row-btns"><button class="btn btn-primary" id="pretry">Réessayer</button><button class="btn" id="pcompat">Mode compatible</button><button class="btn" id="pquit">Fermer</button></div>
+    </div>
+    <div class="p-top" id="ptop">
+      <button class="p-icon" id="pback" title="Retour (Échap)"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg></button>
+      <div class="p-title"><div id="ptitle"></div><div class="p-sub" id="psub"></div></div>
+    </div>
+    <button class="p-skip" id="pskip" hidden>Passer l'intro</button>
+    <div class="p-next" id="pnext" hidden>
+      <img id="pnextimg" alt="">
+      <div><small>Épisode suivant</small><div id="pnexttitle"></div><div class="p-next-count" id="pnextcount"></div></div>
+      <button class="btn btn-primary" id="pnextgo">Lancer</button><button class="btn" id="pnextno">Annuler</button>
+    </div>
+    <div class="p-bottom" id="pbottom">
+      <div class="p-seek" id="pseek"><div class="p-buf" id="pbuf"></div><div class="p-prog" id="pprog"></div><div class="p-knob" id="pknob"></div><div class="p-tip" id="ptip" hidden></div></div>
+      <div class="p-ctrls">
+        <button class="p-icon" id="pplay" title="Lecture/Pause (Espace)"></button>
+        <button class="p-icon" id="prew" title="Reculer de 10 s (←)"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16.5" font-size="6.5" text-anchor="middle" fill="currentColor">10</text></svg></button>
+        <button class="p-icon" id="pfwd" title="Avancer de 10 s (→)"><svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="16.5" font-size="6.5" text-anchor="middle" fill="currentColor">10</text></svg></button>
+        <button class="p-icon" id="pmute" title="Son (M)"></button>
+        <input type="range" id="pvol" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+        <span class="p-time" id="ptime">0:00 / 0:00</span>
+        <span class="p-spacer"></span>
+        <button class="p-icon" id="pnextbtn" title="Épisode suivant (N)" hidden><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"/></svg></button>
+        <button class="p-icon" id="peps" title="Épisodes" hidden><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg></button>
+        <button class="p-icon" id="psettings" title="Audio, sous-titres, qualité"><svg viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v10h16V7H4zm2 3h5v2H6v-2zm7 0h5v2h-5v-2zm-7 3h9v2H6v-2z"/></svg></button>
+        <button class="p-icon" id="pfull" title="Plein écran (F)"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button>
+      </div>
+    </div>
+    <div class="p-panel" id="ppanel" hidden></div>
+  </div>
+
+  <!-- Barre musique / radio -->
+  <footer id="musicbar" class="musicbar" hidden>
+    <div class="mb-left">
+      <img id="mbcover" class="mb-cover" alt="">
+      <div class="mb-meta"><div id="mbtitle" class="mb-title"></div><div id="mbartist" class="mb-artist"></div></div>
+      <button class="m-icon" id="mblike" title="J'aime"></button>
+    </div>
+    <div class="mb-center">
+      <div class="mb-btns">
+        <button class="m-icon" id="mbshuffle" title="Aléatoire"><svg viewBox="0 0 24 24"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2 1.4-1.4zM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4h-5.5zm.3 9.4-1.4 1.4 3.1 3.1-2 2H20v-5.5l-2 2-3.2-3z"/></svg></button>
+        <button class="m-icon" id="mbprev" title="Précédent"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+        <button class="m-icon m-play" id="mbplay" title="Lecture/Pause"></button>
+        <button class="m-icon" id="mbnext" title="Suivant"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"/></svg></button>
+        <button class="m-icon" id="mbrepeat" title="Répéter"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg></button>
+      </div>
+      <div class="mb-seekrow"><span id="mbcur">0:00</span><input type="range" id="mbseek" min="0" max="1000" value="0" aria-label="Position"><span id="mbdur">0:00</span></div>
+    </div>
+    <div class="mb-right">
+      <button class="m-icon" id="mblyrics" title="Paroles"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H5.17L4 17.17V4zm2 3v2h12V7H6zm0 4v2h8v-2H6z"/></svg></button>
+      <button class="m-icon" id="mbqueue" title="File d'attente"><svg viewBox="0 0 24 24"><path d="M3 6h12v2H3zm0 4h12v2H3zm0 4h8v2H3zm13-1v6l5-3z"/></svg></button>
+      <button class="m-icon" id="mbmute" title="Son"></button>
+      <input type="range" id="mbvol" min="0" max="1" step="0.02" value="0.9" aria-label="Volume">
+      <button class="m-icon" id="mbclose" title="Arrêter"><svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    </div>
+  </footer>
+  <aside id="sidepanel" class="sidepanel" hidden><div class="sp-head"><h3 id="sptitle"></h3><button class="m-icon" id="spclose" title="Fermer"><svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div><div class="sp-body" id="spbody"></div></aside>
+
+  <audio id="audio" preload="auto"></audio>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="lib/hls.min.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/i18n/en-lite.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/player-engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/more.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

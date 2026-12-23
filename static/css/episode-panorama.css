@@ -1,0 +1,76 @@
+/* New episodes: the chosen cinema panoramas, in the Series landing page only. */
+#view-series .cv-row--episode-panorama { --cv-episode-width: clamp(calc(300 * var(--cv-dp)),30vw,calc(520 * var(--cv-dp))); }
+#view-series .cv-row--episode-panorama .cv-row__head { align-items: center; gap: var(--cv-sp-2); }
+#view-series .cv-row--episode-panorama .cv-row__title { flex: 1; }
+#view-series .cv-row--episode-panorama .cv-row__more { margin: 0 var(--cv-sp-3) 0 0; opacity: 1; transform: none; }
+#view-series .cv-row--episode-panorama .cv-row__track { grid-auto-columns: var(--cv-episode-width); gap: var(--cv-sp-4); }
+#view-series .cv-row--episode-panorama :is(.cv-row__arrow--prev,.cv-row__arrow--next) {
+  position: static; inset: auto; display: inline-flex; flex: none; align-items: center; justify-content: center;
+  width: var(--cv-btn-h-md); height: var(--cv-btn-h-md); padding: 0;
+  border: 1px solid var(--cv-stroke-2); border-radius: var(--cv-r-pill);
+  background: linear-gradient(135deg,var(--cv-fill-2),transparent),var(--cv-surface-1);
+  box-shadow: var(--cv-sheen); color: var(--cv-text-1); opacity: 1; cursor: pointer;
+}
+#view-series .cv-row--episode-panorama :is(.cv-row__arrow--prev,.cv-row__arrow--next).is-hidden { opacity: .3; pointer-events: none; }
+#view-series .cv-row--episode-panorama :is(.cv-row__arrow--prev,.cv-row__arrow--next) svg { width: var(--cv-icon-md); height: var(--cv-icon-md); }
+#view-series .cv-row--episode-panorama :is(.cv-row__arrow--prev,.cv-row__arrow--next):focus-visible { outline: none; box-shadow: var(--cv-focus-ring-shadow); }
+.cv-card--episode-panorama { --cv-card-ar: 21 / 9; }
+.cv-card--episode-panorama .cv-card__link { border-radius: var(--cv-r-lg); }
+.cv-card--episode-panorama .cv-card__art {
+  margin: 0; border: 1px solid var(--cv-stroke-2); border-radius: var(--cv-r-lg);
+  background: var(--cv-surface-1); box-shadow: var(--cv-sheen); isolation: isolate;
+}
+.cv-card--episode-panorama:is(:hover,:focus-within) .cv-card__art { scale: 1; }
+.cv-card--episode-panorama .cv-card__art::after {
+  content: ""; position: absolute; inset: 0; z-index: var(--cv-z-base); pointer-events: none;
+  background: linear-gradient(0deg,var(--cv-bg),color-mix(in srgb,var(--cv-bg) 76%,transparent) 19%,transparent 76%),linear-gradient(135deg,var(--cv-scrim),transparent 48%);
+}
+.cv-card--episode-panorama .cv-card__img { transition: transform var(--cv-dur-slow) var(--cv-ease-standard); }
+.cv-card--episode-panorama:is(:hover,:focus-within) .cv-card__img { transform: scale(1.035); }
+.cv-panorama__pills {
+  position: absolute; top: var(--cv-sp-3); left: var(--cv-sp-3); right: var(--cv-sp-3); z-index: var(--cv-z-raised);
+  display: flex; align-items: center; gap: var(--cv-sp-2); pointer-events: none;
+}
+.cv-panorama__pills > span {
+  padding: var(--cv-sp-1) var(--cv-sp-2); border: 1px solid var(--cv-stroke-2); border-radius: var(--cv-r-pill);
+  background: color-mix(in srgb,var(--cv-surface-1) 84%,transparent); color: var(--cv-text-1); font: var(--cv-type-caption); white-space: nowrap;
+}
+.cv-panorama__pills .cv-panorama__new { color: var(--cv-new-ep); border-color: color-mix(in srgb,var(--cv-new-ep) 40%,var(--cv-stroke-2)); }
+.cv-panorama__caption {
+  position: absolute; left: var(--cv-sp-4); right: calc(var(--cv-btn-h-md) + 2 * var(--cv-sp-4)); bottom: var(--cv-sp-3);
+  z-index: var(--cv-z-raised); display: grid; grid-template-columns: minmax(0,1fr); gap: var(--cv-sp-2); pointer-events: none;
+}
+.cv-panorama__brand { position: relative; display: flex; align-items: end; min-width: 0; }
+.cv-card--episode-panorama .cv-card__title {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  padding: 0; margin: 0; font: var(--cv-type-title-lg); font-weight: var(--cv-fw-display); line-height: 1.08; white-space: normal;
+}
+.cv-card--episode-panorama.has-logo .cv-card__title { display: none; }
+.cv-card--episode-panorama .cv-card__title-logo { max-height: clamp(calc(32 * var(--cv-dp)),4vw,calc(56 * var(--cv-dp))); object-position: left bottom; }
+.cv-card--episode-panorama.has-logo .cv-card__title-logo { position: static; width: auto; max-width: 100%; opacity: 1; }
+.cv-panorama__meta { display: block; min-width: 0; width: 100%; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cv-text-2); font: var(--cv-type-caption); }
+.cv-card--episode-panorama .cv-card__link:focus-visible .cv-card__title { translate: none; }
+.cv-card--episode-panorama .cv-card__playdisc {
+  top: auto; left: auto; right: var(--cv-sp-4); bottom: var(--cv-sp-3); z-index: var(--cv-z-raised);
+  width: var(--cv-btn-h-md); height: var(--cv-btn-h-md); margin: 0; opacity: 1;
+  border: 1px solid color-mix(in srgb,var(--cv-accent) 65%,var(--cv-stroke-3));
+  background: linear-gradient(135deg,var(--cv-fill-3),transparent),color-mix(in srgb,var(--cv-surface-1) 80%,transparent);
+  box-shadow: var(--cv-sheen),var(--cv-e1); transition: background-color var(--cv-dur-fast) var(--cv-ease-standard);
+}
+.cv-card--episode-panorama:is(:hover,:focus-within) .cv-card__playdisc { background-color: var(--cv-accent-soft); }
+#view-series .cv-row--episode-panorama.is-expanded .cv-row__track { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(auto-fit,minmax(min(100%,calc(320 * var(--cv-dp))),1fr)); scroll-snap-type: none; }
+#view-series .cv-row--episode-panorama:is(.is-expanded,.is-single) :is(.cv-row__arrow--prev,.cv-row__arrow--next) { display: none; }
+#view-series .cv-row--episode-panorama .cv-card--more { --cv-card-ar: 21 / 9; }
+html.tv #view-series .cv-row--episode-panorama :is(.cv-row__arrow--prev,.cv-row__arrow--next) { display: none; }
+@media (max-width: 599px) {
+  #view-series .cv-row--episode-panorama { --cv-episode-width: min(86vw,calc(340 * var(--cv-dp))); }
+  #view-series .cv-row--episode-panorama .cv-row__head { flex-wrap: wrap; }
+  #view-series .cv-row--episode-panorama .cv-row__title { flex-basis: 100%; }
+  #view-series .cv-row--episode-panorama .cv-row__more { margin-right: auto; }
+  .cv-card--episode-panorama .cv-card__title { font: var(--cv-type-title); font-weight: var(--cv-fw-display); }
+  .cv-panorama__pills { top: var(--cv-sp-2); left: var(--cv-sp-2); gap: var(--cv-sp-1); }
+  .cv-panorama__caption { gap: var(--cv-sp-1); left: var(--cv-sp-3); right: calc(var(--cv-btn-h-md) + 2 * var(--cv-sp-3)); }
+  .cv-card--episode-panorama .cv-card__playdisc { right: var(--cv-sp-3); }
+}
+@media (prefers-reduced-motion: reduce) { .cv-card--episode-panorama .cv-card__img { transition: none; transform: none; } }
+html.cv-reduce-motion .cv-card--episode-panorama .cv-card__img,body.no-animations .cv-card--episode-panorama .cv-card__img { transition: none; transform: none; }

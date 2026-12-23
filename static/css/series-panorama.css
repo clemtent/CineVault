@@ -1,0 +1,138 @@
+/* Fiche série « Cinéma panoramique » dans la même fenêtre que les films.
+   Le voile, le défilement et l'entrée de la fenêtre viennent de detail.css. */
+html:not(.tv) #series-overlay {
+  --cv-series-inset: clamp(var(--cv-sp-5), 3.2vw, var(--cv-sp-10));
+  scroll-padding-top: var(--cv-sp-6);
+}
+html:not(.tv) #series-modal {
+  --cv-movie-line: color-mix(in srgb, var(--cv-gold) 32%, var(--cv-stroke-1));
+  container-type: inline-size;
+  --cv-modal-w: min(calc(1040 * var(--cv-dp)), 94vw);
+  --cv-gutter: var(--cv-series-inset);
+  padding-bottom: var(--cv-sp-12);
+  border-radius: var(--cv-r-xl);
+  background: var(--cv-bg);
+}
+html:not(.tv) #series-modal .cv-detail__bar { display: none; }
+html:not(.tv) #series-close {
+  display: flex; position: absolute;
+  top: var(--cv-sp-4); right: var(--cv-sp-4);
+  width: var(--cv-hit-min); height: var(--cv-hit-min);
+}
+html:not(.tv) #series-modal .cv-series__masthead { position: relative; isolation: isolate; min-height: calc(480 * var(--cv-dp)); }
+html:not(.tv) #series-modal .cv-detail__hero { position: absolute; inset: 0; height: 100%; border-radius: 0; }
+html:not(.tv) #series-modal .cv-detail__backdrop { object-position: 72% 30%; }
+html:not(.tv) #series-modal .cv-detail__scrim {
+  background: linear-gradient(90deg, var(--cv-bg), color-mix(in srgb, var(--cv-bg) 85%, transparent) 25%, color-mix(in srgb, var(--cv-bg) 16%, transparent) 68%, transparent),
+    linear-gradient(0deg, var(--cv-bg), transparent 45%), linear-gradient(180deg, color-mix(in srgb, var(--cv-bg) 35%, transparent), transparent 25%);
+}
+html:not(.tv) #series-modal.is-poster-hero .cv-detail__backdrop { object-fit: contain; object-position: right top; }
+html:not(.tv) #series-modal .cv-detail__titleblock {
+  position: relative; z-index: var(--cv-dz-text);
+  width: 100%; max-width: none; margin: 0;
+  padding: var(--cv-sp-20) var(--cv-series-inset) var(--cv-sp-10);
+  gap: var(--cv-sp-3);
+}
+html:not(.tv) #series-modal .cv-detail__titleblock > :not(.cv-series__controls):not(.cv-detail__skel) { max-width: 65%; }
+html:not(.tv) #series-modal .cv-detail__titleblock > .cv-detail__logo:not([hidden]) { max-width: min(55%, calc(360 * var(--cv-dp))); max-height: calc(88 * var(--cv-dp)); }
+html:not(.tv) #series-modal .cv-detail__title { font-size: clamp(var(--cv-fs-display), 5cqi, calc(56 * var(--cv-dp))); }
+html:not(.tv) #series-modal .cv-detail__meta { color: var(--cv-text-1); }
+html:not(.tv) #series-modal .cv-series__intro {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  overflow: hidden; margin: 0; color: var(--cv-text-1); font: var(--cv-type-body);
+}
+html:not(.tv) #series-modal .cv-series__genres { margin: 0; color: var(--cv-text-2); font: var(--cv-type-body-sm); }
+html:not(.tv) #series-modal .cv-series__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cv-sp-3); max-width: 80%; }
+html:not(.tv) #series-modal .cv-detail__cta { flex: none; width: auto; margin: 0; }
+html:not(.tv) #series-modal .cv-detail__cta .cv-btn { flex: none; min-width: calc(180 * var(--cv-dp)); min-height: var(--cv-btn-h-lg); border-radius: var(--cv-r-sm); }
+html:not(.tv) #series-modal .cv-detail__actions { display: contents; }
+html:not(.tv) #series-modal .cv-detail__action {
+  flex-direction: row; justify-content: center; align-items: center; gap: var(--cv-sp-2);
+  min-height: var(--cv-btn-h-lg); padding: 0 var(--cv-sp-4);
+  border: 1px solid var(--cv-stroke-2); border-radius: var(--cv-r-sm);
+  background: color-mix(in srgb, var(--cv-surface-1) 76%, transparent);
+  color: var(--cv-text-1); font: var(--cv-type-body-sm);
+}
+html:not(.tv) #series-modal .cv-detail__action .cv-iconbtn { flex: none; width: var(--cv-icon-md); height: var(--cv-icon-md); min-width: 0; min-height: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+html:not(.tv) #series-modal .cv-detail__action-label { font: inherit; }
+html:not(.tv) #series-modal .cv-detail__action:focus-visible { box-shadow: var(--cv-focus-ring-shadow); }
+html:not(.tv) #series-modal .cv-detail__action:focus-visible .cv-iconbtn { box-shadow: none; scale: 1; }
+html:not(.tv) #series-modal :is(#series-watched-btn,#series-share-btn,#series-ost-btn) {
+  position: absolute; bottom: var(--cv-sp-8); right: var(--cv-series-inset);
+  box-sizing: border-box; min-height: var(--cv-hit-min); min-width: var(--cv-hit-min); max-width: var(--cv-hit-min); width: var(--cv-hit-min); padding: 0; border-radius: 50%;
+}
+html:not(.tv) #series-modal #series-share-btn { right: calc(var(--cv-series-inset) + var(--cv-hit-min) + var(--cv-sp-2)); }
+html:not(.tv) #series-modal #series-watched-btn { right: calc(var(--cv-series-inset) + 2 * (var(--cv-hit-min) + var(--cv-sp-2))); }
+html:not(.tv) #series-modal :is(#series-watched-btn,#series-share-btn,#series-ost-btn) .cv-detail__action-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html:not(.tv) #series-modal .cv-detail__upnext { width: min(65%, calc(500 * var(--cv-dp))); padding: var(--cv-sp-2); background: color-mix(in srgb, var(--cv-bg) 55%, transparent); border-color: var(--cv-stroke-2); }
+html:not(.tv) #series-modal .cv-detail__upnext-thumb { width: calc(96 * var(--cv-dp)); }
+html:not(.tv) #series-modal .cv-detail__upnext-title { font: var(--cv-type-body-sm); font-weight: var(--cv-fw-title); }
+html:not(.tv) #series-modal .cv-detail__mute { bottom: var(--cv-sp-20); right: var(--cv-series-inset); }
+
+/* Même succession de blocs et mêmes composants premium que la fiche film. */
+html:not(.tv) #series-modal .cv-series__body {
+  display: flex; flex-direction: column;
+}
+html:not(.tv) #series-modal #series-episodes-section { padding-inline: var(--cv-gutter); min-width: 0; gap: var(--cv-sp-4); }
+html:not(.tv) #series-modal .cv-detail__episodes-head { padding: 0; flex-wrap: wrap; }
+html:not(.tv) #series-modal .cv-detail__episodes-head .cv-detail__h { margin-inline-end: auto; }
+html.tv #series-modal.is-tv-down .cv-detail__episodes-head:has(#series-spoilers-btn:not([hidden])) + .cv-season-tabs {
+  padding-inline-end: calc(var(--cv-gutter) + 390 * var(--cv-dp));
+}
+html:not(.tv) #series-modal .cv-season-tabs { position: relative; top: auto; margin: 0; padding: 0; gap: var(--cv-sp-3); background: transparent; }
+html:not(.tv) #series-modal .cv-season-tabs .cv-seg__item { border: 1px solid var(--cv-stroke-2); border-radius: var(--cv-r-pill); background: var(--cv-fill-1); }
+html:not(.tv) #series-modal .cv-season-tabs .cv-seg__item[aria-selected="true"] { border-color: var(--cv-accent); color: var(--cv-accent); background: var(--cv-accent-soft); }
+html:not(.tv) #series-modal .cv-season-tabs .cv-seg__item[aria-selected="true"] .cv-season-tabs__count { color: var(--cv-text-2); opacity: 1; }
+html:not(.tv) #series-modal .cv-detail__episodes-panel { padding: 0; }
+html:not(.tv) #series-modal .cv-episodes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cv-sp-3); }
+html:not(.tv) #series-modal .cv-episode { height: calc(168 * var(--cv-dp)); border: 1px solid var(--cv-stroke-1); border-radius: var(--cv-r-lg); background: linear-gradient(110deg, var(--cv-fill-1), transparent), var(--cv-bg); }
+html:not(.tv) #series-modal .cv-episode__main { display: grid; grid-template-columns: calc(224 * var(--cv-dp)) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-template-areas: "thumb body"; gap: var(--cv-sp-5); padding: var(--cv-sp-4) calc(var(--cv-hit-min) + var(--cv-sp-5)) var(--cv-sp-4) var(--cv-sp-4); }
+html:not(.tv) #series-modal .cv-episode__thumb { width: 100%; align-self: center; border-radius: var(--cv-r-sm); box-shadow: var(--cv-image-outline); }
+html:not(.tv) #series-modal .cv-episode__thumb img.is-fallback { opacity: .55; }
+html:not(.tv) #series-modal .cv-episode__num { top: var(--cv-sp-2); left: var(--cv-sp-2); }
+html:not(.tv) #series-modal .cv-episode__next { top: var(--cv-sp-2); right: var(--cv-sp-2); }
+html:not(.tv) #series-modal .cv-episode__body { grid-area: body; display: flex; flex-direction: column; justify-content: center; gap: var(--cv-sp-2); min-width: 0; }
+html:not(.tv) #series-modal .cv-episode__title { align-self: stretch; text-align: left; font: var(--cv-type-title); -webkit-line-clamp: 2; line-clamp: 2; }
+html:not(.tv) #series-modal .cv-episode__title-index { display: none; }
+html:not(.tv) #series-modal .cv-episode__meta { color: var(--cv-text-2); font: var(--cv-type-body-sm); }
+html:not(.tv) #series-modal .cv-episode__synopsis { margin: 0; color: var(--cv-text-2); font: var(--cv-type-body-sm); -webkit-line-clamp: 2; line-clamp: 2; }
+html:not(.tv) #series-modal .cv-episode__menu { top: 50%; right: var(--cv-sp-2); transform: translateY(-50%); border-radius: var(--cv-r-pill); background: var(--cv-fill-1); }
+html:not(.tv) #series-modal .cv-episode.is-progress { border-color: color-mix(in srgb, var(--cv-accent) 40%, var(--cv-stroke-1)); }
+html:not(.tv) #series-modal .cv-episode.is-progress .cv-episode__main { background: color-mix(in srgb, var(--cv-accent) 6%, transparent); box-shadow: inset var(--cv-sp-1) 0 0 var(--cv-accent); }
+html:not(.tv) #series-modal .cv-episode__main:focus-visible { box-shadow: var(--cv-focus-ring-shadow); }
+html:not(.tv) #series-modal .cv-detail__episodes-more { justify-self: center; min-width: min(100%, calc(340 * var(--cv-dp))); border: 1px solid var(--cv-stroke-2); border-radius: var(--cv-r-pill); background: var(--cv-fill-1); }
+html:not(.tv) #series-modal .cv-episodes__empty { grid-column: 1 / -1; }
+
+html:not(.tv) #series-modal [hidden], html:not(.tv) #series-modal .hidden { display: none; }
+html.tv #series-modal :is(.cv-series__masthead,.cv-series__controls) { display: contents; }
+html.tv #series-modal :is(.cv-series__intro,.cv-series__genres,.cv-series__about-heading) { display: none; }
+
+@container (max-width: 800px) {
+  html:not(.tv) #series-modal .cv-detail__titleblock > :not(.cv-series__controls):not(.cv-detail__skel) { max-width: 68%; }
+  html:not(.tv) #series-modal .cv-series__controls { max-width: 86%; }
+  html:not(.tv) #series-modal .cv-episode__main { grid-template-columns: calc(176 * var(--cv-dp)) minmax(0, 1fr); gap: var(--cv-sp-4); }
+  html:not(.tv) #series-modal .cv-detail__upnext { width: min(68%, calc(500 * var(--cv-dp))); }
+}
+@container (max-width: 599px) {
+  html:not(.tv) #series-modal .cv-series__masthead { min-height: 0; }
+  html:not(.tv) #series-modal .cv-detail__hero { height: calc(360 * var(--cv-dp)); }
+  html:not(.tv) #series-modal .cv-detail__backdrop { object-position: 65% top; }
+  html:not(.tv) #series-modal .cv-detail__scrim { background: linear-gradient(0deg, var(--cv-bg), transparent 85%), linear-gradient(180deg, var(--cv-scrim), transparent 45%); }
+  html:not(.tv) #series-modal .cv-detail__titleblock { padding-top: calc(120 * var(--cv-dp)); padding-bottom: var(--cv-sp-5); gap: var(--cv-sp-3); }
+  html:not(.tv) #series-modal .cv-detail__titleblock > :not(.cv-series__controls):not(.cv-detail__skel) { max-width: 100%; }
+  html:not(.tv) #series-modal .cv-detail__titleblock > .cv-detail__logo:not([hidden]) { max-width: 80%; max-height: var(--cv-sp-20); }
+  html:not(.tv) #series-modal .cv-series__controls { max-width: 100%; gap: var(--cv-sp-2); }
+  html:not(.tv) #series-modal .cv-detail__cta { flex-basis: 100%; }
+  html:not(.tv) #series-modal .cv-detail__cta .cv-btn { width: 100%; }
+  html:not(.tv) #series-modal .cv-detail__action { min-height: var(--cv-hit-min); padding-inline: var(--cv-sp-3); }
+  html:not(.tv) #series-modal :is(#series-watched-btn,#series-share-btn,#series-ost-btn) { position: static; flex: none; }
+  html:not(.tv) #series-modal #series-watched-btn { margin-left: auto; }
+  html:not(.tv) #series-modal #series-upnext { width: 100%; }
+  html:not(.tv) #series-modal .cv-episode { height: calc(184 * var(--cv-dp)); }
+  html:not(.tv) #series-modal .cv-episode__main { grid-template-columns: calc(116 * var(--cv-dp)) minmax(0, 1fr); gap: var(--cv-sp-3); padding: var(--cv-sp-3) calc(var(--cv-hit-min) + var(--cv-sp-2)) var(--cv-sp-3) var(--cv-sp-3); }
+  html:not(.tv) #series-modal .cv-episode__title { font: var(--cv-type-body); font-weight: var(--cv-fw-title); }
+  html:not(.tv) #series-modal .cv-episode__meta { font: var(--cv-type-caption); gap: var(--cv-sp-1); }
+  html:not(.tv) #series-modal .cv-episode__num { top: var(--cv-sp-1); left: var(--cv-sp-1); }
+  html:not(.tv) #series-modal .cv-episode__next { top: auto; bottom: var(--cv-sp-2); right: var(--cv-sp-1); }
+  html:not(.tv) #series-modal .cv-episode__synopsis { -webkit-line-clamp: 2; line-clamp: 2; }
+}

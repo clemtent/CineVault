@@ -1,0 +1,91 @@
+CinéVault — licences
+====================
+
+Le code de CinéVault est publié sous la GNU GPL version 3 ou toute version ultérieure
+(fichier LICENSE). Ce dépôt contient aussi du code et des fichiers tiers, chacun sous sa
+propre licence, compatible avec la GPL-3.0 :
+
+spicy-motion — static/vendor/spicy-motion et flutter_app/assets/lyrics/vendor/spicy-motion
+  Animations des paroles, adaptées de Spicy Lyrics (https://github.com/Spikerko/spicy-lyrics) :
+  GNU AGPL version 3 (LICENSE-AGPL-3.0.txt), avec des parties MIT (Fraktality/spr,
+  cubic-spline, d3-ease). Détails et sources exactes : NOTICE.txt dans ces dossiers.
+  L'AGPL demande d'offrir le code source aux personnes qui l'utilisent par le réseau :
+  ce dépôt public le fait.
+hls.js 1.5 — static/lib/hls.min.js, CineVault-Lite/ui/lib/hls.min.js : licence Apache 2.0.
+three.js et three-globe — static/lib/globe : licence MIT. Image « Blue Marble » de la
+  Terre : NASA (domaine public).
+Police Inter — static/accueil, flutter_app/assets/media/fonts : SIL Open Font License 1.1.
+video_player_android — flutter_app/third_party/video_player_android : licence BSD
+  (auteurs de Flutter), voir son fichier LICENSE.
+Microsoft Edge WebView2 — desktop_app/native-tv : licence Microsoft (WEBVIEW2-LICENSE.txt).
+  Les DLL ne sont pas dans le dépôt ; elles viennent du paquet NuGet Microsoft.Web.WebView2.
+
+Les images de films de la vitrine (affiches TMDB) ne sont pas incluses.
+
+TMDB : This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+------------------------------------------------------------------------------------------
+Le texte qui suit accompagne le paquet Windows « CinéVault Serveur » bâti par
+tools/build_server_standalone.py --public (chemins runtime\…). Le dépôt de code
+lui-même ne contient ni FFmpeg, ni Python, ni yt-dlp.
+------------------------------------------------------------------------------------------
+
+CinéVault Serveur — composants et services tiers
+=================================================
+
+CinéVault Serveur est un logiciel indépendant. Il n'est ni produit, ni approuvé, ni
+certifié par les projets et services nommés ci-dessous. CinéVault ne fournit aucun film,
+aucune série ni aucune chaîne : il organise et diffuse les fichiers de la personne qui
+l'installe, sur son propre ordinateur.
+
+
+1. Logiciels livrés dans ce paquet
+----------------------------------
+
+FFmpeg — runtime\ffmpeg\ffmpeg.exe et ffprobe.exe
+  Licence : GNU GPL version 3 (runtime\ffmpeg\LICENSE.txt). Build « full » de
+  www.gyan.dev, compilé avec --enable-gpl et --enable-version3, sans composant « nonfree ».
+  Il inclut notamment deux encodeurs sous GNU GPL v2 ou plus :
+    - x264 (H.264) : https://code.videolan.org/videolan/x264
+    - x265 (HEVC)  : https://bitbucket.org/multicoreware/x265_git
+  Versions exactes, liste complète des bibliothèques et accès au code source :
+  runtime\ffmpeg\SOURCES.txt et runtime\ffmpeg\README-build.txt.
+  FFmpeg est un programme séparé, lancé par CinéVault en sous-processus ; il n'est pas modifié.
+
+yt-dlp — runtime\python\Lib\site-packages\yt_dlp
+  Licence : The Unlicense (domaine public). https://github.com/yt-dlp/yt-dlp
+  Sert aux clips et extraits vidéo de YouTube. Chaque personne qui l'utilise reste
+  responsable du respect des conditions d'utilisation de YouTube et du droit d'auteur.
+
+CPython — runtime\python : licence PSF (runtime\python\LICENSE.txt).
+
+Bibliothèques Python — runtime\python\Lib\site-packages (Flask, Waitress, Requests…) :
+  chacune avec sa licence dans son dossier *.dist-info.
+
+Console Régie — CineVault-Serveur.exe et ses DLL : Flutter (licence BSD) et ses greffons
+  (window_manager, tray_manager, file_selector, screen_retriever : licences MIT ou BSD).
+
+
+2. Données et services en ligne
+-------------------------------
+
+TMDB (The Movie Database) — affiches, résumés, distributions, bandes-annonces.
+  This product uses the TMDB API but is not endorsed or certified by TMDB.
+  Ce produit utilise l'API TMDB, mais n'est ni approuvé ni certifié par TMDB.
+  Chaque installation utilise SA PROPRE clé TMDB gratuite (assistant de premier lancement,
+  ou Paramètres → Bibliothèques), soumise aux conditions de TMDB :
+  https://www.themoviedb.org/api-terms-of-use
+
+iptv-org — TV en direct : listes publiques de chaînes en libre accès.
+  https://github.com/iptv-org/iptv — licence The Unlicense (domaine public).
+  CinéVault ne fournit aucune chaîne : il relaie, pour le foyer, des flux publics listés par
+  ce projet. Les flux et les programmes restent la propriété de leurs diffuseurs.
+
+Guides TV — guides XMLTV publics (xmltvfr.fr, epgshare01.online, epg.pw, epg.kanya.io…),
+  propriété de leurs auteurs respectifs.
+
+YouTube — lecture de clips et d'extraits avec yt-dlp, selon les conditions de YouTube.
+
+Services facultatifs — Spotify, Genius, Last.fm et RapidAPI (Shazam, Rotten Tomatoes) ne
+  sont utilisés que si la personne fournit ses propres clés (variables d'environnement).
+  La version publique n'en contient aucune.

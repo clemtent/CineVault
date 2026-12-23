@@ -1,0 +1,86 @@
+{
+  "name": "cinevault-desktop",
+  "version": "1.0.18",
+  "private": true,
+  "description": "CinéVault pour Windows — votre médiathèque à la maison et à distance",
+  "author": "CinéVault",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "prebuild": "node scripts/prepare-native-tv.js",
+    "build": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "44.7.2",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "ca.cinevault.desktop",
+    "productName": "CinéVault",
+    "directories": {
+      "output": "../dist/windows"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "core.js",
+      "offline.js",
+      "pip-bounds.js",
+      "dual-screen.js",
+      "updates.js",
+      "release-format.js",
+      "release-public.pem",
+      "defaults.json",
+      "ui/**/*",
+      "assets/**/*",
+      "native-tv.js"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/cinevault.ico",
+      "executableName": "CineVault",
+      "artifactName": "CineVault-Windows-${version}.exe"
+    },
+    "portable": {
+      "requestExecutionLevel": "user"
+    },
+    "nsis": {
+      "artifactName": "CineVault-Windows-Installation-${version}.exe",
+      "include": "scripts/installer.nsh",
+      "perMachine": false
+    },
+    "extraResources": [
+      {
+        "from": "../static/vendor/spicy-motion",
+        "to": "spicy-lyrics",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "native-tv",
+        "to": "native-tv",
+        "filter": [
+          "CineVaultTvHost.exe",
+          "CineVaultTvHost.cs",
+          "Microsoft.Web.WebView2.Core.dll",
+          "WebView2Loader.dll",
+          "WEBVIEW2-LICENSE.txt",
+          "channels.json"
+        ]
+      }
+    ]
+  }
+}

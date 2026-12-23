@@ -1,0 +1,53 @@
+/* Selected 3: one immersive resume card and the original remaining cards underneath. */
+html:not(.tv) #view-home .cv-home-featured-grid { grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); align-items: stretch; }
+html:not(.tv) #view-home .cv-home-featured-grid:has(#home-resume:empty),html:not(.tv) #view-home .cv-home-featured-grid:has(#hero.is-empty) { grid-template-columns: minmax(0,1fr); }
+html:not(.tv) #view-home .cv-home-featured-grid > #hero { height: auto; min-height: clamp(calc(500 * var(--cv-dp)),38vw,calc(640 * var(--cv-dp))); }
+#view-home #home-resume:has(.cv-resume-immersive) { display: flex; height: clamp(calc(500 * var(--cv-dp)),38vw,calc(640 * var(--cv-dp))); min-width: 0; max-height: none; padding: 0; overflow: hidden; border-color: var(--cv-stroke-2); background: linear-gradient(150deg,var(--cv-fill-1),transparent 60%),var(--cv-surface-1); box-shadow: var(--cv-sheen),var(--cv-e2); }
+#view-home #home-resume .cv-resume-immersive { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; min-width: 0; gap: 0; }
+#view-home #home-resume .cv-resume-immersive > .cv-row__head { position: absolute; inset: 0 0 auto; z-index: calc(var(--cv-z-raised) + 2); padding: var(--cv-sp-5) var(--cv-sp-5) var(--cv-sp-8); margin: 0; background: linear-gradient(180deg,color-mix(in srgb,var(--cv-bg) 88%,transparent),color-mix(in srgb,var(--cv-bg) 42%,transparent) 48%,transparent); pointer-events: none; }
+#view-home #home-resume .cv-resume-main { flex: 1; min-height: calc(260 * var(--cv-dp)); width: auto; margin: 0; }
+#view-home #home-resume .cv-resume-main > .cv-card__link { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: var(--cv-sp-2); height: 100%; padding: var(--cv-sp-16) var(--cv-sp-6) var(--cv-sp-8); border: 0; border-radius: 0; background: var(--cv-surface-1); overflow: hidden; }
+#view-home #home-resume .cv-resume-main .cv-card__art { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; background: transparent; }
+#view-home #home-resume .cv-resume-main .cv-card__art::after { content: ""; position: absolute; inset: 0; z-index: var(--cv-z-base); pointer-events: none; background: linear-gradient(0deg,var(--cv-surface-1),color-mix(in srgb,var(--cv-surface-1) 78%,transparent) 24%,transparent 75%),linear-gradient(90deg,color-mix(in srgb,var(--cv-bg) 78%,transparent),transparent 85%); }
+#view-home #home-resume .cv-resume-main .cv-card__img { object-fit: cover; object-position: 65% center; }
+#view-home #home-resume .cv-resume-main .cv-card__playdisc { display: none; }
+#view-home #home-resume .cv-resume-main .cv-card__title { position: relative; grid-column: auto; max-width: 90%; color: var(--cv-text-1); font: var(--cv-type-headline); line-height: 1.12; letter-spacing: var(--cv-ls-title); white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+#view-home #home-resume .cv-resume-main .cv-card__meta { position: relative; grid-column: auto; align-items: flex-start; gap: var(--cv-sp-2); width: 100%; color: var(--cv-text-2); font: var(--cv-type-body-sm); }
+#view-home #home-resume .cv-resume-main .cv-card__meta > span { max-width: 100%; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+#view-home #home-resume .cv-resume-main .cv-remaining { color: var(--cv-accent); font-weight: var(--cv-fw-label); }
+.cv-resume-cta { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: var(--cv-sp-2); min-height: var(--cv-btn-h-md); margin-top: var(--cv-sp-2); padding-inline: var(--cv-sp-5); border-radius: var(--cv-r-pill); background: var(--cv-cta); color: var(--cv-cta-ink); font: var(--cv-type-label); box-shadow: var(--cv-e1); }
+.cv-resume-cta svg { width: var(--cv-icon-md); height: var(--cv-icon-md); }
+#view-home #home-resume .cv-resume-main .cv-card__progress { left: var(--cv-sp-6); right: var(--cv-sp-6); bottom: var(--cv-sp-3); background: var(--cv-progress-track); }
+#view-home #home-resume .cv-resume-main .cv-card__actions { display: flex; flex-direction: row; align-items: center; inset: var(--cv-sp-3) var(--cv-sp-3) auto auto; width: auto; height: auto; padding: 0; border: 0; border-radius: var(--cv-r-pill); background: var(--cv-surface-overlay); aspect-ratio: auto; opacity: 0; visibility: visible; scale: 1; transition: opacity var(--cv-dur-fast) var(--cv-ease-standard); }
+#view-home #home-resume .cv-resume-main .cv-card__actions [data-act="remove"] { display: none; }
+#view-home #home-resume .cv-resume-main .cv-card__actions button { pointer-events: auto; }
+#view-home #home-resume .cv-resume-main:is(:hover,:focus-within) .cv-card__actions { opacity: 1; }
+#view-home #home-resume .cv-resume-main .cv-card__badge-a { top: var(--cv-sp-4); right: var(--cv-sp-16); left: auto; max-width: calc(100% - 2 * var(--cv-sp-16) - var(--cv-sp-12)); }
+#view-home #home-resume .cv-resume-main:is(:hover,:focus-within) .cv-card__art { scale: 1; }
+#view-home #home-resume .cv-resume-main .cv-card__link:focus-visible { box-shadow: inset 0 0 0 var(--cv-focus-ring-w) var(--cv-focus-ring); }
+#view-home #home-resume .cv-resume-next { display: flex; justify-content: space-between; gap: var(--cv-sp-3); padding: var(--cv-sp-4) var(--cv-sp-5) var(--cv-sp-2); color: var(--cv-text-2); font: var(--cv-type-caption); }
+#view-home #home-resume .cv-resume-next > span:last-child { color: var(--cv-text-2); }
+#view-home #home-resume .cv-resume-immersive > .cv-row__viewport { flex: none; padding-bottom: var(--cv-sp-4); overflow: hidden; }
+#view-home #home-resume .cv-resume-immersive > .cv-row__viewport[hidden] { display: none; }
+#view-home #home-resume .cv-resume-immersive .cv-row__track { display: flex; flex-direction: row; align-items: flex-start; gap: var(--cv-sp-3); height: auto; padding: var(--cv-sp-1) var(--cv-sp-5) var(--cv-sp-2); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: thin; scroll-padding-inline: var(--cv-sp-5); }
+#view-home #home-resume .cv-resume-immersive .cv-row__track > .cv-card { flex: 0 0 calc(146 * var(--cv-dp)); width: calc(146 * var(--cv-dp)); }
+#view-home #home-resume .cv-resume-immersive .cv-row__track .cv-card__link { position: relative; display: block; padding: 0; border: 1px solid var(--cv-stroke-1); border-radius: var(--cv-r-md); overflow: hidden; background: var(--cv-surface-1); }
+#view-home #home-resume .cv-resume-immersive .cv-row__track .cv-card__art { width: 100%; aspect-ratio: 16 / 9; border-radius: 0; }
+#view-home #home-resume .cv-resume-immersive .cv-row__track .cv-card__title { padding: var(--cv-sp-2) var(--cv-sp-2) 0; font: var(--cv-type-label); }
+#view-home #home-resume .cv-resume-immersive .cv-row__track .cv-card__meta { padding: var(--cv-sp-1) var(--cv-sp-2) var(--cv-sp-2); gap: var(--cv-sp-1); font: var(--cv-type-caption); }
+#view-home #home-resume .cv-resume-immersive .cv-row__track .cv-card__meta > span:first-child { display: none; }
+#view-home #home-resume .cv-resume-immersive .cv-row__track .cv-card__actions { display: none; }
+@media (max-width: 1023px) {
+  html:not(.tv) #view-home .cv-home-featured-grid { grid-template-columns: minmax(0,1fr); }
+  html:not(.tv) #view-home .cv-home-featured-grid > #hero { min-height: calc(460 * var(--cv-dp)); }
+  #view-home #home-resume:has(.cv-resume-immersive) { height: calc(520 * var(--cv-dp)); }
+}
+@media (max-width: 599px) {
+  #view-home #home-resume .cv-resume-main .cv-card__badge-a { display: none; }
+  #view-home #home-resume:has(.cv-resume-immersive) { height: calc(520 * var(--cv-dp)); }
+  #view-home #home-resume .cv-resume-main > .cv-card__link { padding-inline: var(--cv-sp-4); }
+  #view-home #home-resume .cv-resume-main .cv-card__title { font: var(--cv-type-title-lg); }
+  #view-home #home-resume .cv-resume-main .cv-card__progress { left: var(--cv-sp-4); right: var(--cv-sp-4); }
+}
+@media (hover: none) { #view-home #home-resume .cv-resume-main .cv-card__actions { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #view-home #home-resume .cv-resume-main .cv-card__actions { transition: none; } }

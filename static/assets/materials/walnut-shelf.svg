@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="160" viewBox="0 0 1024 160" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="walnut" x2="0" y2="1"><stop stop-color="#8d603b"/><stop offset=".2" stop-color="#674129"/><stop offset=".52" stop-color="#76492d"/><stop offset=".83" stop-color="#52321f"/><stop offset="1" stop-color="#382219"/></linearGradient>
+    <filter id="fibres" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".004 .35" numOctaves="3" seed="27" stitchTiles="stitch" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncR type="linear" slope=".75" intercept=".37"/><feFuncG type="linear" slope=".75" intercept=".37"/><feFuncB type="linear" slope=".75" intercept=".37"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+    </filter>
+    <pattern id="vessels" width="1024" height="160" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#2c180f" stroke-width="1" opacity=".42">
+        <path d="M0 12C110 2 200 22 330 13S550 6 690 12 895 20 1024 9M0 22C170 17 208 36 390 24S580 14 740 24 920 30 1024 19M0 39C120 20 205 59 332 35S545 29 681 35 899 47 1024 33M0 53C130 32 195 83 330 51S524 48 650 53 865 65 1024 47M0 67C130 42 208 104 337 66S520 62 659 67 848 79 1024 60M0 83C130 64 226 117 350 83S525 74 677 84 875 93 1024 79M0 99C139 79 224 133 352 101S536 91 690 98 876 109 1024 95M0 117C145 101 228 143 377 119S573 107 736 116 908 126 1024 114M0 138C145 121 236 151 390 136S626 127 770 137 930 145 1024 134M0 153C190 138 266 165 460 151S737 143 1024 151"/>
+        <path d="M118 65C156 41 221 45 263 67 222 91 164 93 118 65ZM138 65C175 52 216 53 244 67 218 81 170 84 138 65ZM165 66C183 59 208 59 225 67 210 73 184 75 165 66Z"/>
+        <path d="M720 116C762 96 846 98 890 117 854 137 761 137 720 116ZM744 117C785 107 830 108 865 118 826 128 781 128 744 117Z"/>
+      </g>
+      <g fill="none" stroke="#c09665" stroke-width=".7" opacity=".28"><path d="M0 15C180 10 225 28 371 16S633 8 811 18 945 17 1024 14M0 44C152 26 211 70 344 44S586 36 758 47 928 52 1024 41M0 75C139 55 217 113 351 75S590 70 799 79 930 84 1024 71M0 108C153 88 226 142 383 108S611 103 792 112 936 114 1024 105M0 145C155 130 238 156 416 143S750 134 1024 142"/></g>
+    </pattern>
+  </defs>
+  <path fill="url(#walnut)" filter="url(#fibres)" d="M0 0h1024v160H0z"/>
+  <path fill="url(#vessels)" d="M0 0h1024v160H0z"/>
+</svg>

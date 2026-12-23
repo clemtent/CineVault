@@ -1,0 +1,978 @@
+/* =========================================================================
+   CinéVault · tokens.css · Design system v3 (base « Hybride » + greffes)
+   -------------------------------------------------------------------------
+   Fichier AUTONOME : aucun @import, aucune url(), aucune variable venue
+   d'un autre fichier. Référence complète : DESIGN_SYSTEM.md.
+
+   RÈGLES D'EMPLOI
+   • Toutes les variables sont préfixées --cv- : aucune collision avec les
+     variables historiques de style.css (--bg, --accent, --text3…). Les alias
+     historiques (--bg: var(--cv-bg)…) vivent dans cv-legacy.css, chargé
+     APRÈS style.css (DESIGN_SYSTEM.md §10.2.2).
+   • Charger ce fichier EN PREMIER, avant style.css.
+   • Les écrans consomment les jetons sémantiques (--cv-bg, --cv-text-2…) et
+     les jetons de composant (--cv-btn-h-md…), jamais une valeur en dur.
+   • Unité : toute dimension vaut N × var(--cv-dp). 1 dp = 1 px CSS, sauf en
+     mode TV (html.tv) où 1 dp = largeur de la fenêtre / 960. Une seule table
+     de valeurs « dp » sert donc au web ET à l'APK (Flutter : 1 dp = 1 px
+     logique ; Android TV 1080p = 960 × 540 dp).
+   • Points de rupture (largeur de fenêtre) :
+       compact < 600 ≤ medium < 1024 ≤ expanded < 1440 ≤ large
+       + paliers de colonnes (affiches visibles) : 720, 1024, 1280, 1440, 1760, 2200
+       TV = classe html.tv (détection explicite, JAMAIS déduite de la largeur).
+   • Préférences : html.perf ou body.no-animations = pas de flou (verre peint) ;
+     body.no-animations ou prefers-reduced-motion = pas de mouvement.
+   • Densité des affiches : <html data-cv-density="compact|large"> (+1/-1 col).
+   • Accent personnalisé : le JS pose en style inline sur <html> les 6 jetons
+     --cv-accent, -hover, -pressed, -ink, -soft, -rgb (algorithme §3.3 du
+     DESIGN_SYSTEM). Tout le reste (--cv-progress, --cv-focus-glow…) suit.
+   • Source de vérité cible : design/tokens.json → tools/gen_tokens.py, qui
+     génère ce fichier ET flutter_app/lib/src/design/cv_tokens.dart.
+   ========================================================================= */
+
+:root {
+  color-scheme: dark;
+
+  /* ── 0. Unité ─────────────────────────────────────────────────────────── */
+  --cv-dp: 1px;
+
+  /* ── 1. Couleurs : fonds et surfaces (opaques, « nuit de salle ») ─────── */
+  --cv-bg: #090B10;                       /* fond d'app, lecteur, fiches      */
+  --cv-surface-1: #10141C;                /* rail, cartes de liste, panneaux  */
+  --cv-surface-2: #171C27;                /* feuilles, menus, champs, squelette */
+  --cv-surface-3: #212836;                /* survol, ligne focalisée, reflet  */
+  --cv-surface-overlay: rgba(9, 11, 16, .92);   /* barre opaque, repli du verre */
+  --cv-surface-player: rgba(16, 20, 28, .94);   /* panneaux au-dessus d'une vidéo */
+  --cv-fill-1: rgba(255, 255, 255, .06);  /* survol discret (fantôme, lignes)  */
+  --cv-fill-2: rgba(255, 255, 255, .12);  /* contrôles translucides au repos   */
+  --cv-fill-3: rgba(255, 255, 255, .18);  /* survol des contrôles translucides */
+  --cv-stroke-1: rgba(255, 255, 255, .08); /* séparateurs                      */
+  --cv-stroke-2: rgba(255, 255, 255, .14); /* bordures de verre, menus, champs */
+  --cv-stroke-3: rgba(255, 255, 255, .24); /* bord de badge, contour marqué    */
+  --cv-scrim: rgba(9, 11, 16, .85);       /* sous tout texte posé sur image   */
+  --cv-veil: rgba(0, 0, 0, .72);          /* derrière une modale (JAMAIS de flou) */
+
+  /* ── 2. Texte (opaque : contraste stable quel que soit le fond) ──────── */
+  --cv-text-1: #F3F5F8;        /* 18,0:1 sur bg · titres, libellés            */
+  --cv-text-2: #B9C0CC;        /* 10,8:1 sur bg · synopsis, méta              */
+  --cv-text-3: #8D96A6;        /*  6,6:1 sur bg · légendes (INTERDIT sur image et sur verre) */
+  --cv-text-disabled: #6B7384; /* désactivé uniquement                        */
+  --cv-text-on-light: #090B10; /* encre sur fond blanc                        */
+
+  /* ── 3. Action principale : BLANC (Lecture, Passer, sélection unique) ── */
+  --cv-cta: #FFFFFF;
+  --cv-cta-hover: #E6E8EC;
+  --cv-cta-pressed: #D5D8DE;
+  --cv-cta-ink: #090B10;                  /* 19,7:1 sur le blanc              */
+  --cv-cta-disabled: rgba(255, 255, 255, .24);
+
+  /* ── 4. Accent CYAN = toi et l'interface (progression, sélection, liens) */
+  --cv-accent: #4FC3FF;                   /* 9,9:1 sur bg                     */
+  --cv-accent-hover: #7BD2FF;             /* = mix(accent, blanc, 25 %)       */
+  --cv-accent-pressed: #43A6D9;           /* = mix(accent, noir, 15 %)        */
+  --cv-accent-ink: #04121C;               /* texte sur accent : 9,6:1         */
+  --cv-accent-soft: #142836;              /* = accent 16 % sur bg (opaque)    */
+  --cv-accent-rgb: 79, 195, 255;          /* pour rgba(var(--cv-accent-rgb), a) */
+
+  /* ── 5. OR de marque = le « C » du logo (jamais un fond de bouton) ───── */
+  --cv-gold: #E8B84B;                     /* corps du logo · 10,7:1 sur bg    */
+  --cv-gold-hi: #F8E880;                  /* reflet du logo (dégradés)        */
+  --cv-gold-deep: #C8A030;                /* ombre du logo (dégradés)         */
+  --cv-gold-ink: #1A1204;                 /* texte sur or : 10,1:1            */
+  --cv-gold-soft: #282318;                /* or 14 % sur bg                   */
+
+  /* ── 6. États de bibliothèque et signaux ─────────────────────────────── */
+  --cv-watched: #3DD68C;                  /* vu / terminé · 10,5:1 sur bg     */
+  --cv-watched-ink: #04140B;
+  --cv-watched-soft: #0F231F;
+  --cv-progress: var(--cv-accent);        /* en cours                         */
+  --cv-progress-track: rgba(255, 255, 255, .25);        /* piste sur surface unie */
+  --cv-progress-track-on-image: rgba(9, 11, 16, .75);   /* piste posée sur une image */
+  --cv-progress-buffer: rgba(255, 255, 255, .45);
+  --cv-new: var(--cv-gold);               /* NOUVEAU (ajouté < 14 j)          */
+  --cv-new-ink: var(--cv-gold-ink);
+  --cv-new-ep: var(--cv-accent);          /* +3 ÉP. / NOUVEL ÉP. / À SUIVRE    */
+  --cv-new-ep-ink: var(--cv-accent-ink);
+  --cv-live: #CC2B31;                     /* fond EN DIRECT, texte blanc 5,3:1 */
+  --cv-live-ink: #FFFFFF;
+  --cv-live-text: #FF5A5F;                /* point / texte direct sur fond sombre */
+  --cv-danger: #FF6B6B;                   /* erreur (texte) · blanc dessus INTERDIT */
+  --cv-danger-ink: #1A0505;
+  --cv-danger-soft: #2B181D;
+  --cv-warning: #FF9F43;                  /* hors ligne, disque absent (+ icône toujours) */
+  --cv-warning-ink: #1F1206;
+  --cv-warning-soft: #2B2017;
+  --cv-success: var(--cv-watched);
+  --cv-info: var(--cv-accent);
+  --cv-ambient: rgba(9, 11, 16, 0);       /* teinte dominante du backdrop (JS, alpha ≤ .12) */
+
+  /* ── 7. Focus : anneau BLANC + écart sombre opaque + halo cyan ───────── */
+  --cv-focus-ring: #FFFFFF;
+  --cv-focus-gap: var(--cv-bg);
+  --cv-focus-glow: rgba(var(--cv-accent-rgb), .40);
+  --cv-focus-gap-w: calc(2 * var(--cv-dp));
+  --cv-focus-ring-w: calc(3 * var(--cv-dp));
+
+  /* ── 8. Matériaux ────────────────────────────────────────────────────── */
+  --cv-glass-bg: rgba(16, 20, 28, .78);                 /* verre vivant (flou)  */
+  --cv-glass-filter: blur(20px) saturate(150%);
+  --cv-glass-filter-sheet: blur(24px) saturate(150%);
+  --cv-glass-border: var(--cv-stroke-2);
+  --cv-painted-bg: linear-gradient(160deg, #21242C 0%, #151921 100%); /* verre peint, 0 flou */
+  --cv-sheen: inset 0 1px 0 rgba(255, 255, 255, .14);   /* liseré spéculaire   */
+
+  /* ── 9. Dégradés ─────────────────────────────────────────────────────── */
+  --cv-grad-hero-bottom: linear-gradient(0deg, var(--cv-bg) 0%, rgba(9, 11, 16, .85) 22%, rgba(9, 11, 16, 0) 60%);
+  --cv-grad-hero-left: linear-gradient(90deg, rgba(9, 11, 16, .88) 0%, rgba(9, 11, 16, .55) 32%, rgba(9, 11, 16, 0) 60%);
+  --cv-grad-hero-top: linear-gradient(180deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, 0) 100%);
+  --cv-grad-hero-ambient: linear-gradient(0deg, var(--cv-ambient) 0%, rgba(9, 11, 16, 0) 60%);
+  --cv-grad-card: linear-gradient(0deg, rgba(0, 0, 0, .85) 0%, rgba(0, 0, 0, 0) 60%);
+  --cv-grad-row-edge-start: linear-gradient(90deg, rgba(9, 11, 16, .85) 0%, rgba(9, 11, 16, 0) 100%);
+  --cv-grad-row-edge-end: linear-gradient(270deg, rgba(9, 11, 16, .85) 0%, rgba(9, 11, 16, 0) 100%);
+  --cv-grad-chipbar: linear-gradient(180deg, var(--cv-bg) 70%, rgba(9, 11, 16, 0) 100%);
+  --cv-grad-player-top: linear-gradient(180deg, rgba(0, 0, 0, .70) 0%, rgba(0, 0, 0, 0) 100%);
+  --cv-grad-player-bottom: linear-gradient(0deg, rgba(0, 0, 0, .85) 0%, rgba(0, 0, 0, 0) 100%);
+  --cv-grad-jam: linear-gradient(135deg, #FF6BA8 0%, #A06BFF 100%);
+  --cv-grad-still-watching: linear-gradient(90deg, rgba(9, 11, 16, .92) 0%, rgba(9, 11, 16, .85) 45%, rgba(9, 11, 16, .40) 100%);
+  --cv-grad-top10: linear-gradient(180deg, var(--cv-gold-hi) 0%, var(--cv-gold) 100%);
+  --cv-grad-skeleton: linear-gradient(90deg, var(--cv-surface-2) 0%, var(--cv-surface-3) 50%, var(--cv-surface-2) 100%);
+
+  /* ── 10. Typographie (valeurs COMPACT ; surcharges plus bas) ─────────── */
+  --cv-font: "Inter", "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans CJK SC", "Noto Sans CJK KR", sans-serif;
+  --cv-font-mono: ui-monospace, "Cascadia Mono", Consolas, "Roboto Mono", monospace;
+
+  --cv-fs-display: calc(32 * var(--cv-dp));
+  --cv-fs-headline: calc(26 * var(--cv-dp));
+  --cv-fs-title-lg: calc(18 * var(--cv-dp));
+  --cv-fs-title: calc(16 * var(--cv-dp));
+  --cv-fs-body: calc(15 * var(--cv-dp));
+  --cv-fs-body-sm: calc(13 * var(--cv-dp));
+  --cv-fs-label: calc(14 * var(--cv-dp));
+  --cv-fs-caption: calc(12 * var(--cv-dp));
+  --cv-fs-overline: calc(11 * var(--cv-dp));
+  --cv-fs-badge: calc(11 * var(--cv-dp));
+  --cv-fs-tab: calc(11 * var(--cv-dp));
+  --cv-fs-numeral: calc(96 * var(--cv-dp));
+  --cv-fs-player-time: calc(13 * var(--cv-dp));
+
+  --cv-fw-display: 800;
+  --cv-fw-headline: 800;
+  --cv-fw-title-lg: 700;
+  --cv-fw-title: 700;
+  --cv-fw-body: 400;
+  --cv-fw-body-sm: 500;
+  --cv-fw-label: 700;
+  --cv-fw-caption: 500;
+  --cv-fw-overline: 700;
+  --cv-fw-badge: 700;
+  --cv-fw-tab: 600;
+  --cv-fw-numeral: 900;
+  --cv-fw-player-time: 600;
+
+  --cv-lh-display: 1.05;
+  --cv-lh-headline: 1.15;
+  --cv-lh-title-lg: 1.25;
+  --cv-lh-title: 1.3;
+  --cv-lh-body: 1.5;
+  --cv-lh-body-sm: 1.4;
+  --cv-lh-label: 1.2;
+  --cv-lh-caption: 1.35;
+  --cv-lh-overline: 1.3;
+  --cv-lh-badge: 1;
+  --cv-lh-tab: 1.2;
+  --cv-lh-numeral: .8;
+  --cv-lh-player-time: 1;
+
+  --cv-ls-display: -.02em;
+  --cv-ls-headline: -.015em;
+  --cv-ls-title-lg: -.01em;
+  --cv-ls-title: 0;
+  --cv-ls-body: 0;
+  --cv-ls-body-sm: 0;
+  --cv-ls-label: .01em;
+  --cv-ls-caption: 0;
+  --cv-ls-overline: .12em;
+  --cv-ls-badge: .04em;
+  --cv-ls-tab: 0;
+  --cv-ls-numeral: -.04em;
+  --cv-ls-player-time: 0;
+
+  /* Raccourcis `font:` (graisse taille/interligne famille) */
+  --cv-type-display: var(--cv-fw-display) var(--cv-fs-display)/var(--cv-lh-display) var(--cv-font);
+  --cv-type-headline: var(--cv-fw-headline) var(--cv-fs-headline)/var(--cv-lh-headline) var(--cv-font);
+  --cv-type-title-lg: var(--cv-fw-title-lg) var(--cv-fs-title-lg)/var(--cv-lh-title-lg) var(--cv-font);
+  --cv-type-title: var(--cv-fw-title) var(--cv-fs-title)/var(--cv-lh-title) var(--cv-font);
+  --cv-type-body: var(--cv-fw-body) var(--cv-fs-body)/var(--cv-lh-body) var(--cv-font);
+  --cv-type-body-sm: var(--cv-fw-body-sm) var(--cv-fs-body-sm)/var(--cv-lh-body-sm) var(--cv-font);
+  --cv-type-label: var(--cv-fw-label) var(--cv-fs-label)/var(--cv-lh-label) var(--cv-font);
+  --cv-type-caption: var(--cv-fw-caption) var(--cv-fs-caption)/var(--cv-lh-caption) var(--cv-font);
+  --cv-type-overline: var(--cv-fw-overline) var(--cv-fs-overline)/var(--cv-lh-overline) var(--cv-font);
+  --cv-type-badge: var(--cv-fw-badge) var(--cv-fs-badge)/var(--cv-lh-badge) var(--cv-font);
+  --cv-type-tab: var(--cv-fw-tab) var(--cv-fs-tab)/var(--cv-lh-tab) var(--cv-font);
+  --cv-type-numeral: var(--cv-fw-numeral) var(--cv-fs-numeral)/var(--cv-lh-numeral) var(--cv-font);
+  --cv-type-player-time: var(--cv-fw-player-time) var(--cv-fs-player-time)/var(--cv-lh-player-time) var(--cv-font);
+
+  /* ── 11. Espacements (base 4) ────────────────────────────────────────── */
+  --cv-sp-0: 0px;
+  --cv-sp-1: calc(4 * var(--cv-dp));
+  --cv-sp-2: calc(8 * var(--cv-dp));
+  --cv-sp-3: calc(12 * var(--cv-dp));
+  --cv-sp-4: calc(16 * var(--cv-dp));
+  --cv-sp-5: calc(20 * var(--cv-dp));
+  --cv-sp-6: calc(24 * var(--cv-dp));
+  --cv-sp-8: calc(32 * var(--cv-dp));
+  --cv-sp-10: calc(40 * var(--cv-dp));
+  --cv-sp-12: calc(48 * var(--cv-dp));
+  --cv-sp-16: calc(64 * var(--cv-dp));
+  --cv-sp-20: calc(80 * var(--cv-dp));
+
+  /* Espacements sémantiques (compact) */
+  --cv-gutter: calc(16 * var(--cv-dp));        /* marge de page = départ des rangées */
+  --cv-safe-x: 0px;                            /* zone sûre TV                     */
+  --cv-safe-y: 0px;
+  --cv-card-gap: calc(8 * var(--cv-dp));       /* entre cartes d'une rangée        */
+  --cv-row-gap: calc(28 * var(--cv-dp));       /* entre rangées                    */
+  --cv-section-gap: calc(32 * var(--cv-dp));   /* entre blocs de fiche             */
+  --cv-pad-inner: calc(16 * var(--cv-dp));     /* padding cartes, feuilles, menus  */
+  --cv-row-head-gap: calc(8 * var(--cv-dp));   /* titre de rangée → piste          */
+  --cv-track-pad-y: calc(12 * var(--cv-dp));   /* réserve verticale pour l'échelle de focus */
+  --cv-list-row-h: calc(56 * var(--cv-dp));
+  --cv-hit-min: calc(44 * var(--cv-dp));       /* cible minimale (TV 56)           */
+
+  /* ── 12. Rayons (6 valeurs) ──────────────────────────────────────────── */
+  --cv-r-xs: calc(4 * var(--cv-dp));    /* badges, extrémités de barres      */
+  --cv-r-sm: calc(8 * var(--cv-dp));    /* affiches, vignettes 16:9          */
+  --cv-r-md: calc(12 * var(--cv-dp));   /* boutons, champs, menus, toasts    */
+  --cv-r-lg: calc(16 * var(--cv-dp));   /* panneaux, mini-lecteur, cartes    */
+  --cv-r-xl: calc(24 * var(--cv-dp));   /* feuilles (haut), modales          */
+  --cv-r-pill: 999px;                   /* chips, recherche, boutons ronds   */
+  --cv-card-radius: var(--cv-r-sm);     /* TV : 10 dp                        */
+
+  /* ── 13. Élévations ──────────────────────────────────────────────────── */
+  --cv-e0: none;
+  --cv-e1: 0 1px 2px rgba(0, 0, 0, .40);
+  --cv-e2: 0 8px 24px rgba(0, 0, 0, .45);
+  --cv-e3: 0 24px 64px rgba(0, 0, 0, .60);
+  --cv-inner-outline: inset 0 0 0 1px rgba(255, 255, 255, .06);  /* contour d'affiche */
+  --cv-image-outline: 0 0 0 2px rgba(9, 11, 16, .72);            /* badge / disque posé sur une image : 8,2:1 contre une affiche blanche */
+  --cv-focus-ring-shadow: 0 0 0 var(--cv-focus-gap-w) var(--cv-focus-gap), 0 0 0 calc(var(--cv-focus-gap-w) + var(--cv-focus-ring-w)) var(--cv-focus-ring);
+  --cv-focus-glow-shadow: 0 0 calc(24 * var(--cv-dp)) calc(4 * var(--cv-dp)) var(--cv-focus-glow);
+  --cv-e-focus: var(--cv-focus-ring-shadow), var(--cv-focus-glow-shadow), var(--cv-e2);
+  --cv-e-focus-row: inset calc(3 * var(--cv-dp)) 0 0 0 var(--cv-focus-ring);
+  --cv-e-focus-field: 0 0 0 calc(4 * var(--cv-dp)) rgba(var(--cv-accent-rgb), .20);
+
+  /* ── 14. Mouvement ───────────────────────────────────────────────────── */
+  --cv-dur-instant: 80ms;      /* appui                                         */
+  --cv-dur-fast: 120ms;        /* survol, focus                                 */
+  --cv-dur-base: 200ms;        /* états, toasts, contrôles du lecteur, fondus   */
+  --cv-dur-slow: 300ms;        /* feuilles, modales, pages, rail TV             */
+  --cv-dur-hero: 450ms;        /* fondu enchaîné du billboard                   */
+  --cv-dur-shimmer: 1.2s;
+  --cv-dur-billboard: 8s;      /* rotation du billboard                         */
+  --cv-dur-kenburns: 20s;      /* Ken Burns ≤ 1,04                              */
+  --cv-dur-upnext: 10s;        /* décompte Épisode suivant                      */
+  --cv-delay-spinner: 600ms;   /* un spinner n'apparaît qu'après ce délai       */
+  --cv-delay-spinner-player: 250ms;
+  --cv-delay-quick-actions: 600ms;  /* actions rapides au survol d'une affiche   */
+  --cv-delay-rail-intent: 150ms;    /* ouverture de la barre latérale au survol */
+  --cv-delay-controls-hide: 3s;     /* masquage des contrôles du lecteur        */
+  --cv-delay-skip-hide: 8s;         /* bouton Passer ignoré → rangé dans le chrome */
+  --cv-delay-still-watching: 10s;   /* pause → vue « Vous regardez »            */
+  --cv-delay-focus-follow: 250ms;   /* billboard TV qui suit le focus (debounce) */
+  --cv-ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --cv-ease-exit: cubic-bezier(.3, 0, 1, 1);
+  --cv-ease-inout: cubic-bezier(.4, 0, .2, 1);
+  --cv-ease-sheet: cubic-bezier(.32, .72, 0, 1);
+  --cv-scale-press: .97;
+  --cv-scale-press-icon: .94;
+  --cv-scale-hover-card: 1.04;
+  --cv-scale-focus-card: 1.06;      /* TV 1.08 */
+  --cv-scale-focus-control: 1.04;   /* TV 1.06 */
+  --cv-scale-focus-thumb: 1.04;     /* vignette d'une ligne focalisée */
+
+  /* ── 15. Couches ─────────────────────────────────────────────────────── */
+  --cv-z-base: 0;
+  --cv-z-raised: 2;        /* carte survolée / focalisée */
+  --cv-z-sticky: 50;       /* barre de chips collante     */
+  --cv-z-rail: 100;
+  --cv-z-topbar: 200;
+  --cv-z-rail-open: 450;   /* barre latérale dépliée en superposition — AU-DESSUS du panneau de recherche (400) */
+  --cv-z-dropdown: 300;
+  --cv-z-search: 400;
+  --cv-z-miniplayer: 500;
+  --cv-z-tabbar: 550;
+  --cv-z-modal: 600;
+  --cv-z-toast: 700;
+  --cv-z-player: 800;
+  --cv-z-screensaver: 900;
+
+  /* ── 16. Mise en page ────────────────────────────────────────────────── */
+  --cv-topbar-h: calc(56 * var(--cv-dp));
+  --cv-tabbar-h: calc(64 * var(--cv-dp));      /* 0 hors compact            */
+  --cv-rail-w: 0px;                            /* rail replié               */
+  --cv-rail-w-open: calc(240 * var(--cv-dp));  /* déplié (TV 260)           */
+  --cv-nav-w: 0px;                             /* largeur qui POUSSE le contenu */
+  --cv-miniplayer-h: calc(64 * var(--cv-dp));
+  --cv-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --cv-scrollbar-w: 0px;
+  --cv-text-max: 65ch;
+  --cv-form-max: calc(960 * var(--cv-dp));
+  --cv-content-max: calc(1760 * var(--cv-dp));
+  --cv-detail-max: calc(1440 * var(--cv-dp));
+  --cv-search-panel-max: calc(1040 * var(--cv-dp));
+  --cv-modal-w: min(calc(1040 * var(--cv-dp)), 94vw);
+  --cv-dialog-w: min(calc(560 * var(--cv-dp)), calc(100vw - 32px));
+  --cv-sheet-side-w: calc(420 * var(--cv-dp));
+  --cv-sheet-max-h: 85vh;
+  --cv-toast-max-w: calc(420 * var(--cv-dp));
+  --cv-menu-min-w: calc(200 * var(--cv-dp));
+  --cv-menu-max-w: calc(320 * var(--cv-dp));
+  --cv-billboard-h: min(70vh, calc(560 * var(--cv-dp)));
+  --cv-billboard-h-reduced: 36vh;              /* TV, focus dans les rangées */
+  --cv-detail-hero-h: max(calc(360 * var(--cv-dp)), 56vh);
+
+  /* ── 17. Cartes et grilles ───────────────────────────────────────────── */
+  --cv-cols: 3;              /* colonnes pleines visibles dans une rangée */
+  --cv-peek: .3;             /* fraction de la carte suivante visible     */
+  --cv-density-delta: 0;     /* +1 compact, -1 large                      */
+  --cv-row-visible: calc(100vw - var(--cv-nav-w) - var(--cv-gutter) - var(--cv-scrollbar-w));
+  --cv-poster-w: calc((var(--cv-row-visible) - (var(--cv-cols) + var(--cv-density-delta)) * var(--cv-card-gap)) / (var(--cv-cols) + var(--cv-density-delta) + var(--cv-peek)));
+  --cv-landscape-w: min(72vw, calc(280 * var(--cv-dp)));   /* compact ; ailleurs 2 × affiche + écart */
+  --cv-top10-w: calc(var(--cv-poster-w) * 1.5);
+  --cv-grid-cols: calc(var(--cv-cols) + var(--cv-density-delta));
+  --cv-grid-gap-x: var(--cv-card-gap);
+  --cv-grid-gap-y: calc(20 * var(--cv-dp));
+  --cv-person-d: calc(72 * var(--cv-dp));      /* cercle distribution       */
+  --cv-ep-thumb-w: calc(128 * var(--cv-dp));   /* vignette d'épisode (liste) */
+  --cv-tile-w: calc(140 * var(--cv-dp));       /* tuile carrée musique (album, playlist, mix) */
+
+  /* ── 18. Composants : dimensions ─────────────────────────────────────── */
+  --cv-btn-h-sm: calc(36 * var(--cv-dp));
+  --cv-btn-h-md: calc(44 * var(--cv-dp));
+  --cv-btn-h-lg: calc(52 * var(--cv-dp));
+  --cv-btn-px-sm: calc(14 * var(--cv-dp));
+  --cv-btn-px-md: calc(20 * var(--cv-dp));
+  --cv-btn-px-lg: calc(24 * var(--cv-dp));
+  --cv-btn-min-w-play: calc(148 * var(--cv-dp));
+  --cv-iconbtn-sm: calc(40 * var(--cv-dp));
+  --cv-iconbtn-md: calc(44 * var(--cv-dp));
+  --cv-iconbtn-lg: calc(48 * var(--cv-dp));
+  --cv-chip-h: calc(36 * var(--cv-dp));
+  --cv-chip-px: calc(14 * var(--cv-dp));
+  --cv-badge-h: calc(18 * var(--cv-dp));
+  --cv-badge-px: calc(6 * var(--cv-dp));
+  --cv-watched-d: calc(22 * var(--cv-dp));
+  --cv-progress-h: calc(4 * var(--cv-dp));
+  --cv-search-h: calc(48 * var(--cv-dp));
+  --cv-avatar-sm: calc(32 * var(--cv-dp));
+  --cv-avatar-md: calc(40 * var(--cv-dp));
+  --cv-icon-sm: calc(16 * var(--cv-dp));
+  --cv-icon-md: calc(20 * var(--cv-dp));
+  --cv-icon-lg: calc(24 * var(--cv-dp));
+  --cv-icon-xl: calc(32 * var(--cv-dp));
+}
+
+/* svh (barres du navigateur mobile) quand disponible */
+@supports (height: 1svh) {
+  :root {
+    --cv-billboard-h: min(70svh, calc(560 * var(--cv-dp)));
+    --cv-detail-hero-h: max(calc(360 * var(--cv-dp)), 56svh);
+    --cv-sheet-max-h: 85svh;
+  }
+}
+
+/* ── medium ≥ 600 : tablette portrait, téléphone paysage ──────────────── */
+@media (min-width: 600px) {
+  :root {
+    --cv-fs-display: calc(40 * var(--cv-dp));
+    --cv-fs-headline: calc(30 * var(--cv-dp));
+    --cv-fs-title-lg: calc(20 * var(--cv-dp));
+    --cv-fs-player-time: calc(14 * var(--cv-dp));
+    --cv-fs-tab: calc(12 * var(--cv-dp));
+    --cv-fs-numeral: calc(120 * var(--cv-dp));
+
+    --cv-gutter: calc(32 * var(--cv-dp));
+    --cv-card-gap: calc(12 * var(--cv-dp));
+    --cv-row-gap: calc(32 * var(--cv-dp));
+    --cv-section-gap: calc(40 * var(--cv-dp));
+
+    --cv-topbar-h: calc(64 * var(--cv-dp));
+    --cv-tabbar-h: 0px;
+    --cv-rail-w: calc(80 * var(--cv-dp));
+    --cv-nav-w: calc(80 * var(--cv-dp));
+    --cv-billboard-h: 60vh;
+    --cv-detail-hero-h: 60vh;
+
+    --cv-landscape-w: calc(2 * var(--cv-poster-w) + var(--cv-card-gap));
+    --cv-person-d: calc(88 * var(--cv-dp));
+    --cv-ep-thumb-w: calc(176 * var(--cv-dp));
+    --cv-tile-w: calc(164 * var(--cv-dp));
+
+    --cv-badge-h: calc(20 * var(--cv-dp));
+    --cv-search-h: calc(44 * var(--cv-dp));
+  }
+}
+
+/* ── expanded ≥ 1024 : portable, tablette paysage ─────────────────────── */
+@media (min-width: 1024px) {
+  :root {
+    --cv-fs-display: clamp(calc(40 * var(--cv-dp)), 3.6vw, calc(60 * var(--cv-dp)));
+    --cv-fs-headline: calc(34 * var(--cv-dp));
+    --cv-fs-title-lg: calc(22 * var(--cv-dp));
+    --cv-fs-title: calc(17 * var(--cv-dp));
+    --cv-fs-body: calc(16 * var(--cv-dp));
+    --cv-fs-body-sm: calc(14 * var(--cv-dp));
+    --cv-fs-label: calc(15 * var(--cv-dp));
+    --cv-fs-caption: calc(12.5 * var(--cv-dp));
+    --cv-fs-overline: calc(12 * var(--cv-dp));
+    --cv-fs-numeral: calc(150 * var(--cv-dp));
+
+    --cv-gutter: clamp(calc(40 * var(--cv-dp)), 3.5vw, calc(72 * var(--cv-dp)));
+    --cv-row-gap: calc(40 * var(--cv-dp));
+    --cv-section-gap: calc(48 * var(--cv-dp));
+    --cv-pad-inner: calc(20 * var(--cv-dp));
+    --cv-row-head-gap: calc(12 * var(--cv-dp));
+    --cv-list-row-h: calc(52 * var(--cv-dp));
+
+    --cv-rail-w: calc(72 * var(--cv-dp));
+    --cv-nav-w: calc(72 * var(--cv-dp));
+    --cv-billboard-h: min(56.25vw, 80vh);
+    --cv-detail-hero-h: min(56.25vw, 72vh);
+
+    --cv-ep-thumb-w: calc(224 * var(--cv-dp));
+    --cv-tile-w: calc(180 * var(--cv-dp));
+  }
+}
+
+/* ── Paliers de colonnes : affiches pleines visibles par rangée (+ 0,3) et
+      colonnes des grilles. Affiche obtenue ≈ 97 → 211 px de 360 à 1759 px
+      de large (jamais le saut 201 → 133 d'un simple passage 4 → 6). */
+@media (min-width: 720px)  { :root { --cv-cols: 4; } }
+@media (min-width: 1024px) { :root { --cv-cols: 5; } }
+@media (min-width: 1280px) { :root { --cv-cols: 6; } }
+@media (min-width: 1440px) { :root { --cv-cols: 7; } }
+@media (min-width: 1760px) { :root { --cv-cols: 8; } }
+@media (min-width: 2200px) { :root { --cv-cols: 9; } }
+/* Cartes PAYSAGE (Reprendre, épisodes, sagas) ≥ 1024 : leur propre palier de colonnes
+   (3 → 6 + 0,3) au lieu de « 2 affiches » — sur grand écran, 4 vignettes géantes par
+   rangée faisaient vide ; on en voit désormais 5 à 6, à la taille d'un vrai service. */
+@media (min-width: 1024px) {
+  :root {
+    --cv-lcols: 3;
+    --cv-landscape-w: calc((var(--cv-row-visible) - var(--cv-lcols) * var(--cv-card-gap)) / (var(--cv-lcols) + var(--cv-peek)));
+  }
+}
+@media (min-width: 1440px) { :root { --cv-lcols: 4; } }
+@media (min-width: 1760px) { :root { --cv-lcols: 5; } }
+@media (min-width: 2200px) { :root { --cv-lcols: 6; } }
+
+/* Barre latérale épinglée (option ≥ 1440, classe posée par le JS de la coque) */
+html.cv-rail-pinned { --cv-nav-w: var(--cv-rail-w-open); }
+
+/* ── Style « Netflix » (html.cv-nx — Apparence › Style de l'interface, par défaut) ──
+   Noir NEUTRE (#141414, sans la teinte bleue de la palette de base), surfaces grises,
+   cartes à coins serrés ; desktop : plus de barre latérale (menu horizontal, nx.css)
+   et davantage de vignettes paysage par rangée. La palette de base (1er :root) reste
+   la référence de parité avec l'APK. */
+html.cv-nx:not(.tv) {
+  --cv-bg: #141414;
+  --cv-surface-1: #181818;
+  --cv-surface-2: #212121;
+  --cv-surface-3: #2E2E2E;
+  --cv-surface-overlay: rgba(20, 20, 20, .96);
+  --cv-scrim: rgba(20, 20, 20, .85);
+  --cv-glass-bg: rgba(20, 20, 20, .86);
+  --cv-text-2: #C4C4C4;
+  --cv-text-3: #949494;
+  --cv-progress-track-on-image: rgba(20, 20, 20, .75);
+  --cv-grad-hero-bottom: linear-gradient(0deg, #141414 0%, rgba(20, 20, 20, .85) 22%, rgba(20, 20, 20, 0) 60%);
+  --cv-grad-hero-left: linear-gradient(90deg, rgba(20, 20, 20, .88) 0%, rgba(20, 20, 20, .55) 32%, rgba(20, 20, 20, 0) 60%);
+  --cv-grad-row-edge-start: linear-gradient(90deg, rgba(20, 20, 20, .85) 0%, rgba(20, 20, 20, 0) 100%);
+  --cv-grad-row-edge-end: linear-gradient(270deg, rgba(20, 20, 20, .85) 0%, rgba(20, 20, 20, 0) 100%);
+  --cv-grad-chipbar: linear-gradient(180deg, #141414 70%, rgba(20, 20, 20, 0) 100%);
+  --cv-grad-still-watching: linear-gradient(90deg, rgba(20, 20, 20, .92) 0%, rgba(20, 20, 20, .85) 45%, rgba(20, 20, 20, .40) 100%);
+  --cv-image-outline: 0 0 0 2px rgba(20, 20, 20, .72);
+  --cv-pv-scrim: linear-gradient(to top, var(--cv-surface-2) 0%, rgba(33, 33, 33, .55) 22%, rgba(0, 0, 0, 0) 55%);
+  --cv-card-radius: calc(4 * var(--cv-dp));
+  --cv-grad-spot: linear-gradient(90deg, rgba(20, 20, 20, .96) 0%, rgba(20, 20, 20, .84) 30%, rgba(20, 20, 20, .35) 58%, rgba(20, 20, 20, 0) 78%),
+                  linear-gradient(0deg, rgba(20, 20, 20, .78) 0%, rgba(20, 20, 20, 0) 45%);
+  --cv-grad-ambiance: linear-gradient(180deg, rgba(20, 20, 20, .42) 0%, rgba(20, 20, 20, .68) 45%, rgba(20, 20, 20, .9) 100%),
+                      radial-gradient(120% 90% at 70% 15%, rgba(20, 20, 20, 0) 0%, rgba(20, 20, 20, .55) 100%);
+}
+/* Vignette paysage « boxart » : l'image porte le titre (dégradé bas-gauche) ;
+   vitrines et fond d'ambiance (vitrine.css) */
+:root {
+  --cv-grad-spot: linear-gradient(90deg, rgba(9, 11, 16, .96) 0%, rgba(9, 11, 16, .84) 30%, rgba(9, 11, 16, .35) 58%, rgba(9, 11, 16, 0) 78%),
+                  linear-gradient(0deg, rgba(9, 11, 16, .78) 0%, rgba(9, 11, 16, 0) 45%);
+  --cv-grad-spot-compact: linear-gradient(0deg, rgba(9, 11, 16, .97) 0%, rgba(9, 11, 16, .82) 48%, rgba(9, 11, 16, .15) 85%);
+  --cv-grad-ambiance: linear-gradient(180deg, rgba(9, 11, 16, .42) 0%, rgba(9, 11, 16, .68) 45%, rgba(9, 11, 16, .9) 100%),
+                      radial-gradient(120% 90% at 70% 15%, rgba(9, 11, 16, 0) 0%, rgba(9, 11, 16, .55) 100%);
+  --cv-epb-play-bg: rgba(0, 0, 0, .45);
+  --cv-epb-play-ring: rgba(255, 255, 255, .85);
+  --cv-grad-boxart: linear-gradient(to top, rgba(0, 0, 0, .78) 0%, rgba(0, 0, 0, .28) 36%, rgba(0, 0, 0, 0) 62%),
+                    linear-gradient(to right, rgba(0, 0, 0, .38) 0%, rgba(0, 0, 0, 0) 55%);
+}
+@media (min-width: 1024px) {
+  html.cv-nx:not(.tv) { --cv-nav-w: 0px; --cv-card-gap: calc(8 * var(--cv-dp)); --cv-lcols: 4; }
+}
+@media (min-width: 1280px) { html.cv-nx:not(.tv) { --cv-lcols: 5; } }
+@media (min-width: 1600px) { html.cv-nx:not(.tv) { --cv-lcols: 6; } }
+@media (min-width: 2400px) { html.cv-nx:not(.tv) { --cv-lcols: 7; } }
+
+/* ── Aperçu au survol `.cv-pv` (js/preview.js), tuiles de genre, logo du billboard ──
+   Valeurs brutes regroupées ici (seule source de couleurs du design system). */
+:root {
+  --cv-pv-shadow: 0 24px 64px rgb(0 0 0 / .62), 0 4px 16px rgb(0 0 0 / .45), 0 0 0 1px var(--cv-stroke-1);
+  --cv-pv-scrim: linear-gradient(to top, var(--cv-surface-2) 0%, rgb(23 28 39 / .55) 22%, rgb(0 0 0 / 0) 55%);
+  --cv-pv-btn-bg: rgb(30 36 50 / .7);
+  --cv-pv-btn-stroke: rgb(255 255 255 / .5);
+  --cv-pv-btn-hover: rgb(255 255 255 / .12);
+  --cv-pv-frame: rgb(255 255 255 / .45);
+  --cv-pv-frame-soft: rgb(255 255 255 / .35);
+  --cv-pv-track: rgb(255 255 255 / .22);
+  --cv-pv-gold-bg: rgb(232 184 75 / .16);
+  --cv-pv-gold-ring: inset 0 0 0 1px rgb(232 184 75 / .5);
+  --cv-pv-accent-bg: rgb(79 195 255 / .16);
+  --cv-pv-accent-ring: inset 0 0 0 1px rgb(79 195 255 / .45);
+  --cv-pv-text-shadow: 0 2px 10px rgb(0 0 0 / .8);
+  --cv-pv-logo-shadow: drop-shadow(0 2px 8px rgb(0 0 0 / .7));
+  --cv-billb-logo-shadow: drop-shadow(0 2px 14px rgb(0 0 0 / .55));
+  /* Noms des personnages dans les sous-titres (6 teintes lisibles sur l'image) */
+  --cv-sub-spk-1: #FFD166;   /* ambre       (APK : SubStyle.speakerColors, même ordre) */
+  --cv-sub-spk-2: #7FDBFF;   /* ciel        */
+  --cv-sub-spk-3: #FF9E9E;   /* corail      */
+  --cv-sub-spk-4: #A8E6A1;   /* vert tendre */
+  --cv-sub-spk-5: #CDA8FF;   /* lavande     */
+  --cv-sub-spk-6: #FFB86B;   /* orange      */
+}
+/* Tuile de genre : --g-h (teinte) est posé sur la carte par le JS */
+.cv-card--genre {
+  --cv-genre-scrim:
+    linear-gradient(105deg, hsl(var(--g-h, 220) 72% 20% / .94) 0%, hsl(var(--g-h, 220) 72% 26% / .62) 42%, hsl(var(--g-h, 220) 72% 30% / 0) 78%),
+    linear-gradient(to top, rgb(0 0 0 / .55), rgb(0 0 0 / 0) 55%);
+  --cv-genre-accent: hsl(var(--g-h, 220) 85% 62%);
+  --cv-genre-title-shadow: 0 2px 12px rgb(0 0 0 / .5);
+}
+/* Profils et bilans en récit (contrat H1 : js/profile.js, css/profile.css) : halos
+   des diapositives sans image (l'accent suit le réglage « Couleur d'accent »). */
+:root {
+  --cv-bl-glow: radial-gradient(120% 60% at 50% 0%, rgba(var(--cv-accent-rgb), .22) 0%, rgba(var(--cv-accent-rgb), 0) 72%);
+  --cv-bl-glow-gold: radial-gradient(120% 55% at 50% 100%, rgba(232, 184, 75, .18) 0%, rgba(232, 184, 75, 0) 72%);
+}
+
+/* Rangées dans un conteneur qui n'est PAS pleine largeur (modale de fiche…) :
+   poser la classe + redéfinir --cv-row-visible (et au besoin --cv-cols) sur
+   ce conteneur. Une variable composée se calcule là où elle est déclarée :
+   sans cette classe, les largeurs resteraient celles de la fenêtre. */
+.cv-cards-scope {
+  --cv-poster-w: calc((var(--cv-row-visible) - (var(--cv-cols) + var(--cv-density-delta)) * var(--cv-card-gap)) / (var(--cv-cols) + var(--cv-density-delta) + var(--cv-peek)));
+  --cv-landscape-w: calc(2 * var(--cv-poster-w) + var(--cv-card-gap));
+  --cv-top10-w: calc(var(--cv-poster-w) * 1.5);
+}
+
+/* Densité des affiches (réglage « Taille des affiches ») */
+:root[data-cv-density="compact"] { --cv-density-delta: 1; }
+:root[data-cv-density="large"] { --cv-density-delta: -1; }
+
+/* ── TV / 10-foot : html.tv (?tv=1, UA TV ou réglage) ─────────────────── */
+/* Spécificité (0,1,1) : l'emporte sur toutes les surcharges de largeur.    */
+html.tv {
+  --cv-dp: clamp(1px, calc(100vw / 960), 2.25px);
+
+  --cv-fs-display: calc(48 * var(--cv-dp));
+  --cv-fs-headline: calc(36 * var(--cv-dp));
+  --cv-fs-title-lg: calc(24 * var(--cv-dp));
+  --cv-fs-title: calc(20 * var(--cv-dp));
+  --cv-fs-body: calc(18 * var(--cv-dp));
+  --cv-fs-body-sm: calc(16 * var(--cv-dp));
+  --cv-fs-label: calc(18 * var(--cv-dp));
+  --cv-fs-caption: calc(15 * var(--cv-dp));
+  --cv-fs-overline: calc(14 * var(--cv-dp));
+  --cv-fs-badge: calc(13 * var(--cv-dp));
+  --cv-fs-tab: calc(15 * var(--cv-dp));
+  --cv-fs-numeral: calc(140 * var(--cv-dp));
+  --cv-fs-player-time: calc(20 * var(--cv-dp));
+
+  --cv-gutter: calc(48 * var(--cv-dp));
+  --cv-safe-x: calc(48 * var(--cv-dp));
+  --cv-safe-y: calc(27 * var(--cv-dp));
+  --cv-card-gap: calc(16 * var(--cv-dp));
+  --cv-row-gap: calc(36 * var(--cv-dp));
+  --cv-section-gap: calc(40 * var(--cv-dp));
+  --cv-pad-inner: calc(24 * var(--cv-dp));
+  --cv-row-head-gap: calc(12 * var(--cv-dp));
+  --cv-track-pad-y: calc(20 * var(--cv-dp));
+  --cv-list-row-h: calc(64 * var(--cv-dp));
+  --cv-hit-min: calc(56 * var(--cv-dp));
+
+  --cv-card-radius: calc(10 * var(--cv-dp));
+
+  --cv-scale-focus-card: 1.08;
+  --cv-scale-focus-control: 1.06;
+
+  --cv-topbar-h: 0px;
+  --cv-tabbar-h: 0px;
+  --cv-rail-w: calc(72 * var(--cv-dp));
+  --cv-rail-w-open: calc(260 * var(--cv-dp));
+  --cv-nav-w: calc(72 * var(--cv-dp));
+  --cv-billboard-h: 58vh;
+  --cv-billboard-h-reduced: 36vh;
+  --cv-detail-hero-h: 100vh;
+
+  --cv-cols: 5;
+  --cv-landscape-w: calc(2 * var(--cv-poster-w) + var(--cv-card-gap));
+  --cv-person-d: calc(112 * var(--cv-dp));
+  --cv-ep-thumb-w: calc(240 * var(--cv-dp));
+  --cv-tile-w: calc(200 * var(--cv-dp));
+
+  --cv-btn-h-sm: calc(56 * var(--cv-dp));
+  --cv-btn-h-md: calc(56 * var(--cv-dp));
+  --cv-btn-h-lg: calc(56 * var(--cv-dp));
+  --cv-btn-px-sm: calc(28 * var(--cv-dp));
+  --cv-btn-px-md: calc(28 * var(--cv-dp));
+  --cv-btn-px-lg: calc(28 * var(--cv-dp));
+  --cv-iconbtn-sm: calc(56 * var(--cv-dp));
+  --cv-iconbtn-md: calc(56 * var(--cv-dp));
+  --cv-iconbtn-lg: calc(56 * var(--cv-dp));
+  --cv-chip-h: calc(44 * var(--cv-dp));
+  --cv-badge-h: calc(24 * var(--cv-dp));
+  --cv-watched-d: calc(26 * var(--cv-dp));
+  --cv-search-h: calc(56 * var(--cv-dp));
+}
+
+/* =========================================================================
+   UTILITAIRES DE BASE
+   ========================================================================= */
+
+/* ── Typographie ──────────────────────────────────────────────────────── */
+.cv-t-display     { font: var(--cv-type-display);     letter-spacing: var(--cv-ls-display);   font-optical-sizing: auto; }
+.cv-t-headline    { font: var(--cv-type-headline);    letter-spacing: var(--cv-ls-headline);  font-optical-sizing: auto; }
+.cv-t-title-lg    { font: var(--cv-type-title-lg);    letter-spacing: var(--cv-ls-title-lg); }
+.cv-t-title       { font: var(--cv-type-title);       letter-spacing: var(--cv-ls-title); }
+.cv-t-body        { font: var(--cv-type-body);        letter-spacing: var(--cv-ls-body); }
+.cv-t-body-sm     { font: var(--cv-type-body-sm);     letter-spacing: var(--cv-ls-body-sm); }
+.cv-t-label       { font: var(--cv-type-label);       letter-spacing: var(--cv-ls-label); }
+.cv-t-caption     { font: var(--cv-type-caption);     letter-spacing: var(--cv-ls-caption); }
+.cv-t-overline    { font: var(--cv-type-overline);    letter-spacing: var(--cv-ls-overline);  text-transform: uppercase; }
+.cv-t-badge       { font: var(--cv-type-badge);       letter-spacing: var(--cv-ls-badge);     text-transform: uppercase; }
+.cv-t-tab         { font: var(--cv-type-tab);         letter-spacing: var(--cv-ls-tab); }
+.cv-t-numeral     { font: var(--cv-type-numeral);     letter-spacing: var(--cv-ls-numeral);   font-optical-sizing: auto; }
+.cv-t-player-time { font: var(--cv-type-player-time); letter-spacing: var(--cv-ls-player-time); font-variant-numeric: tabular-nums; }
+/* Déclarés APRÈS les rôles : `font:` remet font-variant-numeric à normal. */
+.cv-tnum { font-variant-numeric: tabular-nums; }
+.cv-clamp-1, .cv-clamp-2, .cv-clamp-3, .cv-clamp-4 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cv-clamp-1 { -webkit-line-clamp: 1; line-clamp: 1; }
+.cv-clamp-2 { -webkit-line-clamp: 2; line-clamp: 2; }
+.cv-clamp-3 { -webkit-line-clamp: 3; line-clamp: 3; }
+.cv-clamp-4 { -webkit-line-clamp: 4; line-clamp: 4; }
+
+/* ── Focus : un seul langage (DESIGN_SYSTEM §6) ──────────────────────── */
+/* Socle à spécificité nulle : tout élément interactif a un focus visible. */
+:where(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"]), [role="button"],
+       [role="link"], [role="tab"], [role="menuitem"], [role="menuitemradio"], [role="option"], [role="slider"],
+       [role="switch"], [role="checkbox"], [role="radio"]):focus-visible {
+  outline: var(--cv-focus-ring-w) solid var(--cv-focus-ring);
+  outline-offset: var(--cv-focus-gap-w);
+}
+
+/* Cartes (affiche, paysage, avatar, tuile) : anneau + halo + échelle */
+.cv-focus-card {
+  position: relative;
+  transition: scale var(--cv-dur-fast) var(--cv-ease-standard),
+              box-shadow var(--cv-dur-fast) var(--cv-ease-standard);
+}
+.cv-focus-card:focus-visible {
+  outline: none;
+  box-shadow: var(--cv-e-focus);
+  scale: var(--cv-scale-focus-card);
+  z-index: var(--cv-z-raised);
+}
+
+/* Boutons, chips, onglets : anneau + petite échelle */
+.cv-focus-control {
+  transition: scale var(--cv-dur-fast) var(--cv-ease-standard),
+              box-shadow var(--cv-dur-fast) var(--cv-ease-standard),
+              background-color var(--cv-dur-fast) var(--cv-ease-standard),
+              color var(--cv-dur-fast) var(--cv-ease-standard);
+}
+.cv-focus-control:focus-visible {
+  outline: none;
+  box-shadow: var(--cv-focus-ring-shadow);
+  scale: var(--cv-scale-focus-control);
+}
+
+/* Lignes (épisode, menu, réglage, résultat, rail) : fond + barre blanche, sans échelle */
+.cv-focus-row {
+  transition: background-color var(--cv-dur-fast) var(--cv-ease-standard),
+              box-shadow var(--cv-dur-fast) var(--cv-ease-standard);
+}
+.cv-focus-row:focus-visible {
+  outline: none;
+  background-color: var(--cv-surface-3);
+  box-shadow: var(--cv-e-focus-row);
+}
+
+/* Champs de saisie : seule exception cyan (bordure + halo), sans échelle */
+.cv-focus-field {
+  transition: border-color var(--cv-dur-fast) var(--cv-ease-standard),
+              box-shadow var(--cv-dur-fast) var(--cv-ease-standard);
+}
+.cv-focus-field:focus-within {
+  outline: none;
+  border-color: var(--cv-accent);
+  box-shadow: var(--cv-e-focus-field);
+}
+.cv-focus-field :focus { outline: none; }
+
+/* ── Matériaux ────────────────────────────────────────────────────────── */
+/* Verre vivant : UNIQUEMENT sur le chrome flottant (barre d'onglets, topbar
+   après défilement, mini-lecteur téléphone, feuilles, menus, toasts).
+   Budget : ≤ 2 surfaces floutées visibles (web), 0 sur TV, 0 sur une vidéo. */
+.cv-glass {
+  background: var(--cv-glass-bg);
+  -webkit-backdrop-filter: var(--cv-glass-filter);
+  backdrop-filter: var(--cv-glass-filter);
+  border: 1px solid var(--cv-glass-border);
+  box-shadow: var(--cv-sheen);
+}
+.cv-glass--sheet {
+  -webkit-backdrop-filter: var(--cv-glass-filter-sheet);
+  backdrop-filter: var(--cv-glass-filter-sheet);
+}
+/* Verre peint : même reflet, 0 flou (boutons de fiche, rail TV, panneaux) */
+.cv-painted {
+  background: var(--cv-painted-bg);
+  border: 1px solid var(--cv-stroke-1);
+  box-shadow: var(--cv-sheen);
+}
+/* Surface pleine au-dessus d'une vidéo (lecteur) */
+.cv-player-surface {
+  background: var(--cv-surface-player);
+  border: 1px solid var(--cv-stroke-1);
+}
+/* Replis du verre vivant : opaque, même liseré */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cv-glass { background: var(--cv-surface-overlay); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .cv-glass {
+    background: var(--cv-surface-overlay);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+html.tv .cv-glass,
+html.perf .cv-glass,
+.no-animations .cv-glass {
+  background: var(--cv-surface-overlay);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ── Squelette (un seul reflet, forme exacte du contenu) ─────────────── */
+.cv-skel {
+  background: var(--cv-grad-skeleton);
+  background-size: 200% 100%;
+  animation: cv-shimmer var(--cv-dur-shimmer) linear infinite;
+  color: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── Accessibilité ────────────────────────────────────────────────────── */
+.cv-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.cv-skip-link {
+  position: fixed;
+  top: var(--cv-sp-2);
+  left: var(--cv-sp-2);
+  z-index: var(--cv-z-toast);
+  padding: var(--cv-sp-3) var(--cv-sp-4);
+  border-radius: var(--cv-r-md);
+  background: var(--cv-cta);
+  color: var(--cv-cta-ink);
+  font: var(--cv-type-label);
+  transform: translateY(-200%);
+}
+.cv-skip-link:focus-visible { transform: none; }
+
+.cv-no-scrollbar { scrollbar-width: none; }
+.cv-no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ── Animations partagées ─────────────────────────────────────────────── */
+@keyframes cv-shimmer {
+  from { background-position: 0% 0; }
+  to   { background-position: -200% 0; }
+}
+@keyframes cv-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes cv-rise-in {             /* entrée des 3 premières rangées */
+  from { opacity: 0; transform: translateY(calc(12 * var(--cv-dp))); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes cv-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes cv-drain {               /* barre qui se vide (Passer) */
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+@keyframes cv-fill {                /* remplissage (Épisode suivant, pagination du billboard) */
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ── Mouvement réduit : système, réglage « Réduire les animations »,
+      ou classe html.cv-reduce-motion. Le focus garde l'anneau, perd l'échelle. */
+@media (prefers-reduced-motion: reduce) {
+  :root, html.tv {
+    --cv-dur-instant: .01ms;
+    --cv-dur-fast: .01ms;
+    --cv-dur-base: .01ms;
+    --cv-dur-slow: .01ms;
+    --cv-dur-hero: .01ms;
+    --cv-scale-press: 1;
+    --cv-scale-press-icon: 1;
+    --cv-scale-hover-card: 1;
+    --cv-scale-focus-card: 1;
+    --cv-scale-focus-control: 1;
+    --cv-scale-focus-thumb: 1;
+  }
+  /* An explicit full music preference overrides the system only in its own surface. */
+  *:not(:where([data-music-motion=full],[data-music-motion=full] *)),
+  *:not(:where([data-music-motion=full],[data-music-motion=full] *))::before,
+  *:not(:where([data-music-motion=full],[data-music-motion=full] *))::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .cv-skel { animation: none; background: var(--cv-surface-2); }
+}
+html.cv-reduce-motion,
+.no-animations {
+  --cv-dur-instant: .01ms;
+  --cv-dur-fast: .01ms;
+  --cv-dur-base: .01ms;
+  --cv-dur-slow: .01ms;
+  --cv-dur-hero: .01ms;
+  --cv-scale-press: 1;
+  --cv-scale-press-icon: 1;
+  --cv-scale-hover-card: 1;
+  --cv-scale-focus-card: 1;
+  --cv-scale-focus-control: 1;
+  --cv-scale-focus-thumb: 1;
+}
+html.cv-reduce-motion *, html.cv-reduce-motion *::before, html.cv-reduce-motion *::after,
+.no-animations *, .no-animations *::before, .no-animations *::after {
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+  scroll-behavior: auto !important;
+}
+:root {
+  --cv-physical-case-shadow: 1px 1px 0 var(--cv-stroke-3),3px 3px 0 var(--cv-bg),6px 9px 12px var(--cv-veil),inset 1px 0 var(--cv-fill-3);
+  --cv-physical-case-raised: 1px 1px 0 var(--cv-stroke-3),3px 3px 0 var(--cv-bg),10px 18px 24px var(--cv-veil),inset 1px 0 var(--cv-fill-3);
+  --cv-physical-cellophane: linear-gradient(103deg,var(--cv-fill-2),transparent 8%,transparent 62%,var(--cv-fill-1) 63%,transparent 76%,var(--cv-fill-2));
+  --cv-physical-rim: linear-gradient(180deg,var(--cv-stroke-3),var(--cv-surface-1) 20%,var(--cv-bg) 75%,var(--cv-stroke-2));
+  --cv-physical-spine: linear-gradient(90deg,var(--cv-bg),var(--cv-surface-3) 18%,var(--cv-surface-1) 65%,var(--cv-stroke-3));
+  --cv-physical-shelf-deck: linear-gradient(180deg,var(--cv-bg),transparent 50%,var(--cv-fill-2)),repeating-linear-gradient(0deg,var(--cv-surface-1) 0 2px,var(--cv-surface-2) 2.4px 3px,var(--cv-surface-1) 3.4px 7px);
+  --cv-physical-shelf-front: linear-gradient(180deg,var(--cv-stroke-3),var(--cv-surface-3) 12%,var(--cv-surface-1) 35%,var(--cv-bg) 85%,var(--cv-stroke-2));
+  --cv-physical-shelf-shadow: 0 8px 12px var(--cv-veil),inset 0 1px var(--cv-fill-2),inset 0 -1px var(--cv-stroke-2);
+  --cv-physical-contact: radial-gradient(ellipse,var(--cv-veil) 20%,transparent 74%);
+  --cv-physical-paper: repeating-linear-gradient(11deg,transparent 0 2px,var(--cv-fill-1) 2.2px 2.7px,transparent 3px 5px),repeating-linear-gradient(87deg,transparent 0 4px,var(--cv-fill-1) 4.2px 4.7px,transparent 5px 8px);
+  --cv-physical-paper-light: radial-gradient(ellipse at var(--cv-lp-light-x,35%) var(--cv-lp-light-y,20%),var(--cv-fill-3),transparent 70%);
+  --cv-physical-record: conic-gradient(from 12deg,transparent,var(--cv-stroke-2) 15deg,transparent 52deg,transparent 175deg,var(--cv-stroke-3) 204deg,transparent 235deg),repeating-radial-gradient(circle,var(--cv-bg) 0 1px,var(--cv-surface-3) 1.15px 1.4px,var(--cv-bg) 1.6px 2.5px);
+}
+.mlc-library {
+  --cv-physical-paper-edge: repeating-linear-gradient(0deg,var(--mlc-paper-edge) 0 1px,var(--mlc-paper) 1px 1.6px);
+  --cv-physical-inner: var(--cv-physical-paper),linear-gradient(110deg,var(--mlc-paper-edge),var(--mlc-paper) 15%,var(--mlc-paper) 85%,var(--mlc-paper-edge));
+  --cv-physical-sleeve-shadow: 1px 0 0 var(--mlc-paper-edge),3px 2px 0 var(--cv-veil),7px 9px 13px var(--cv-veil);
+}
+.mlc-browser-album { --cv-physical-paper-light: radial-gradient(ellipse at var(--cv-lp-light-x,35%) var(--cv-lp-light-y,20%),var(--cv-fill-3),transparent 70%); }
+html.cv-reduce-motion .cv-skel,
+.no-animations .cv-skel { animation: none; background: var(--cv-surface-2); }
+:root {
+  --cv-cd-material: conic-gradient(from 17deg,#b0b6bb,#e7eaed 8%,#83b1b9 13%,#ddd4ed 18%,#e5e9ec 27%,#9da5ac 44%,#eef1f3 54%,#aec4cf 59%,#e8d6df 65%,#c5cbd1 75%,#f0f2f3 90%,#aeb6bc);
+  --cv-cd-hub: radial-gradient(circle,transparent 0 38%,#b7bdc775 40% 63%,#e7edf08c 65% 69%,transparent 71%);
+  --cv-cd-case: linear-gradient(95deg,#a8b7c522,#f1f6fc44 2%,#56637355 4%,#0e1518a8 7%,#e0e8ef22 9%,transparent 14% 90%,#cbd5e355 96%,#0a1014cc);
+  --cv-cd-edge: #b5c6d76b;
+  --cv-cd-tray: linear-gradient(120deg,#262b30,#111519 48%,#353d45 49%,#12171c 51%,#222b33);
+  --cv-cd-well: radial-gradient(circle,#171c22 0 58%,#444f5c 59%,#101519 61% 65%,#56616d 66%,#161d24 67%);
+  --cv-cd-lid-glint: linear-gradient(118deg,transparent 5%,#f0f8ff22 7%,transparent 9% 35%,#e5f2ff0d 36% 56%,#ffffff36 57%,transparent 60%);
+  --cv-cd-plastic-shadow: 1px 1px 0 #e1eeff66,3px 3px 0 #111820,6px 8px 13px #00000088,inset 0 0 0 2px #d7e7ff18;
+  --cv-cd-ribs: repeating-linear-gradient(0deg,#dce7f522 0 1px,transparent 1px 4px);
+}
+.mlc-vinyl-record {
+  --cv-edition-vinyl-material: repeating-radial-gradient(circle,transparent 0 1.5px,var(--cv-stroke-2) 1.6px 1.85px,transparent 2px 3.5px),conic-gradient(from 12deg,transparent,var(--cv-stroke-2) 15deg,transparent 52deg 175deg,var(--cv-stroke-3) 204deg,transparent 235deg),var(--cv-vinyl-pattern,linear-gradient(transparent,transparent)),var(--cv-vinyl-base,var(--cv-bg));
+}
+:root {
+  --cv-edition-neutral-vinyl: conic-gradient(from 12deg,transparent,#dce4f01a 17deg,transparent 50deg 173deg,#e4e9f02b 204deg,transparent 236deg),repeating-radial-gradient(circle,#111215 0 1px,#2d2f34 1.15px 1.45px,#101114 1.7px 2.6px);
+  --cv-music-gallery-veil: linear-gradient(90deg,var(--cv-bg),transparent 35%,transparent 65%,var(--cv-bg)),linear-gradient(180deg,transparent,var(--cv-bg));
+  --cv-music-neutral-bg: #080808;
+  --cv-music-neutral-surface: #121212;
+  --cv-music-neutral-raised: #1a1a1a;
+  --cv-music-gallery-depth-veil: linear-gradient(90deg,#080808b8,transparent 23%,transparent 78%,#0808089c),linear-gradient(180deg,#08080820,transparent 36%,#08080899 87%,#080808);
+  --cv-music-gallery-card-shadow: 0 18px 36px #0009,0 3px 5px #0007;
+  --cv-music-gallery-card-sheen: linear-gradient(125deg,#fff1,transparent 25%,transparent 70%,#0003);
+  --cv-music-wood-deck: linear-gradient(180deg,#1c100ad9,#d5a76d26 68%,#e7be8366),url('/static/assets/materials/walnut-shelf.svg');
+  --cv-music-wood-front: linear-gradient(180deg,#c29a63a6,#36201655 10%,transparent 28%,#20120f59 78%,#1b100dcc),url('/static/assets/materials/walnut-shelf.svg');
+  --cv-music-wood-edge: #bd94666e;
+  --cv-music-wood-dark: #26180f;
+  --cv-music-wood-contact: radial-gradient(ellipse at 50% 22%,#000c,transparent 65%);
+  --cv-music-wood-shadow: 0 10px 15px #0009,inset 0 1px #edc89473,inset 0 -2px #1f120c;
+}
+:root {
+  --cv-panorama-bg:#0b0907;
+  --cv-panorama-ink:#f7f0e5;
+  --cv-panorama-muted:#c8bba6;
+  --cv-panorama-accent:#edbd79;
+  --cv-panorama-line:#c09a5d38;
+  --cv-panorama-row-line:#c09a5d12;
+  --cv-panorama-panel:#0b0907cc;
+  --cv-panorama-selected:#e0bd7c29;
+  --cv-panorama-glass:blur(24px);
+  --cv-panorama-art-mask:linear-gradient(#000 0 42%,#000b 65%,transparent);
+  --cv-panorama-veil:linear-gradient(90deg,#0b0907b3,transparent 80%),linear-gradient(0deg,#0b0907,transparent 65%);
+  --cv-panorama-play-shadow:0 8px 26px #0003;
+  --cv-panorama-object-shadow:0 18px 18px #0009;
+  --cv-panorama-panel-shadow:0 14px 35px #0009;
+  --cv-panorama-title-size:clamp(42px,6.5vw,76px);
+  --cv-panorama-mobile-title-size:46px;
+  --cv-panorama-copy-size:14px;
+  --cv-panorama-heading-size:16px;
+  --cv-panorama-eyebrow-size:10px;
+  --cv-panorama-row-size:12px;
+  --cv-panorama-artist-size:10px;
+  --cv-panorama-badge-size:8px;
+}
+:root {
+  --cv-music-controls-glass:linear-gradient(135deg,#ffffff08,transparent 55%),#151517c9;
+  --cv-music-controls-panel:#171719f0;
+  --cv-music-controls-sheen:inset 0 1px 0 #ffffff12,0 10px 28px #00000036;
+  --cv-music-controls-hero-veil:linear-gradient(90deg,#080808df,transparent 85%),linear-gradient(0deg,#080808,transparent 80%);
+  --cv-music-controls-title-size:clamp(38px,4.7vw,64px);
+  --cv-music-controls-mobile-title-size:36px;
+}
+:root {
+  --cv-album-page-veil:linear-gradient(180deg,#08080835,#08080896 50%,#080808e8),linear-gradient(90deg,#08080875,transparent 35%,transparent 65%,#08080875);
+  --cv-album-page-panel:linear-gradient(135deg,#ffffff09,transparent 45%),#15171bc2;
+  --cv-album-page-title-size:clamp(34px,3.8vw,54px);
+  --cv-album-page-mobile-title-size:32px;
+}

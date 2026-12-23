@@ -1,0 +1,206 @@
+/* Sagas et univers : vedette, commencées, puis murs d'affiches. Hors TV seulement
+   (la TV garde sa grille focalisable de catalog.css). */
+
+html:not(.tv) body .uv-page.uv-wall {
+  display: block; max-width: none; margin: 0;
+  padding: calc(var(--cv-shell-top, var(--cv-topbar-h)) + 16px) var(--cv-gutter) 64px;
+}
+html:not(.tv) body .uv-wall > .uv-kinds { margin: 0 0 16px; }
+
+/* ── La vedette ─────────────────────────────────────────────────────────── */
+html:not(.tv) body .uv-feature {
+  position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px;
+  min-height: clamp(400px, 64vh, 780px); margin-bottom: 36px; padding: clamp(20px, 3vw, 48px);
+  overflow: hidden; border-radius: 22px; isolation: isolate;
+  background: linear-gradient(135deg, var(--cat-c1), var(--cat-c2));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08) inset;
+}
+html:not(.tv) body .uv-feature[hidden] { display: none; }
+html:not(.tv) body .uv-feature__img {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
+  animation: uv-settle .7s cubic-bezier(.2, .7, .2, 1) both;
+}
+html:not(.tv) body .uv-feature__shade {
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .68) 32%, rgba(0, 0, 0, .1) 62%, rgba(0, 0, 0, .35) 100%),
+              linear-gradient(0deg, rgba(0, 0, 0, .9) 0%, rgba(0, 0, 0, 0) 55%);
+}
+html:not(.tv) body .uv-feature__body { flex: 0 1 620px; min-width: 0; color: #fff; }
+html:not(.tv) body .uv-feature__kicker {
+  margin: 0 0 8px; font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--cv-accent);
+}
+html:not(.tv) body .uv-feature__title {
+  margin: 0 0 12px; font-size: clamp(2rem, 4.2vw, 4rem); font-weight: 850; line-height: 1.02; letter-spacing: -.03em;
+  text-wrap: balance; text-shadow: 0 4px 30px rgba(0, 0, 0, .55);
+}
+html:not(.tv) body .uv-feature__title.has-mark > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html:not(.tv) body .uv-feature__title .uv-tile__mark { display: block; height: clamp(56px, 7vw, 108px); max-width: 100%; object-fit: contain; object-position: left bottom; }
+html:not(.tv) body .uv-feature__meta { margin: 0 0 10px; color: rgba(255, 255, 255, .82); white-space: pre-wrap; }
+html:not(.tv) body .uv-feature__body .uv-tile__bar { position: relative; display: block; inset: auto; width: min(420px, 100%); height: 4px; }
+html:not(.tv) body .uv-feature__next { margin: 14px 0 0; color: rgba(255, 255, 255, .7); }
+html:not(.tv) body .uv-feature__next b { color: #fff; }
+html:not(.tv) body .uv-feature__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+html:not(.tv) body .uv-feature__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 48px; padding: 0 22px;
+  border: 1px solid rgba(255, 255, 255, .24); border-radius: 12px; cursor: pointer;
+  background: rgba(20, 20, 22, .62); backdrop-filter: blur(12px); color: #fff; font: inherit; font-weight: 700;
+  transition: background-color .18s ease, scale .18s ease;
+}
+html:not(.tv) body .uv-feature__btn[hidden] { display: none; }
+html:not(.tv) body .uv-feature__btn:hover { background: rgba(60, 60, 64, .75); }
+html:not(.tv) body .uv-feature__btn:active { scale: .97; }
+html:not(.tv) body .uv-feature__btn svg { width: 19px; height: 19px; }
+html:not(.tv) body .uv-feature__btn--play { border-color: #fff; background: #fff; color: #000; }
+html:not(.tv) body .uv-feature__btn--play:hover { background: #e6e6e6; }
+html:not(.tv) body .uv-feature__btn--icon { width: 48px; padding: 0; }
+html:not(.tv) body .uv-feature__strip { display: flex; align-items: flex-end; justify-content: flex-end; gap: 12px; flex: 0 1 auto; min-width: 0; margin-bottom: 30px; }
+html:not(.tv) body .uv-feature__entry {
+  position: relative; flex: 0 1 clamp(84px, 6.2vw, 132px); aspect-ratio: 2 / 3; min-width: 0; padding: 0; overflow: hidden;
+  border: 0; border-radius: 12px; cursor: pointer; background: linear-gradient(135deg, var(--cat-c1), var(--cat-c2));
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .12) inset;
+  transition: translate .2s cubic-bezier(.2, .7, .2, 1), box-shadow .2s ease;
+}
+html:not(.tv) body .uv-feature__entry img { display: block; width: 100%; height: 100%; object-fit: cover; }
+html:not(.tv) body .uv-feature__entry > span { display: block; padding: 8px; color: #fff; font-size: .75rem; font-weight: 700; }
+html:not(.tv) body .uv-feature__entry.is-missing img { filter: grayscale(.85) brightness(.55); }
+html:not(.tv) body .uv-feature__entry.is-next { box-shadow: 0 0 0 3px #fff, 0 14px 30px rgba(0, 0, 0, .6); }
+html:not(.tv) body .uv-feature__entry i {
+  position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #000;
+}
+html:not(.tv) body .uv-feature__entry i svg { width: 13px; height: 13px; stroke-width: 3; }
+html:not(.tv) body .uv-feature__entry:hover, html:not(.tv) body .uv-feature__entry:focus-visible { translate: 0 -8px; }
+html:not(.tv) body .uv-feature__pager { position: absolute; top: 16px; right: 16px; display: flex; align-items: center; gap: 6px; padding: 5px 7px; border-radius: 999px; background: rgba(0, 0, 0, .55); backdrop-filter: blur(10px); }
+html:not(.tv) body .uv-feature__pager button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
+html:not(.tv) body .uv-feature__pager button:hover { background: rgba(255, 255, 255, .16); }
+html:not(.tv) body .uv-feature__pager svg { width: 16px; height: 16px; }
+html:not(.tv) body .uv-feature__pager .uv-feature__dot { width: 8px; height: 8px; background: rgba(255, 255, 255, .4); transition: width .2s ease, background-color .2s ease; }
+html:not(.tv) body .uv-feature__pager .uv-feature__dot[aria-pressed="true"] { width: 24px; border-radius: 8px; background: #fff; }
+
+/* ── Titre, filtres, tri, recherche ─────────────────────────────────────── */
+html:not(.tv) body .uv-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-bottom: 28px; }
+html:not(.tv) body .uv-tools__title { margin-right: auto; }
+html:not(.tv) body .uv-tools__title h1 { margin: 0; font-size: clamp(1.5rem, 2.2vw, 2.1rem); font-weight: 850; letter-spacing: -.02em; }
+html:not(.tv) body .uv-tools__title p { margin: 2px 0 0; color: var(--cv-text-3); font: var(--cv-type-caption); }
+html:not(.tv) body .uv-status { display: flex; flex-wrap: wrap; gap: 8px; }
+html:not(.tv) body .uv-status .cv-chip { cursor: pointer; }
+html:not(.tv) body .uv-sort {
+  display: inline-flex; align-items: center; gap: 8px; height: var(--cv-search-h); padding: 0 16px; cursor: pointer;
+  border: 1px solid var(--cv-stroke-1); border-radius: var(--cv-r-pill); background: var(--cv-surface-2); color: var(--cv-text-1); font: var(--cv-type-label);
+}
+html:not(.tv) body .uv-sort:hover { background: var(--cv-surface-3); }
+html:not(.tv) body .uv-sort svg { width: 16px; height: 16px; }
+
+/* ── Murs de tuiles ─────────────────────────────────────────────────────── */
+html:not(.tv) body .uv-wall .uv-section + .uv-section,
+html:not(.tv) body .uv-wall .uv-results .uv-section:first-child { margin-top: 0; }
+html:not(.tv) body .uv-wall .uv-section { margin: 0 0 clamp(36px, 4vw, 56px); padding: 0; }
+html:not(.tv) body .uv-wall .uv-section__head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 16px; padding: 0; }
+html:not(.tv) body .uv-wall .uv-section__title { font-size: clamp(1.15rem, 1.5vw, 1.45rem); }
+html:not(.tv) body .uv-wall .uv-grid { display: grid; max-width: none; margin: 0; padding: 0; gap: 30px 18px; }
+html:not(.tv) body .uv-wall .uv-grid--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(360px, 19vw, 480px)), 1fr)); }
+html:not(.tv) body .uv-wall .uv-grid--poster { grid-template-columns: repeat(auto-fill, minmax(min(44%, clamp(176px, 9.5vw, 240px)), 1fr)); }
+/* « Tu as commencé » : une seule ligne qui défile. */
+html:not(.tv) body .uv-wall .uv-section--started .uv-grid {
+  grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: clamp(260px, 22vw, 420px);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; padding-block: 8px; margin-block: -8px;
+}
+html:not(.tv) body .uv-wall .uv-section--started .uv-grid::-webkit-scrollbar { display: none; }
+html:not(.tv) body .uv-wall .uv-section--started .uv-tile { scroll-snap-align: start; }
+
+html:not(.tv) body .uv-wall .uv-tile {
+  position: relative; display: block; min-width: 0; margin: 0; padding: 0; overflow: visible;
+  aspect-ratio: auto; background: none; border: 0; border-radius: 0; box-shadow: none; scale: none;
+  animation: uv-rise .4s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 25ms);
+}
+html:not(.tv) body .uv-wall .uv-tile__link { display: block; color: inherit; text-decoration: none; border-radius: 14px; outline: none; }
+html:not(.tv) body .uv-wall .uv-tile__art {
+  position: relative; display: block; overflow: hidden; border-radius: 14px;
+  background: linear-gradient(135deg, var(--cat-c1), var(--cat-c2));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08) inset;
+  transition: translate .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s ease;
+}
+html:not(.tv) body .uv-wall .uv-tile--wide .uv-tile__art { aspect-ratio: 16 / 9; }
+html:not(.tv) body .uv-wall .uv-tile--poster .uv-tile__art { aspect-ratio: 2 / 3; }
+html:not(.tv) body .uv-wall .uv-tile__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transition: scale .5s cubic-bezier(.2, .7, .2, 1), filter .25s ease; }
+html:not(.tv) body .uv-wall .uv-tile__shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, .55) 72%, rgba(0, 0, 0, .9)); }
+html:not(.tv) body .uv-wall .uv-tile--poster .uv-tile__shade { background: linear-gradient(180deg, transparent 84%, rgba(0, 0, 0, .7)); }
+html:not(.tv) body .uv-wall .uv-tile__name {
+  position: absolute; left: 16px; right: 16px; bottom: 18px; display: flex; align-items: flex-end;
+  color: #fff; font-size: clamp(1.1rem, 1.3vw, 1.45rem); font-weight: 850; line-height: 1.15; letter-spacing: -.015em; text-shadow: 0 2px 14px rgba(0, 0, 0, .75);
+}
+html:not(.tv) body .uv-wall .uv-tile__name > span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+html:not(.tv) body .uv-wall .uv-tile__name.has-mark > span, html:not(.tv) body .uv-wall .uv-tile__name.is-hidden { display: none; }
+html:not(.tv) body .uv-wall .uv-tile__mark { display: block; width: auto; height: 40px; max-width: 72%; object-fit: contain; object-position: left bottom; }
+html:not(.tv) body .uv-wall .uv-tile__pill {
+  position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px;
+  background: rgba(0, 0, 0, .68); backdrop-filter: blur(8px); color: #fff; font-size: .74rem; font-weight: 800;
+}
+html:not(.tv) body .uv-wall .uv-tile__pill.is-full { background: #fff; color: #000; }
+html:not(.tv) body .uv-wall .uv-tile__pill svg { width: 12px; height: 12px; stroke-width: 3.2; }
+html:not(.tv) body .uv-tile__bar { position: absolute; left: 10px; right: 10px; bottom: 8px; height: 3px; overflow: hidden; border-radius: 3px; background: rgba(255, 255, 255, .18); }
+html:not(.tv) body .uv-tile__bar > span, html:not(.tv) body .uv-tile__bar > i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--p, 0)); }
+html:not(.tv) body .uv-tile__bar > span { background: rgba(255, 255, 255, .45); }
+html:not(.tv) body .uv-tile__bar > i { background: var(--cv-progress); }
+html:not(.tv) body .uv-wall .uv-tile__info { display: block; padding: 9px 2px 0; }
+html:not(.tv) body .uv-wall .uv-tile__title { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 700; font-size: .92rem; }
+html:not(.tv) body .uv-wall .uv-tile__meta { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--cv-text-3); font: var(--cv-type-caption); }
+/* Tuiles larges : le nom est déjà sur l'image. */
+html:not(.tv) body .uv-wall .uv-tile--wide .uv-tile__title { display: none; }
+html:not(.tv) body .uv-wall .uv-tile__music {
+  position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .2); border-radius: 50%; color: #fff; background: rgba(0, 0, 0, .65); backdrop-filter: blur(10px);
+  opacity: 0; transition: opacity .2s ease, background-color .2s ease;
+}
+html:not(.tv) body .uv-wall .uv-tile__music svg { width: 17px; height: 17px; }
+html:not(.tv) body .uv-wall .uv-tile__music:hover { background: #fff; color: #000; }
+html:not(.tv) body .uv-wall .uv-tile:hover .uv-tile__music,
+html:not(.tv) body .uv-wall .uv-tile:focus-within .uv-tile__music,
+html:not(.tv) body .uv-wall .uv-tile__music.is-playing { opacity: 1; }
+@media (hover: none) { html:not(.tv) body .uv-wall .uv-tile__music { opacity: 1; } }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.tv) body .uv-wall .uv-tile:hover .uv-tile__art { translate: 0 -5px; box-shadow: 0 0 0 2px #fff, 0 20px 40px rgba(0, 0, 0, .7); }
+  html:not(.tv) body .uv-wall .uv-tile:hover .uv-tile__img { scale: 1.05; }
+}
+html:not(.tv) body .uv-wall .uv-tile__link:focus-visible .uv-tile__art { translate: 0 -5px; box-shadow: var(--cv-focus-ring-shadow); }
+html:not(.tv) body .uv-wall .uv-tile--discover .uv-tile__img { filter: saturate(.55) brightness(.7); }
+html:not(.tv) body .uv-wall .uv-tile--discover:hover .uv-tile__img,
+html:not(.tv) body .uv-wall .uv-tile--discover:focus-within .uv-tile__img { filter: none; }
+
+/* Grand écran : toute la largeur, comme Films et Séries. */
+@media (min-width: 1701px) {
+  html[data-cv-color-scheme]:not(.tv):not(#cv-x) #views-wrap > #view-sagas { --cv-gutter: clamp(48px, 2.5vw, 112px); }
+  html[data-cv-color-scheme]:not(.tv):not(#cv-x) body[data-cv-view="sagas"] #topbar.cv-topbar { --cv-shell-max: 100vw; --cv-shell-edge: clamp(48px, 2.5vw, 112px); }
+}
+
+/* La barre du haut porte les onglets : rien à leur place dans la page. */
+@media (min-width: 1200px) {
+  html.cv-tb:not(.tv) body .uv-wall > .uv-kinds.cv-tb-bar { margin: 0; }
+}
+
+/* ── Une saga : toute la largeur, les titres en cartes sur plusieurs colonnes ── */
+html:not(.tv) body .uv-universe.uv-cine, html:not(.tv) body .uv-universe.uv-cine .uv-body { max-width: none; }
+html:not(.tv) body .uv-cine .uv-entries { grid-template-columns: repeat(auto-fill, minmax(min(100%, 620px), 1fr)); gap: 12px; max-width: none; }
+html:not(.tv) body .uv-cine .uv-entry { background: var(--cv-surface-1); box-shadow: 0 0 0 1px var(--cv-stroke-1) inset; }
+html:not(.tv) body .uv-cine .uv-entry:hover { background: var(--cv-surface-2); box-shadow: 0 0 0 1px var(--cv-stroke-2) inset; }
+html:not(.tv) body .uv-cine .uv-entry.is-next { background: var(--cv-surface-2); box-shadow: 0 0 0 2px var(--cv-cta) inset; }
+html:not(.tv) body .uv-cine .uv-entry.is-next::before,
+html:not(.tv) body .uv-cine .uv-entry__next { color: var(--cv-text-1); }
+
+/* ── Fenêtres étroites ──────────────────────────────────────────────────── */
+@media (max-width: 899px) {
+  html:not(.tv) body .uv-feature { display: block; min-height: 0; padding: 190px 16px 16px; border-radius: 16px; }
+  html:not(.tv) body .uv-feature__img { height: 300px; bottom: auto; }
+  html:not(.tv) body .uv-feature__shade { background: linear-gradient(180deg, rgba(0, 0, 0, 0) 90px, #000 300px); }
+  html:not(.tv) body .uv-feature__strip { justify-content: flex-start; margin: 18px 0 0; overflow-x: auto; scrollbar-width: none; }
+  html:not(.tv) body .uv-feature__entry { flex: 0 0 84px; }
+  html:not(.tv) body .uv-wall .uv-grid { gap: 22px 12px; }
+  html:not(.tv) body .uv-tools .uv-search { width: 100%; }
+}
+@media (max-width: 599px) {
+  html:not(.tv) body .uv-feature__actions { flex-wrap: nowrap; gap: 8px; }
+  html:not(.tv) body .uv-feature__btn { flex: 1 1 auto; min-width: 0; padding: 0 12px; white-space: nowrap; }
+  html:not(.tv) body .uv-feature__btn--icon { flex: 0 0 48px; padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.tv) body .uv-wall .uv-tile, html:not(.tv) body .uv-feature__img { animation: none; }
+}

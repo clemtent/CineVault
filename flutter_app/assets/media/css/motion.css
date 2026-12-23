@@ -1,0 +1,196 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   CinéVault — PREMIUM MOTION LAYER  (2026-07)
+   Couche ADDITIVE (chargée APRÈS style.css) : ajoute du mouvement « framer-motion »
+   (ressorts, halos, fond ambiant animé, révélations au scroll, skeletons shimmer)
+   SANS toucher la charte existante. 100 % réversible : retirer le <link> motion.css,
+   le <script> motion.js, et ces deux fichiers.
+   Tout le lourd est coupé sous `prefers-reduced-motion`.
+═══════════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --ease-spring:   cubic-bezier(.22, 1, .36, 1);     /* décélération façon ressort  */
+  --ease-back:     cubic-bezier(.34, 1.42, .64, 1);  /* léger dépassement (« pop ») */
+}
+
+/* ── Fond AMBIANT animé (mesh accent très subtil, façon aurore) ──────────────
+   Placé entre la couleur de base et le contenu : visible à travers les zones
+   transparentes de l'app (rangées, grilles), jamais par-dessus le contenu. */
+html{ background: var(--bg); }
+body{ background: transparent; }
+html::before{
+  content:""; position:fixed; inset:-15%; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(46% 44% at 14% 12%, color-mix(in srgb, var(--accent)  42%, transparent), transparent 68%),
+    radial-gradient(42% 40% at 88% 8%,  color-mix(in srgb, var(--accent2) 40%, transparent), transparent 68%),
+    radial-gradient(50% 48% at 76% 92%, color-mix(in srgb, var(--accent)  30%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 30% 88%, color-mix(in srgb, var(--accent2) 26%, transparent), transparent 72%);
+  filter: blur(40px) saturate(1.3);
+  opacity: .9;
+  will-change: transform;
+  animation: mo-drift 26s ease-in-out infinite alternate;
+}
+@keyframes mo-drift{
+  0%   { transform: translate3d(0,0,0)       scale(1);    }
+  50%  { transform: translate3d(3.2%,-2.6%,0) scale(1.12); }
+  100% { transform: translate3d(-3.2%,2.6%,0) scale(1.06); }
+}
+
+/* ── CARTES : ressort au survol + halo accent + zoom pochette ────────────────
+   On n'ajoute que des propriétés (transform/box-shadow/transition) : aucun
+   pseudo-élément (évite tout conflit avec les ::after existants). */
+.card, .row-card, .similar-card{
+  transition: transform .42s var(--ease-spring), box-shadow .42s var(--ease-spring) !important;
+}
+.card:hover, .row-card:hover, .similar-card:hover{
+  transform: translateY(-8px) scale(1.06) !important;
+  box-shadow:
+    0 26px 60px rgba(0,0,0,.78),
+    0 0 0 2px color-mix(in srgb, var(--accent) 75%, transparent),
+    0 0 48px -6px color-mix(in srgb, var(--accent) 80%, transparent) !important;
+  z-index: 5;
+}
+/* la pochette zoome DANS la carte (overflow hidden) — effet « vivant » */
+.card-poster, .row-card-img, .similar-poster{
+  transition: transform .55s var(--ease-spring), opacity .3s !important;
+  will-change: transform;
+}
+.card:hover .card-poster,
+.row-card:hover .row-card-img,
+.similar-card:hover .similar-poster{ transform: scale(1.07); }
+
+/* bouton play des cartes : petit « pop » accent */
+.card-play-btn{ transition: transform .28s var(--ease-back), background .2s !important; }
+.card:hover .card-play-btn{ box-shadow: 0 0 18px -2px color-mix(in srgb, var(--accent) 80%, transparent); }
+
+/* ── SKELETONS shimmer (placeholders sans image) ─────────────────────────────
+   Remplace le dégradé figé par un balayage lumineux animé. */
+.card-placeholder, .row-card-placeholder{
+  position: relative; overflow: hidden;
+  background: linear-gradient(145deg, #212127 0%, #16161a 100%);
+}
+.card-placeholder::after, .row-card-placeholder::after{
+  content:""; position:absolute; inset:0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.07) 48%, transparent 66%);
+  transform: translateX(-100%);
+  animation: mo-shimmer 1.9s ease-in-out infinite;
+}
+@keyframes mo-shimmer{ to{ transform: translateX(100%); } }
+
+/* ── BARRE LATÉRALE : indicateur actif lumineux qui glisse + survol vivant ───*/
+.nav-item{ position: relative; transition: background .22s, color .22s, transform .22s var(--ease-spring) !important; }
+.nav-item:hover{ transform: translateX(3px); }
+.nav-item svg{ transition: transform .3s var(--ease-back), opacity .2s, color .2s; }
+.nav-item:hover svg{ transform: scale(1.12); }
+.nav-item::before{
+  content:""; position:absolute; left:2px; top:50%; transform: translateY(-50%) scaleY(0);
+  width:3px; height:60%; border-radius:3px;
+  background: linear-gradient(180deg, var(--accent), var(--accent2));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 80%, transparent);
+  transition: transform .3s var(--ease-back); transform-origin: center;
+}
+.nav-item.active::before{ transform: translateY(-50%) scaleY(1); }
+.nav-item.active{
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+  animation: mo-nav-pulse 2.8s ease-in-out infinite;
+}
+@keyframes mo-nav-pulse{
+  0%,100%{ box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent), 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
+  50%    { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 20px -2px color-mix(in srgb, var(--accent) 60%, transparent); }
+}
+.nav-item.active svg{ color: var(--accent); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 70%, transparent)); }
+
+/* ── ENTRÉE DE PAGE : à CHAQUE changement de section, le panneau s'anime ───────
+   Se rejoue à chaque `.active` ajouté par setView() (reflow forcé dans app.js).
+   C'est l'effet le plus VISIBLE : impossible à rater en naviguant. */
+.view.active{ animation: mo-view-in .52s var(--ease-spring) both; }
+@keyframes mo-view-in{
+  0%   { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(6px); }
+  60%  { filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* ── Reco UI/UX Pro Max : rendu Inter net + focus clavier VISIBLE (a11y) ─────
+   (le skill signale « focus states visible » comme critère CRITIQUE manquant) */
+body{ -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+:focus-visible{
+  outline: 2px solid color-mix(in srgb, var(--accent) 82%, #fff);
+  outline-offset: 3px;
+}
+.card:focus-visible, .row-card:focus-visible, .similar-card:focus-visible,
+.dx-play:focus-visible, .dx-iconbtn:focus-visible, .nav-item:focus-visible{
+  outline-offset: 4px;
+}
+
+/* ── BOUTONS principaux (fiche détail) : press + halo ───────────────────────*/
+.dx-play{ transition: transform .18s var(--ease-back), box-shadow .25s !important; }
+.dx-play:hover{ box-shadow: 0 14px 40px -6px rgba(255,255,255,.35); }
+.dx-play:active{ transform: scale(.96); }
+.dx-iconbtn{ transition: transform .2s var(--ease-back), background .2s, border-color .2s !important; }
+.dx-iconbtn:hover{ transform: translateY(-2px); }
+.dx-iconbtn:active{ transform: scale(.94); }
+
+/* ── OVERLAYS : ouverture plus « ample » (blur qui monte) ────────────────────*/
+.overlay{ transition: opacity .3s ease, backdrop-filter .35s ease !important; }
+
+/* ── RÉVÉLATION AU SCROLL (piloté par motion.js, progressif) ─────────────────
+   Les éléments ne sont masqués QUE si motion.js les a taggés → si le JS échoue,
+   rien n'est caché. */
+.mo-reveal{ opacity: 0; transform: translateY(20px); will-change: opacity, transform; }
+.mo-reveal.mo-in{
+  opacity: 1; transform: none;
+  transition: opacity .6s var(--ease-spring), transform .6s var(--ease-spring);
+}
+
+/* ── HERO / BILLBOARD : Ken Burns lent sur l'image fixe + entrée du contenu ───
+   L'image de fond respire (zoom/drift très lent). Quand une bande-annonce joue,
+   #hero-video-wrap (z-index sup.) la recouvre : le Ken Burns reste invisible. */
+#hero-img{ transform-origin: 60% 40%; animation: mo-kenburns 26s ease-in-out infinite alternate; }
+@keyframes mo-kenburns{
+  0%   { transform: scale(1.005) translate3d(0,0,0); }
+  100% { transform: scale(1.075) translate3d(-1.4%, -1%, 0); }
+}
+/* boutons du hero : ressort au clic + halo */
+.hero-btn-play{ transition: transform .2s var(--ease-back), box-shadow .28s, background .2s !important; }
+.hero-btn-play:hover{ box-shadow: 0 16px 44px -8px rgba(255,255,255,.4); }
+.hero-btn-play:active{ transform: scale(.955); }
+.hero-btn-info{ transition: transform .2s var(--ease-back), background .2s, border-color .2s !important; }
+.hero-btn-info:hover{ transform: translateY(-2px); }
+.hero-btn-info:active{ transform: scale(.955); }
+.hero-side-btn{ transition: transform .22s var(--ease-back), background .2s !important; }
+.hero-side-btn:hover{ transform: scale(1.1); }
+.hero-side-btn:active{ transform: scale(.9); }
+/* pastilles de sélection du billboard */
+.hero-dot{ transition: transform .3s var(--ease-back), background .25s, width .3s var(--ease-spring) !important; }
+.hero-dot:hover{ transform: scale(1.35); }
+
+/* ── EN-TÊTE : recherche, boutons, avatar (lift + press vivants) ─────────────*/
+.search-wrap{ transition: width .35s var(--ease-spring), border-color .25s, box-shadow .3s, background .25s !important; }
+.search-wrap svg{ transition: color .25s, transform .3s var(--ease-back); }
+.search-wrap:focus-within svg{ color: var(--accent); transform: scale(1.08); }
+.icon-btn{ transition: transform .2s var(--ease-back), background .2s, color .2s !important; }
+.icon-btn:hover{ transform: translateY(-2px); }
+.icon-btn:active{ transform: scale(.9); }
+#random-btn:hover svg{ animation: mo-spin .7s var(--ease-spring); }
+@keyframes mo-spin{ from{ transform: rotate(0); } to{ transform: rotate(180deg); } }
+.btn-accent{ transition: transform .2s var(--ease-back), background .25s, border-color .25s, box-shadow .3s !important; }
+.btn-accent:hover{ transform: translateY(-1px); box-shadow: var(--lg-hi), 0 10px 26px -8px var(--accent); }
+.btn-accent:active{ transform: scale(.96); }
+.user-avatar-btn{ transition: transform .22s var(--ease-back), box-shadow .3s !important; }
+.user-avatar-btn:hover{ transform: scale(1.08); box-shadow: 0 0 22px -4px color-mix(in srgb, var(--accent) 70%, transparent); }
+.user-avatar-btn:active{ transform: scale(.94); }
+
+/* ── EN-TÊTES de rangées : « Tout voir » qui glisse ──────────────────────────*/
+.row-header a, .row-see-all, .dx-section-more{ transition: transform .25s var(--ease-spring), opacity .2s !important; }
+.row-header a:hover, .row-see-all:hover, .dx-section-more:hover{ transform: translateX(3px); }
+
+/* ── Accessibilité : sous « réduire les animations » on coupe UNIQUEMENT les
+   boucles infinies de fond (mesh, Ken Burns, shimmer, pulse) qui pourraient
+   gêner. Les entrées/survols (courts, déclenchés par l'utilisateur) restent :
+   l'utilisateur a explicitement demandé du mouvement. ──────────────────────*/
+@media (prefers-reduced-motion: reduce){
+  html::before{ animation: none; }
+  #hero-img{ animation: none; }
+  .card-placeholder::after, .row-card-placeholder::after{ animation: none; }
+  .nav-item.active{ animation: none; }
+  #random-btn:hover svg{ animation: none; }
+}

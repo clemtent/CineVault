@@ -1,0 +1,32 @@
+:root{color-scheme:dark;--cv-bg:#090b10;--cv-text-1:#f3f5f8;--cv-accent:#4fc3ff;--cv-font:Inter,Arial,system-ui,sans-serif;--cv-al-ink:#fff;--cv-al-accent:#89d0f4;--lyric-scale:1}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:transparent;color:var(--cv-text-1);font-family:var(--cv-font)}
+#background,.veil{position:absolute;inset:0;pointer-events:none}#background{background-position:center;background-size:cover;filter:brightness(.68)}.veil{background:linear-gradient(150deg,#090b1070,#090b1080 48%,#090b10c0)}
+#layout{position:relative;display:grid;grid-template-columns:minmax(0,.38fr) minmax(0,.62fr);gap:clamp(28px,5vw,110px);height:100%;padding:68px clamp(20px,5vw,96px) 24px}
+#album{display:flex;min-width:0;min-height:0;flex-direction:column;justify-content:center;gap:22px}#cover{display:block;align-self:center;width:min(100%,35vw,52vh);aspect-ratio:1;object-fit:cover;border-radius:18px;box-shadow:0 24px 80px #0006}#cover:not([src]){visibility:hidden}
+#background:not(.cv-fluid-ready),body[data-fluid=false] #background{filter:blur(40px) brightness(.65);transform:scale(1.1)}
+.buttons svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.buttons svg.filled{fill:currentColor;stroke:none}.buttons button{position:relative}.buttons sup{position:absolute;right:1px;bottom:1px;font-size:11px}
+.metadata{min-width:0}h1,p{margin:0}h1{font-size:clamp(22px,2.2vw,34px);line-height:1.15;letter-spacing:-.025em;overflow-wrap:anywhere}#artist{margin-top:8px;color:#ffffffc7;font-size:clamp(14px,1.4vw,20px)}#album-name{margin-top:4px;color:#ffffff85;font-size:13px}
+#lyrics{min-width:0;min-height:0;height:100%;overflow:hidden}#lyrics .cv-al-root{--cv-al-size:calc(clamp(24px,2.8vw,44px)*var(--lyric-scale));--cv-al-ink:#fff;font-family:var(--cv-font)}#lyrics .cv-al-row{line-height:1.2;letter-spacing:-.025em}
+#transport{display:grid;gap:16px}.buttons{display:flex;justify-content:center;align-items:center;gap:clamp(12px,2vw,28px)}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}.buttons button{display:grid;place-items:center;flex:none;width:44px;height:44px;font-size:21px;border-radius:50%;color:#ffffffe0}.buttons .side{font-size:25px;color:#ffffff8f}.buttons .side[aria-pressed=true]{color:var(--cv-accent)}.buttons #play{width:58px;height:58px;background:#fff;color:#090b10;font-size:22px;box-shadow:0 8px 24px #0002}button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.time-row{display:flex;align-items:center;gap:10px;font-size:12px;color:#ffffffb0;font-variant-numeric:tabular-nums}.time-row span{flex:none}#progress{min-width:0;width:100%;height:28px;accent-color:var(--cv-accent);cursor:pointer}#status{position:absolute;left:20px;right:20px;bottom:10px;margin:0;text-align:right;font-size:11px;color:#ffffff9e;pointer-events:none}
+body[data-fullscreen=false] #album{display:none}body[data-fullscreen=false] #layout{display:block;padding:0}body[data-fullscreen=false] #lyrics .cv-al-root{--cv-al-size:calc(clamp(24px,6.4vw,38px)*var(--lyric-scale))}body[data-fullscreen=false] #background{opacity:.45}body[data-fullscreen=false] .veil{opacity:.5}
+body[data-visible=false] *{animation-play-state:paused!important;transition:none!important}body[data-motion=reduced] *{animation:none!important;transition:none!important}body[data-fluid=false] #background>.cv-fluid-canvas{display:none}
+/* Les paroles en ligne se fondent dans le lecteur natif, sans seconde carte. */
+body[data-fullscreen=false] #background,body[data-fullscreen=false] .veil{display:none}
+body[data-fullscreen=false] #lyrics,body[data-fullscreen=false] #lyrics .cv-al-root{border:0;border-radius:0;box-shadow:none;background:transparent}
+body[data-fullscreen=false] #lyrics .cv-al-scroller{outline:none}
+@media(max-width:600px){#layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px;padding:60px 16px 20px}#album{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto;gap:12px;align-items:center}#cover{width:64px;grid-column:1;grid-row:1;border-radius:9px}.metadata{grid-column:2;grid-row:1}h1{font-size:19px}#artist{font-size:13px;margin-top:4px}#album-name{display:none}#transport{grid-column:1/-1;grid-row:2;gap:6px}.buttons{gap:16px}.buttons #play{width:48px;height:48px}.buttons button{width:38px;height:38px}.time-row{font-size:11px;gap:8px}#lyrics .cv-al-root{--cv-al-size:calc(clamp(24px,6.4vw,30px)*var(--lyric-scale))}#status{font-size:10px;bottom:4px}}
+@media(max-height:550px) and (min-width:601px){#layout{padding-top:56px;gap:32px}#cover{width:min(25vw,calc(100vh - 280px))}#album{gap:12px}#album-name{display:none}.buttons{gap:12px}.buttons #play{width:48px;height:48px}#transport{gap:8px}h1{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+/* Le lecteur et le karaoké gardent leur composition native d'origine. La page
+   locale ne dessine que les mots, sans seconde pochette ni commandes ajoutées. */
+body #album,body #background,body .veil{display:none!important}
+body #layout{display:block;height:100%;min-height:0;padding:0!important}
+body #lyrics{width:100%;height:100%;min-height:0;border:0;background:transparent}
+body #lyrics .cv-al-root{background:transparent;border:0;border-radius:0;box-shadow:none;--cv-al-size:calc(clamp(24px,6vw,36px)*var(--lyric-scale))}
+body #lyrics .cv-al-row{text-align:center;transform-origin:50% 50%;--BlurAmount:0px!important;filter:none!important;opacity:.45!important}
+body #lyrics .cv-al-row[data-active=true]{opacity:1!important}
+body #lyrics .cv-al-root[data-mode=plain] .cv-al-row{opacity:1!important}
+body #lyrics .cv-al-scroller{mask-image:none;-webkit-mask-image:none}
+body #status{text-align:center;bottom:6px}
+@supports not (color:rgb(from red r g b)){#lyrics .cv-al-copy,#lyrics .cv-al-word,#lyrics .cv-al-syllable,#lyrics .cv-al-letter{color:#fff!important;-webkit-text-fill-color:currentColor!important;background:none!important}}

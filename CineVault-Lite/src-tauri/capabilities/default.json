@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "La page est servie par le relais local : aucune commande Tauri n'est exposée au JavaScript.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

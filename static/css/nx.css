@@ -1,0 +1,234 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   nx.css — STYLE « NETFLIX » (html.cv-nx ; réglage Apparence › Style de
+   l'interface, activé par défaut). Desktop ≥ 1024 hors TV :
+   - barre du haut = logo + menu horizontal (Accueil, Séries, Films, Ma liste,
+     Sagas, Canal TV, Musique, Plus ▾) ; plus de barre latérale ;
+   - recherche repliée en loupe, qui s'ouvre au clic ;
+   - barre transparente sur le billboard, NOIRE pleine dès qu'on défile ;
+   - rangées en VIGNETTES PAYSAGE avec le titre (logo officiel ou texte)
+     posé sur l'image (.cv-card--boxart, app.js).
+   Palette neutre (noir #141414, sans teinte bleue) : tokens.css. Jetons
+   seulement, 0 couleur en dur (tools/css_lint.py).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Menu et nom de marque : absents hors style Netflix / hors desktop */
+.cv-topnav,
+.cv-topbar__word { display: none; }
+
+@media (min-width: 1024px) {
+  html.cv-nx:not(.tv) #sidebar { display: none; }
+  html.cv-nx:not(.tv) #topbar.cv-topbar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--cv-sp-6);
+  }
+  html.cv-nx:not(.tv) .cv-topbar .topbar-center { justify-self: end; }
+  html.cv-nx:not(.tv) .cv-topbar .topbar-left { gap: var(--cv-sp-6); }
+  /* Le titre de la vue et le menu ☰ laissent la place au menu horizontal */
+  html.cv-nx:not(.tv) #view-title,
+  html.cv-nx:not(.tv) .cv-topbar__menu,
+  html.cv-nx:not(.tv) #hdr-dd-btn { display: none; }
+  /* Marque : « C » or + CinéVault */
+  html.cv-nx:not(.tv) .cv-topbar__logo {
+    display: inline-flex;
+    width: auto;
+    gap: var(--cv-sp-2);
+    padding: 0 var(--cv-sp-1);
+    color: var(--cv-text-1);
+    text-decoration: none;
+  }
+  html.cv-nx:not(.tv) .cv-topbar__logo img { width: calc(30 * var(--cv-dp)); height: calc(30 * var(--cv-dp)); }
+  html.cv-nx:not(.tv) .cv-topbar__word {
+    display: inline;
+    color: var(--cv-gold);
+    font: var(--cv-type-title-lg);
+    font-weight: 800;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+  }
+  html.cv-nx:not(.tv) .cv-topbar__logo:focus-visible { outline: none; box-shadow: var(--cv-focus-ring-shadow); }
+
+  /* ── Menu horizontal ── */
+  html.cv-nx:not(.tv) .cv-topnav {
+    display: flex;
+    align-items: center;
+    gap: var(--cv-sp-5);
+    min-width: 0;
+  }
+  .cv-topnav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cv-sp-1);
+    height: var(--cv-iconbtn-md);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--cv-text-2);
+    font: var(--cv-type-body-sm);
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color var(--cv-dur-fast) var(--cv-ease-standard);
+  }
+  .cv-topnav__link svg { width: var(--cv-icon-sm); height: var(--cv-icon-sm); transition: transform var(--cv-dur-fast) var(--cv-ease-standard); }
+  .cv-topnav__link[aria-current="page"] { color: var(--cv-text-1); font-weight: 700; }
+  .cv-topnav__link:focus-visible { outline: none; color: var(--cv-text-1); box-shadow: var(--cv-focus-ring-shadow); border-radius: var(--cv-r-xs); }
+  @media (hover: hover) and (pointer: fine) {
+    .cv-topnav__link:hover { color: var(--cv-text-1); }
+  }
+  /* « Plus » : liste des autres sections (Netflix : « Parcourir ») */
+  .cv-topnav__more { position: relative; }
+  .cv-topnav__morebtn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .cv-topnav__menu {
+    position: absolute;
+    top: calc(100% + var(--cv-sp-2));
+    left: calc(-1 * var(--cv-sp-4));
+    z-index: var(--cv-z-dropdown);
+    min-width: calc(230 * var(--cv-dp));
+    padding: var(--cv-sp-2) 0;
+    border: 1px solid var(--cv-stroke-2);
+    border-top: 2px solid var(--cv-text-1);
+    border-radius: 0 0 var(--cv-r-sm) var(--cv-r-sm);
+    background: var(--cv-surface-overlay);
+    box-shadow: var(--cv-e3);
+  }
+  .cv-topnav__menu[hidden] { display: none; }
+  .cv-topnav__item {
+    display: flex;
+    align-items: center;
+    gap: var(--cv-sp-3);
+    padding: var(--cv-sp-2) var(--cv-sp-5);
+    color: var(--cv-text-2);
+    font: var(--cv-type-body-sm);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .cv-topnav__item svg { width: var(--cv-icon-md); height: var(--cv-icon-md); flex: none; }
+  .cv-topnav__item[aria-current="page"] { color: var(--cv-text-1); font-weight: 700; }
+  .cv-topnav__item:focus-visible { outline: none; color: var(--cv-text-1); background: var(--cv-fill-1); }
+  @media (hover: hover) and (pointer: fine) {
+    .cv-topnav__item:hover { color: var(--cv-text-1); background: var(--cv-fill-1); }
+  }
+  .cv-topnav__sep { height: 1px; margin: var(--cv-sp-2) var(--cv-sp-5); background: var(--cv-stroke-1); }
+  /* Écran moyen : Canal TV et Musique passent dans « Plus » */
+  .cv-topnav__item--narrow { display: none; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  html.cv-nx:not(.tv) .cv-topnav__link--wide { display: none; }
+  html.cv-nx:not(.tv) .cv-topnav__item--narrow { display: flex; }
+  html.cv-nx:not(.tv) .cv-topbar__word { display: none; }
+}
+
+@media (min-width: 1024px) {
+  /* ── Barre : transparente sur le billboard, noire pleine au défilement ── */
+  html.cv-nx:not(.tv) #topbar.cv-topbar.is-solid { background: var(--cv-bg); border-bottom-color: transparent; }
+  html.cv-nx:not(.tv) #topbar.cv-topbar.is-solid::before { opacity: 0; }
+
+  /* ── Recherche repliée en loupe (s'ouvre au clic, reste ouverte si remplie) ── */
+  html.cv-nx:not(.tv) .cv-topbar .cv-search {
+    width: calc(300 * var(--cv-dp));
+    background: var(--cv-surface-overlay);
+    border-color: var(--cv-stroke-3);
+    border-radius: var(--cv-r-xs);
+  }
+  html.cv-nx:not(.tv) .cv-topbar .cv-search:not(:focus-within):not(.has-value.has-value) {
+    width: var(--cv-search-h);
+    padding: 0;
+    justify-content: center;
+    background: transparent;
+    border-color: transparent;
+    cursor: pointer;
+  }
+  html.cv-nx:not(.tv) .cv-topbar .cv-search:not(:focus-within):not(.has-value.has-value) input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  html.cv-nx:not(.tv) .cv-topbar .cv-search:not(:focus-within):not(.has-value.has-value) .cv-search__kbd { display: none; }
+  html.cv-nx:not(.tv) .cv-topbar .cv-search:not(:focus-within):not(.has-value.has-value) .cv-search__icon {
+    width: var(--cv-icon-lg);
+    height: var(--cv-icon-lg);
+    color: var(--cv-text-1);
+  }
+  html.cv-nx:not(.tv) .cv-topbar .cv-search:focus-within,
+  html.cv-nx:not(.tv) body.cv-search-open .cv-topbar .cv-search { width: calc(340 * var(--cv-dp)); }
+  @media (hover: hover) and (pointer: fine) {
+    html.cv-nx:not(.tv) .cv-topbar .cv-search:not(:focus-within):hover { background: var(--cv-fill-2); }
+  }
+
+  /* ── Rangées : titre plus présent, « Tout voir » en or au survol ── */
+  html.cv-nx:not(.tv) .cv-row__title { font-size: max(var(--cv-fs-title-lg), 1.25vw); font-weight: 700; }
+}
+
+/* ── Vignette paysage « boxart » : l'image 16:9 porte le titre ────────────── */
+.cv-card--boxart .cv-card__title,
+.cv-card--boxart .cv-card__meta { display: none; }
+.cv-card--boxart .cv-card__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: calc(var(--cv-z-base) + 1);
+  background: var(--cv-grad-boxart);
+  pointer-events: none;
+}
+.cv-card__boxtitle {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 8%;
+  z-index: calc(var(--cv-z-base) + 2);
+  display: flex;
+  align-items: flex-end;
+  min-height: 0;
+  pointer-events: none;
+}
+.cv-card__boxtitle-t {
+  color: var(--cv-text-1);
+  font-family: var(--cv-font);
+  font-size: max(var(--cv-fs-body-sm), calc(var(--cv-landscape-w) * .066));
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.01em;
+  text-shadow: var(--cv-pv-text-shadow);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.cv-card__boxlogo {
+  display: none;
+  max-width: 64%;
+  max-height: calc(var(--cv-landscape-w) * .21);
+  object-fit: contain;
+  object-position: left bottom;
+  filter: var(--cv-pv-logo-shadow);
+}
+.cv-card--boxart.has-logo .cv-card__boxlogo { display: block; }
+.cv-card--boxart.has-logo .cv-card__boxtitle-t { display: none; }
+/* Vu / en cours : le disque et la barre restent au-dessus du dégradé */
+.cv-card--boxart .cv-card__watched,
+.cv-card--boxart .cv-card__progress,
+.cv-card--boxart [class*="cv-card__badge-"] { z-index: calc(var(--cv-z-base) + 3); }
+
+/* ── Menu du profil : 4 actions (Profil, Paramètres, Administration, Déconnexion)
+      en grille 2 × 2 au lieu d'une ligne qui débordait ── */
+.uqp-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.uqp-actions > .hidden { display: none; }
+.uqp-action-btn,
+.uqp-logout-btn { justify-content: center; text-align: center; }
+
+/* ── Top 10 à côté des vignettes paysage : même hauteur visuelle que Netflix
+      (chiffre + affiche ≈ une vignette de large) ── */
+@media (min-width: 1024px) {
+  html.cv-nx:not(.tv) .cv-row--top10 {
+    --cv-poster-w: calc(var(--cv-landscape-w) * .64);
+    --cv-top10-w: calc(var(--cv-landscape-w) * 1.02);
+  }
+  html.cv-nx:not(.tv) .cv-topnav__link { font-size: max(var(--cv-fs-body-sm), .72vw); }
+}

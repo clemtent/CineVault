@@ -1,0 +1,779 @@
+{
+  "version": 1,
+  "reviewed_at": "2026-10-15",
+  "channels": [
+    {
+      "id": "noovo",
+      "name": "Noovo",
+      "aliases": [
+        "Noovo.ca",
+        "Noovo.ca@SD",
+        "Noovo Montreal",
+        "Noovo Montréal"
+      ],
+      "country": "Canada",
+      "rank": 1,
+      "official_url": "https://www.crave.ca/fr/noovo?id=274",
+      "access": "free_account",
+      "logo": "",
+      "urls": [],
+      "category": "Général",
+      "source_url": "https://www.crave.ca/fr/noovo?id=274"
+    },
+    {
+      "id": "telequebec",
+      "name": "Télé-Québec",
+      "aliases": [
+        "Tele Quebec",
+        "TeleQuebec",
+        "Télé Québec",
+        "TeleQuebec.ca@SD"
+      ],
+      "country": "Canada",
+      "rank": 2,
+      "official_url": "https://telequebec.tv/regarder/en-direct/telequebec",
+      "access": "official_site",
+      "logo": "",
+      "urls": [],
+      "category": "Général",
+      "source_url": "https://telequebec.tv/regarder/en-direct/telequebec",
+      "embed_url": "https://players.brightcove.net/6150020952001/R35LpOeJ4_default/index.html?videoId=6391088380112",
+      "requires_drm": true
+    },
+    {
+      "id": "ici-tele",
+      "name": "ICI Radio-Canada Télé",
+      "aliases": [
+        "Ici Radio-Canada Télé",
+        "IciRadioCanadaTele.ca@CBFTDT",
+        "Ici Radio-Canada Tele CBFT-DT"
+      ],
+      "country": "Canada",
+      "rank": 3,
+      "official_url": "https://ici.radio-canada.ca/tele",
+      "access": "direct",
+      "logo": "",
+      "urls": [
+        "https://rcavlive-dai.akamaized.net/hls/live/696614/cancbftprem/master.m3u8"
+      ],
+      "category": "Général",
+      "source_url": "https://ici.radio-canada.ca/tele"
+    },
+    {
+      "id": "tva",
+      "name": "TVA",
+      "aliases": [
+        "TVA.ca@CFTMDT",
+        "TVA (Canada) CFTM-DT"
+      ],
+      "country": "Canada",
+      "rank": 4,
+      "official_url": "https://www.qub.ca/tvaplus/tva/en-direct",
+      "access": "direct",
+      "logo": "",
+      "urls": [
+        "https://tvalive-dai01.akamaized.net/Content/HLS/Live/channel(575b93c5-be31-ee34-6285-14620fd14048)/index.m3u8"
+      ],
+      "category": "Général",
+      "source_url": "https://www.qub.ca/tvaplus/tva/en-direct"
+    },
+    {
+      "id": "teletoon",
+      "name": "Télétoon",
+      "aliases": [
+        "Teletoon",
+        "TELETOON",
+        "TeletoonFrench.ca@SD",
+        "Teletoon.ca@SD"
+      ],
+      "country": "Canada",
+      "rank": 5,
+      "official_url": "https://fr.teletoon.com/",
+      "access": "subscription",
+      "logo": "",
+      "urls": [],
+      "category": "Général",
+      "source_url": "https://fr.teletoon.com/"
+    },
+    {
+      "id": "noovo-cinema",
+      "name": "Noovo cinéma",
+      "aliases": [
+        "Noovo Cinéma"
+      ],
+      "country": "Canada",
+      "rank": 10,
+      "official_url": "https://www.noovo.ca/",
+      "access": "direct",
+      "logo": "",
+      "urls": [
+        "https://dk4ogs46bjxcw.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-xr1ct045l70mz/Noovo_Cinema.m3u8"
+      ],
+      "category": "Divertissement",
+      "source_url": "https://www.bellmedia.ca/fr/salle-de-presse/presse/bell-media-lance-un-nouveau-portfolio-de-chaines-fast/"
+    },
+    {
+      "id": "noovo-comedies",
+      "name": "Noovo comédies",
+      "aliases": [
+        "Noovo Comédies"
+      ],
+      "country": "Canada",
+      "rank": 11,
+      "official_url": "https://www.noovo.ca/",
+      "access": "direct",
+      "logo": "",
+      "urls": [
+        "https://d2s8iafdyzconc.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-6x2p3ho0vw00a/Noovo_Comedies_Home.m3u8"
+      ],
+      "category": "Divertissement",
+      "source_url": "https://www.bellmedia.ca/fr/salle-de-presse/presse/bell-media-lance-un-nouveau-portfolio-de-chaines-fast/"
+    },
+    {
+      "id": "noovo-telerealites",
+      "name": "Noovo télé-réalités",
+      "aliases": [
+        "Noovo Téléréalités"
+      ],
+      "country": "Canada",
+      "rank": 12,
+      "official_url": "https://www.noovo.ca/",
+      "access": "direct",
+      "logo": "",
+      "urls": [
+        "https://d29qczaufx5vc3.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-dxg2k6h0o2l6i/Noovo_Telerealites.m3u8"
+      ],
+      "category": "Divertissement",
+      "source_url": "https://www.bellmedia.ca/fr/salle-de-presse/presse/bell-media-lance-un-nouveau-portfolio-de-chaines-fast/"
+    },
+    {
+      "id": "savoir-media",
+      "name": "Savoir média",
+      "aliases": [
+        "Canal Savoir",
+        "Savoirmedia.ca@CFTUDT",
+        "Savoir media CFTU-DT"
+      ],
+      "country": "Canada",
+      "rank": 20,
+      "official_url": "https://savoir.media/",
+      "access": "direct",
+      "logo": "",
+      "urls": [
+        "https://hls.savoir.media/live/stream.m3u8"
+      ],
+      "category": "Culture",
+      "source_url": "https://savoir.media/"
+    },
+    {
+      "id": "cpac-fr",
+      "name": "CPAC français",
+      "aliases": [
+        "CPAC French",
+        "CPAC Français",
+        "CPACFrench.ca@SD"
+      ],
+      "country": "Canada",
+      "rank": 21,
+      "official_url": "https://www.cpac.ca/fr",
+      "access": "direct",
+      "logo": "",
+      "urls": [
+        "https://bcsecurelivehls-i.akamaihd.net/hls/live/680604/1242843915001_3/master.m3u8"
+      ],
+      "category": "Information",
+      "source_url": "https://www.cpac.ca/fr"
+    },
+    {
+      "id": "cpac-en",
+      "name": "CPAC English",
+      "aliases": [
+        "CPAC",
+        "CPACEnglish.ca@SD"
+      ],
+      "country": "Canada",
+      "rank": 22,
+      "official_url": "https://www.cpac.ca/",
+      "access": "direct",
+      "logo": "",
+      "urls": [
+        "https://d7z3qjdsxbwoq.cloudfront.net/groupa/live/f9809cea-1e07-47cd-a94d-2ddd3e1351db/live.isml/.m3u8"
+      ],
+      "category": "Information",
+      "source_url": "https://www.cpac.ca/"
+    },
+    {
+      "id": "cbc-explore",
+      "name": "CBC News Explore",
+      "aliases": [],
+      "country": "Canada",
+      "rank": 23,
+      "official_url": "https://www.cbc.ca/news",
+      "access": "direct",
+      "logo": "",
+      "urls": [
+        "https://amagi-streams.akamaized.net/hls/live/2110962/cbcexplore/master.m3u8"
+      ],
+      "category": "Information",
+      "source_url": "https://www.cbc.ca/news"
+    },
+    {
+      "id": "ici-jeunesse",
+      "name": "Radio-Canada Jeunesse",
+      "country": "Canada",
+      "category": "Jeunesse",
+      "rank": 24,
+      "access": "official_site",
+      "official_url": "https://ici.tou.tv/chaine/jeunesse",
+      "source_url": "https://presse.radio-canada.ca/internet/14216/radio-canada-lance-deux-chaines-numeriques-en-continu-la-chaine-jeunesse-et-la-chaine-l-agent-jean/",
+      "reason": "Free ad-free channel confirmed by broadcaster; current public validation API did not expose a stable unprotected HLS URL.",
+      "urls": [],
+      "logo": "",
+      "aliases": []
+    },
+    {
+      "id": "ici-agent-jean",
+      "name": "L’Agent Jean!",
+      "country": "Canada",
+      "category": "Jeunesse",
+      "rank": 25,
+      "access": "official_site",
+      "official_url": "https://ici.tou.tv/chaine/agent-jean",
+      "source_url": "https://presse.radio-canada.ca/internet/14216/radio-canada-lance-deux-chaines-numeriques-en-continu-la-chaine-jeunesse-et-la-chaine-l-agent-jean/",
+      "reason": "Free ad-free channel confirmed by broadcaster; current public validation API did not expose a stable unprotected HLS URL.",
+      "urls": [],
+      "logo": "",
+      "aliases": []
+    },
+    {
+      "id": "tv5-quebec-canada",
+      "name": "TV5 Québec Canada",
+      "country": "Canada",
+      "category": "Général",
+      "rank": 26,
+      "access": "subscription",
+      "official_url": "https://tv5quebeccanada.ca/capter-nos-chaines/",
+      "source_url": "https://info.tv5plus.ca/support/",
+      "reason": "Official FAQ explicitly reserves live TV5/Unis to television provider subscribers; raw IP playlist excluded.",
+      "urls": [],
+      "logo": "",
+      "aliases": []
+    },
+    {
+      "id": "tv5-unis",
+      "name": "TV5 Unis",
+      "country": "Canada",
+      "category": "Général",
+      "rank": 27,
+      "access": "subscription",
+      "official_url": "https://tv5quebeccanada.ca/capter-nos-chaines/",
+      "source_url": "https://info.tv5plus.ca/support/",
+      "reason": "Official FAQ explicitly reserves live TV5/Unis to television provider subscribers; raw IP playlist excluded.",
+      "urls": [],
+      "logo": "",
+      "aliases": []
+    },
+    {
+      "id": "telemag",
+      "name": "TéléMag",
+      "aliases": [
+        "Télé-Mag",
+        "TeleMag",
+        "CHMG-TV"
+      ],
+      "country": "Canada",
+      "category": "Général",
+      "rank": 28,
+      "access": "direct",
+      "official_url": "https://tele-mag.tv/",
+      "source_url": "https://tele-mag.tv/",
+      "reason": "Direct public : adresse HLS publiée dans le lecteur officiel TéléMag, manifeste et fragment vidéo vérifiés le 15 octobre 2026.",
+      "urls": [
+        "https://web-cdn.sogetel.net:8443/CLTMAG/CLTMAG.m3u8"
+      ],
+      "logo": ""
+    },
+    {
+      "id": "assemblee-nationale-quebec",
+      "name": "Canal de l’Assemblée nationale du Québec",
+      "aliases": [
+        "Canal de l’Assemblée nationale",
+        "Assemblée nationale du Québec"
+      ],
+      "country": "Canada",
+      "category": "Information",
+      "rank": 29,
+      "access": "direct",
+      "official_url": "https://www.assnat.qc.ca/fr/video-audio/canal-assemblee/index.html",
+      "source_url": "https://www.assnat.qc.ca/fr/video-audio/canal-assemblee/index.html",
+      "reason": "Direct public : adresse HLS publiée dans le lecteur officiel de l’Assemblée, manifeste et fragment vidéo vérifiés le 15 octobre 2026.",
+      "urls": [
+        "https://cdn3.wowza.com/5/bkFzbG5oWS9QSisz/diffusion/canal17/playlist.m3u8"
+      ],
+      "logo": ""
+    },
+    {
+      "id": "cbc-heartland",
+      "name": "CBC Heartland",
+      "aliases": [
+        "CBC Heartland"
+      ],
+      "country": "Canada",
+      "rank": 30,
+      "official_url": "https://gem.cbc.ca/channel/cbc-heartland",
+      "source_url": "https://gem.cbc.ca/channel/cbc-heartland",
+      "access": "free_account",
+      "category": "Divertissement",
+      "logo": "",
+      "urls": [],
+      "evidence_url": "https://gem.cbc.ca/channel/cbc-heartland"
+    },
+    {
+      "id": "france24-fr",
+      "name": "France 24",
+      "aliases": [
+        "France 24 French",
+        "France 24 (French)",
+        "France24French.fr@SD"
+      ],
+      "country": "France",
+      "rank": 100,
+      "official_url": "https://www.france24.com/fr/direct",
+      "access": "direct",
+      "logo": "",
+      "urls": [
+        "https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_2300.m3u8",
+        "https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_2300.m3u8"
+      ],
+      "category": "Information",
+      "source_url": "https://www.france24.com/fr/direct"
+    },
+    {
+      "id": "euronews-fr",
+      "name": "Euronews français",
+      "aliases": [
+        "Euronews French",
+        "Euronews (French)",
+        "EuronewsFrench.fr@SD"
+      ],
+      "country": "France",
+      "rank": 101,
+      "official_url": "https://fr.euronews.com/en-direct",
+      "access": "direct",
+      "logo": "",
+      "urls": [
+        "https://cdn-euronews.akamaized.net/live/eds/euronews-fr/25026/index.m3u8"
+      ],
+      "category": "Information",
+      "source_url": "https://fr.euronews.com/en-direct"
+    },
+    {
+      "id": "arte-fr",
+      "name": "ARTE",
+      "aliases": [
+        "ARTE French",
+        "ARTE (French)",
+        "ARTEFrench.fr@SD"
+      ],
+      "country": "France",
+      "rank": 102,
+      "official_url": "https://www.arte.tv/fr/direct/",
+      "access": "direct",
+      "logo": "",
+      "urls": [
+        "https://artesimulcast.akamaized.net/hls/live/2031003/artelive_fr/index.m3u8"
+      ],
+      "category": "Culture",
+      "source_url": "https://www.arte.tv/fr/direct/"
+    },
+    {
+      "id": "tv5-info",
+      "name": "TV5MONDE Info",
+      "aliases": [
+        "TV5 Monde Info",
+        "TV5MondeInfo.fr@SD"
+      ],
+      "country": "France",
+      "rank": 103,
+      "official_url": "https://information.tv5monde.com/direct",
+      "access": "direct",
+      "logo": "",
+      "urls": [
+        "https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8"
+      ],
+      "category": "Information",
+      "source_url": "https://information.tv5monde.com/direct"
+    },
+    {
+      "id": "tv5-chefs",
+      "name": "TV5MONDE Chefs",
+      "aliases": [
+        "TV5MondeChefs.fr@SD"
+      ],
+      "country": "France",
+      "rank": 104,
+      "official_url": "https://www.tv5monde.com/",
+      "access": "direct",
+      "logo": "",
+      "urls": [
+        "https://tvf-tv5ch.otteravision.com/tvf/tv5ch/tv5ch.m3u8"
+      ],
+      "category": "Cuisine",
+      "source_url": "https://www.tv5monde.com/"
+    },
+    {
+      "id": "bfmtv",
+      "name": "BFMTV",
+      "aliases": [
+        "BFM TV",
+        "BFMTV.fr@SD"
+      ],
+      "country": "France",
+      "rank": 105,
+      "official_url": "https://www.bfmtv.com/en-direct/",
+      "source_url": "https://www.bfmtv.com/en-direct/",
+      "access": "direct",
+      "category": "Information",
+      "logo": "",
+      "urls": [
+        "https://live-cdn-stream-euw1.bfmtv.bct.nextradiotv.com/master.m3u8"
+      ],
+      "evidence_url": "https://www.bfmtv.com/en-direct/"
+    },
+    {
+      "id": "bfm-business",
+      "name": "BFM Business",
+      "aliases": [
+        "BFM Business",
+        "BFMBusiness.fr@SD"
+      ],
+      "country": "France",
+      "rank": 106,
+      "official_url": "https://www.bfmtv.com/economie/en-direct/",
+      "source_url": "https://www.bfmtv.com/economie/en-direct/",
+      "access": "direct",
+      "category": "Information",
+      "logo": "",
+      "urls": [
+        "https://live-cdn-stream-euw1.bfmb.bct.nextradiotv.com/master.m3u8"
+      ],
+      "evidence_url": "https://www.bfmtv.com/economie/en-direct/"
+    },
+    {
+      "id": "bfm2",
+      "name": "BFM2",
+      "aliases": [
+        "BFM2",
+        "BFM2.fr@HD"
+      ],
+      "country": "France",
+      "rank": 107,
+      "official_url": "https://www.bfmtv.com/en-direct/bfm2/",
+      "source_url": "https://www.bfmtv.com/en-direct/bfm2/",
+      "access": "direct",
+      "category": "Information",
+      "logo": "",
+      "urls": [
+        "https://live-cdn-bfm2-euw1.bfmtv.bct.nextradiotv.com/master.m3u8"
+      ],
+      "evidence_url": "https://www.bfmtv.com/en-direct/bfm2/"
+    },
+    {
+      "id": "bfm-lyon",
+      "name": "BFM Lyon",
+      "aliases": [
+        "BFM Lyon",
+        "BFMLyon.fr@SD"
+      ],
+      "country": "France",
+      "rank": 108,
+      "official_url": "https://www.bfmtv.com/lyon/en-direct/",
+      "source_url": "https://www.bfmtv.com/lyon/en-direct/",
+      "access": "direct",
+      "category": "Information",
+      "logo": "",
+      "urls": [
+        "https://live-cdn-bfmtvlyo-euw1.bfmtv.bct.nextradiotv.com/master.m3u8"
+      ],
+      "evidence_url": "https://www.bfmtv.com/lyon/en-direct/"
+    },
+    {
+      "id": "rmc-story",
+      "name": "RMC Story",
+      "aliases": [
+        "RMC Story",
+        "RMCStory.fr@SD"
+      ],
+      "country": "France",
+      "rank": 110,
+      "official_url": "https://www.rmcbfmplay.com/direct-tv/rmc-story",
+      "source_url": "https://www.rmcbfmplay.com/direct-tv/rmc-story",
+      "access": "free_account",
+      "category": "Divertissement",
+      "logo": "",
+      "urls": [],
+      "evidence_url": "https://www.rmcbfmplay.com/direct-tv/rmc-story"
+    },
+    {
+      "id": "rmc-decouverte",
+      "name": "RMC Découverte",
+      "aliases": [
+        "RMC Decouverte",
+        "RMCDecouverte.fr@SD"
+      ],
+      "country": "France",
+      "rank": 111,
+      "official_url": "https://www.rmcbfmplay.com/direct-tv/rmc-decouverte",
+      "source_url": "https://www.rmcbfmplay.com/direct-tv/rmc-decouverte",
+      "access": "free_account",
+      "category": "Culture",
+      "logo": "",
+      "urls": [],
+      "evidence_url": "https://www.rmcbfmplay.com/direct-tv/rmc-decouverte"
+    },
+    {
+      "id": "rmc-life",
+      "name": "RMC Life",
+      "aliases": [
+        "RMC Life",
+        "RMCLife.fr@SD"
+      ],
+      "country": "France",
+      "rank": 112,
+      "official_url": "https://www.rmcbfmplay.com/direct-tv/rmc-life",
+      "source_url": "https://www.rmcbfmplay.com/direct-tv/rmc-life",
+      "access": "free_account",
+      "category": "Divertissement",
+      "logo": "",
+      "urls": [],
+      "evidence_url": "https://www.rmcbfmplay.com/direct-tv/rmc-life"
+    },
+    {
+      "id": "lcp",
+      "name": "LCP Assemblée nationale",
+      "country": "France",
+      "category": "Information",
+      "rank": 114,
+      "access": "official_site",
+      "official_url": "https://lcp.fr/direct-lcp-5434",
+      "source_url": "https://lcp.fr/direct-lcp-5434",
+      "embed_url": "https://geo.dailymotion.com/player/xysxo.html?video=xgepjr&autoPlay=1",
+      "reason": "Official HTML embeds this public Dailymotion player directly.",
+      "urls": [],
+      "logo": "",
+      "aliases": [],
+      "requires_drm": false
+    },
+    {
+      "id": "france24-en",
+      "name": "France 24 English",
+      "aliases": [
+        "France 24 English",
+        "France24.fr@English"
+      ],
+      "country": "France",
+      "rank": 120,
+      "official_url": "https://www.france24.com/en/live",
+      "source_url": "https://www.france24.com/en/live",
+      "access": "direct",
+      "category": "Information",
+      "logo": "",
+      "urls": [
+        "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_2300.m3u8",
+        "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_2300.m3u8"
+      ],
+      "evidence_url": "https://www.france24.com/en/live"
+    },
+    {
+      "id": "france24-ar",
+      "name": "France 24 العربية",
+      "aliases": [
+        "France 24 Arabic",
+        "France24.fr@Arabic"
+      ],
+      "country": "France",
+      "rank": 121,
+      "official_url": "https://www.france24.com/ar/live",
+      "source_url": "https://www.france24.com/ar/live",
+      "access": "direct",
+      "category": "Information",
+      "logo": "",
+      "urls": [
+        "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_2300.m3u8",
+        "https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_2300.m3u8"
+      ],
+      "evidence_url": "https://www.france24.com/ar/live"
+    },
+    {
+      "id": "france24-es",
+      "name": "France 24 Español",
+      "aliases": [
+        "France 24 Español",
+        "France24.fr@Spanish"
+      ],
+      "country": "France",
+      "rank": 122,
+      "official_url": "https://www.france24.com/es/en-vivo",
+      "source_url": "https://www.france24.com/es/en-vivo",
+      "access": "direct",
+      "category": "Information",
+      "logo": "",
+      "urls": [
+        "https://live.france24.com/hls/live/2037220-b/F24_ES_HI_HLS/master_2300.m3u8",
+        "https://live.france24.com/hls/live/2037220/F24_ES_HI_HLS/master_2300.m3u8"
+      ],
+      "evidence_url": "https://www.france24.com/es/en-vivo"
+    },
+    {
+      "id": "canal-alpha-jura",
+      "name": "Canal Alpha Jura",
+      "aliases": [
+        "Canal Alpha Jura",
+        "CanalAlphaJura.ch@SD"
+      ],
+      "country": "Suisse",
+      "rank": 151,
+      "official_url": "https://www.canalalpha.ch/tv",
+      "source_url": "https://www.canalalpha.ch/tv",
+      "access": "direct",
+      "category": "Général",
+      "logo": "",
+      "urls": [
+        "https://canalalphaju.vedge.infomaniak.com/livecast/ik:canalalphaju/manifest.m3u8",
+        "https://canalalphaju.vedge.infomaniak.com/livecast/ik:canalalphaju/playlist.m3u8"
+      ],
+      "evidence_url": "https://www.canalalpha.ch/tv"
+    },
+    {
+      "id": "canal-alpha-neuchatel",
+      "name": "Canal Alpha Neuchâtel",
+      "aliases": [
+        "Canal Alpha Neuchatel",
+        "CanalAlphaNeuchatel.ch@SD"
+      ],
+      "country": "Suisse",
+      "rank": 152,
+      "official_url": "https://www.canalalpha.ch/tv",
+      "source_url": "https://www.canalalpha.ch/tv",
+      "access": "direct",
+      "category": "Général",
+      "logo": "",
+      "urls": [
+        "https://canalalpha.vedge.infomaniak.com/livecast/ik:canalalpha/playlist.m3u8"
+      ],
+      "evidence_url": "https://www.canalalpha.ch/tv"
+    },
+    {
+      "id": "nhk-world",
+      "name": "NHK WORLD-JAPAN",
+      "aliases": [
+        "NHK World Japan",
+        "NHKWorldJapan.jp@SD"
+      ],
+      "country": "Japon",
+      "rank": 200,
+      "official_url": "https://www3.nhk.or.jp/nhkworld/en/live/",
+      "access": "direct",
+      "logo": "",
+      "urls": [
+        "https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8",
+        "https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8"
+      ],
+      "category": "Information",
+      "source_url": "https://www3.nhk.or.jp/nhkworld/en/live/"
+    },
+    {
+      "id": "dw-en",
+      "name": "DW English",
+      "aliases": [
+        "Deutsche Welle English",
+        "DWEnglish.de@SD"
+      ],
+      "country": "Allemagne",
+      "rank": 201,
+      "official_url": "https://www.dw.com/en/live-tv/s-100825",
+      "access": "direct",
+      "logo": "",
+      "urls": [
+        "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8"
+      ],
+      "category": "Information",
+      "source_url": "https://www.dw.com/en/live-tv/s-100825"
+    },
+    {
+      "id": "aljazeera-en",
+      "name": "Al Jazeera English",
+      "aliases": [
+        "AlJazeeraEnglish.qa@SD"
+      ],
+      "country": "Qatar",
+      "rank": 202,
+      "official_url": "https://www.aljazeera.com/live",
+      "access": "direct",
+      "logo": "",
+      "urls": [
+        "https://live-hls-web-aje.getaj.net/AJE/index.m3u8"
+      ],
+      "category": "Information",
+      "source_url": "https://www.aljazeera.com/live"
+    },
+    {
+      "id": "cbc-montreal",
+      "name": "CBC Montréal",
+      "aliases": [
+        "CBMT-DT",
+        "CBMT-DT — CBC Television Montréal",
+        "CBC Television Montréal",
+        "CBC Gem Montréal"
+      ],
+      "country": "Canada",
+      "category": "Général",
+      "rank": 6,
+      "access": "free_account",
+      "access_label": "Compte gratuit · accès à vérifier",
+      "official_url": "https://gem.cbc.ca/live",
+      "source_url": "https://gem.cbc.ca/live",
+      "reason": "CBC Gem propose les directs régionaux avec un compte gratuit. La lecture Montréal dans le lecteur intégré reste à vérifier.",
+      "urls": [],
+      "logo": ""
+    },
+    {
+      "id": "ici-international",
+      "name": "ICI Télévision Montréal",
+      "aliases": [
+        "International Canal",
+        "International Canal / ICI Télévision Montréal",
+        "ICI International"
+      ],
+      "country": "Canada",
+      "category": "Général",
+      "rank": 30,
+      "access": "official_site",
+      "access_label": "Accès à vérifier",
+      "official_url": "https://icitelevision.ca/live-video/",
+      "source_url": "https://icitelevision.ca/live-video/",
+      "reason": "Direct web annoncé sur la page officielle ; accès et lecture intégrée non confirmés. Aucun flux tiers ajouté.",
+      "urls": [],
+      "logo": ""
+    },
+    {
+      "id": "natyf-tv",
+      "name": "Natyf TV",
+      "aliases": [
+        "Natyf"
+      ],
+      "country": "Canada",
+      "category": "Général",
+      "rank": 31,
+      "access": "official_site",
+      "access_label": "Accès à vérifier",
+      "official_url": "https://www.natyf.com/",
+      "embed_url": "https://iframe.dacast.com/playlist/d9ef975d-69a3-eedf-1ea9-6f607a564a42/cd66d182-e95c-9cff-cbfb-f8250ad0c1ef",
+      "source_url": "https://www.natyf.com/",
+      "reason": "Lecteur Dacast incorporé par le site officiel. L’accès intégral et les éventuelles conditions du diffuseur restent à vérifier.",
+      "urls": [],
+      "logo": ""
+    }
+  ],
+  "revision": 4
+}

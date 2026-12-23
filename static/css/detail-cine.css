@@ -1,0 +1,359 @@
+/* =========================================================================
+   Fiches « cinéma » (film et série) : une boîte FLOTTANTE au-dessus de la page,
+   floutée derrière. En haut l'image, le titre et les boutons ; dessous le résumé
+   à gauche et les infos à droite, puis épisodes / distribution / saga /
+   similaires / à propos. Chargé après detail.css, movie-premium.css,
+   series-panorama.css et detail-trailer.css. La TV (html.tv) garde sa mise en
+   page 10 pieds.
+   ========================================================================= */
+html:not(.tv) body :is(#detail-modal, #series-modal) {
+  --cx-bg: var(--cv-surface-1);
+  --cx-gutter: clamp(20px, 3vw, 34px);
+  --cx-hero: clamp(340px, 50vh, 480px);
+  --cx-line: var(--cv-stroke-1);
+  --cv-gutter: var(--cx-gutter);
+  --cv-modal-w: min(920px, calc(100vw - 48px));
+}
+
+/* Le menu (« Plus », « … » d'un épisode) passe AU-DESSUS de la fiche : à 300 il s'ouvrait derrière. */
+#app-ctx.cv-menu { z-index: calc(var(--cv-z-modal) + 30); }
+
+/* ── La boîte ────────────────────────────────────────────────────────── */
+html:not(.tv) body :is(#detail-overlay, #series-overlay) {
+  padding: max(24px, 5vh) 24px 48px; scroll-padding-top: 0;
+  background: rgb(4 4 6 / .86);
+}
+html.perf:not(.tv) body :is(#detail-overlay, #series-overlay) { background: rgb(4 4 6 / .9); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html:not(.tv) body :is(#detail-modal, #series-modal) {
+  width: var(--cv-modal-w); max-width: 920px; min-height: 0; margin: 0 auto; padding-bottom: 32px;
+  border-radius: 22px; background: var(--cx-bg); overflow: clip;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .09), 0 40px 120px rgb(0 0 0 / .65);
+}
+html:not(.tv) body #detail-modal::before { display: none; }
+html:not(.tv) body .cv-detail-layer.visible :is(#detail-modal, #series-modal) { animation: cx-pop .18s ease-out both; }
+@keyframes cx-pop { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* ✕ toujours à portée pendant qu'on défile dans la boîte */
+html:not(.tv) body :is(#detail-modal, #series-modal) > .cv-detail__bar { display: none; }
+html:not(.tv) body :is(#detail-close, #series-close) {
+  display: flex; align-items: center; justify-content: center; position: sticky; top: 14px; z-index: 60;
+  width: 40px; height: 40px; margin: 14px 14px -54px auto;
+  border: 1px solid var(--cv-stroke-2); border-radius: 50%;
+  background: color-mix(in srgb, var(--cx-bg) 86%, transparent);
+}
+html:not(.tv) body :is(#detail-modal, #series-modal) > .cv-workspace__launch {
+  position: absolute; top: 14px; right: 62px; z-index: 55; width: 40px; height: 40px; border-radius: 50%;
+  background: color-mix(in srgb, var(--cx-bg) 45%, transparent);
+}
+html:not(.tv) body :is(#detail-modal, #series-modal) > .cv-detail__mute { top: 14px; right: 110px; }
+
+/* ── Image en haut de la boîte ───────────────────────────────────────── */
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__hero { position: absolute; inset: 0 0 auto 0; height: var(--cx-hero); margin: 0; border-radius: 0; }
+html:not(.tv) body #series-modal .cv-series__masthead { display: block; position: relative; min-height: 0; }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__backdrop { object-fit: cover; object-position: center 22%; transform: none; }
+html:not(.tv) body :is(#detail-modal, #series-modal).is-poster-hero .cv-detail__backdrop { object-fit: contain; object-position: right top; }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__scrim {
+  background:
+    linear-gradient(0deg, var(--cx-bg) 0%, color-mix(in srgb, var(--cx-bg) 70%, transparent) 24%, transparent 60%),
+    linear-gradient(90deg, color-mix(in srgb, var(--cx-bg) 68%, transparent), transparent 64%),
+    linear-gradient(180deg, rgb(0 0 0 / .32), transparent 22%);
+}
+
+/* ── Bloc titre (téléphone : une colonne ; au-delà : la grille plus bas) ── */
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__titleblock {
+  position: relative; z-index: var(--cv-dz-text);
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+  width: 100%; max-width: none; margin: 0; gap: 12px; text-align: left; padding: 96px var(--cx-gutter) 8px;
+}
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__title {
+  margin: 0; font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; line-height: 1.04; letter-spacing: -.025em;
+  text-wrap: balance; text-shadow: 0 2px 30px rgb(0 0 0 / .55);
+}
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__titleblock > .cv-detail__logo:not([hidden]) { max-width: min(420px, 70%); max-height: 130px; }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__meta { margin: 0; color: var(--cv-text-1); font-size: 14.5px; row-gap: 8px; }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__genre { background: color-mix(in srgb, var(--cv-bg) 40%, transparent); border: 1px solid var(--cv-stroke-2); }
+html:not(.tv) body #series-modal .cv-series__genres { margin: 0; color: var(--cv-text-2); font-size: 13.5px; }
+html:not(.tv) body :is(#detail-lead, #series-intro) {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden;
+  margin: 0; color: var(--cv-text-1); font-size: 15.5px; line-height: 1.6; opacity: .92;
+}
+.cvx-credits { margin: 0; color: var(--cv-text-2); font-size: 13.5px; line-height: 1.6; }
+.cvx-credits b { color: var(--cv-text-1); font-weight: 600; }
+.cvx-credits span + span::before { content: "·"; margin: 0 10px; opacity: .6; }
+html.tv .cvx-lead, html.tv .cvx-credits { display: none; }
+.cvx-aside { display: contents; }
+html.tv .cvx-chip + .cvx-chip::before { content: "· "; margin-left: .4em; }
+.cvx-credit small { font-size: inherit; color: var(--cv-text-3); }
+.cvx-name { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .cvx-name:hover { text-decoration: underline; text-underline-offset: 3px; } }
+html.tv .cv-detail__synopsis > .cv-detail__h { display: none; }
+html.tv .cv-episode__thumb.is-veiled img { filter: brightness(.4); }   /* TV : jamais de flou */
+
+@media (min-width: 600px) {
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__titleblock {
+    display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    grid-template-rows: calc(var(--cx-hero) - 80px) repeat(6, auto) 1fr;
+    align-content: start; justify-items: start; column-gap: 32px; row-gap: 12px; min-height: 0; padding-block: 0;
+  }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__titleblock > * { grid-column: 1; min-width: 0; max-width: 100%; margin: 0; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__titleblock > :is(.cv-detail__title, .cv-detail__logo) { grid-area: 1 / 1 / 2 / -1; align-self: end; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__titleblock > .cv-detail__skel { grid-area: 1 / 1 / 3 / -1; align-self: end; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__titleblock > :is(.cv-movie__dock, .cv-series__controls) { grid-area: 2 / 1 / 3 / -1; margin-bottom: 8px; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__titleblock > :is(.cv-detail__status, .cv-detail__unavailable) { grid-row: 3; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__titleblock > .cv-detail__meta { grid-row: 4; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__titleblock > :is(.cvx-lead, .cv-series__intro) { grid-row: 5; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__titleblock > .cvx-lead-more { grid-row: 6; margin-top: -8px; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__titleblock > .cv-detail__orig { grid-row: 7; }
+  /* Colonne de droite : réalisation, distribution, genres, les uns sous les autres */
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__titleblock > .cvx-aside {
+    display: flex; flex-direction: column; gap: 14px; grid-column: 2; grid-row: 4 / -1; align-self: start; width: 100%;
+    padding-left: 22px; border-left: 1px solid var(--cx-line);
+  }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cvx-aside > * { margin: 0; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cvx-credits span { display: block; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cvx-credits span + span { margin-top: 12px; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cvx-credits span + span::before { content: none; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cvx-credit small,
+  html:not(.tv) body :is(#detail-modal, #series-modal) :is(.cv-movie__genres, .cv-series__genres):not(:empty)::before {
+    display: block; margin-bottom: 4px; color: var(--cv-text-3); font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  }
+  html:not(.tv) body :is(#detail-modal, #series-modal) :is(.cv-movie__genres, .cv-series__genres):not(:empty)::before { content: "Genres"; flex-basis: 100%; margin: 0; }
+}
+
+/* ── Boutons : lecture bien visible, le reste en ronds avec bulle ────── */
+html:not(.tv) body :is(#detail-modal .cv-movie__dock, #series-modal .cv-series__controls) {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start;
+  width: 100%; max-width: none; min-height: 0; margin: 4px 0 0; padding: 0; gap: 10px 12px;
+  border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html:not(.tv) body #detail-modal .cv-movie__dock::before { display: none; }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__cta { display: flex; flex-wrap: wrap; flex: none; width: auto; margin: 0; gap: 10px; }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__cta .cv-btn {
+  flex: none; min-width: 0; min-height: 46px; padding-inline: 24px; border-radius: 12px; font-size: 16px; font-weight: 700;
+}
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__cta .cv-btn--play { min-width: 176px; box-shadow: 0 10px 34px rgb(0 0 0 / .4); }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__actions { display: flex; flex: none; flex-wrap: wrap; justify-content: flex-start; width: auto; margin: 0; gap: 8px; }
+html:not(.tv) body :is(#detail-modal .cv-detail__action, #series-modal .cv-detail__action) {
+  position: static; flex: none; flex-direction: column; min-width: 48px; max-width: none; width: 44px; min-height: 44px; height: 44px;
+  padding: 0; gap: 0; border: 0; border-radius: 50%; background: transparent;
+}
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__action { position: relative; }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__action .cv-iconbtn {
+  display: grid; place-items: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+  border: 1px solid var(--cv-stroke-3); border-radius: 50%;
+  background: color-mix(in srgb, var(--cv-bg) 74%, transparent);
+  transition: background-color var(--cv-dur-fast), border-color var(--cv-dur-fast), scale var(--cv-dur-fast);
+}
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__action[aria-pressed="true"] .cv-iconbtn { border-color: currentColor; }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__action-label {
+  position: absolute; top: calc(100% + 8px); left: 50%; z-index: 5; width: max-content; max-width: 180px; height: auto;
+  translate: -50% 0; padding: 5px 10px; overflow: visible; clip-path: none; white-space: nowrap;
+  border: 1px solid var(--cv-stroke-2); border-radius: 8px; background: var(--cv-surface-3);
+  color: var(--cv-text-1); font: 500 12px/1.3 var(--cv-font); opacity: 0; pointer-events: none;
+  transition: opacity var(--cv-dur-fast);
+}
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__action:focus-visible .cv-detail__action-label { opacity: 1; }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__action:focus-visible .cv-iconbtn { box-shadow: var(--cv-focus-ring-shadow); }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__action:hover .cv-iconbtn { background: var(--cv-surface-3); border-color: var(--cv-text-2); scale: 1.07; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__action:hover .cv-detail__action-label { opacity: 1; }
+}
+/* Vu · Partager · Musique : avec les autres boutons (series-panorama les épinglait à droite) */
+html:not(.tv) body #series-modal :is(#series-watched-btn, #series-share-btn, #series-ost-btn) {
+  position: relative; inset: auto; margin: 0; width: 44px; min-width: 44px; max-width: none; height: 44px; min-height: 44px;
+}
+html:not(.tv) body #series-modal :is(#series-watched-btn, #series-share-btn, #series-ost-btn) .cv-detail__action-label { position: absolute; width: max-content; height: auto; overflow: visible; clip-path: none; }
+html:not(.tv) body #series-follow-calendar { order: 10; }   /* après les ronds : ne coupe plus la rangée */
+html:not(.tv) body #series-follow-calendar > * { min-height: 48px; border-radius: 999px; }
+
+/* Carte « À suivre » : dans le coin droit de l'image sur les grands écrans */
+html:not(.tv) body #series-modal .cv-detail__upnext {
+  width: min(100%, 440px); margin: 6px 0 0; padding: 10px; border-radius: 16px;
+  border: 1px solid var(--cv-stroke-2); background: color-mix(in srgb, var(--cv-bg) 88%, transparent);
+}
+html:not(.tv) body #series-modal .cv-detail__upnext-thumb { width: 132px; border-radius: 10px; }
+@media (min-width: 1280px) {
+  html:not(.tv) body #series-modal .cv-detail__upnext { position: absolute; right: var(--cx-gutter); bottom: 40px; width: 380px; }
+}
+
+/* ── Corps : l'ordre qui compte ──────────────────────────────────────── */
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__body { display: flex; flex-direction: column; gap: 34px; padding: 30px 0 0; }
+html:not(.tv) body #series-modal #series-episodes-section { order: 1; }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-movie__people { order: 2; display: flex; flex-direction: column; gap: 34px; padding-inline: var(--cx-gutter); }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-movie__people:not(:has(> :not(.hidden))) { display: none; }
+html:not(.tv) body #detail-collection-section { order: 3; }
+html:not(.tv) body :is(#detail-similar-section, #series-similar-section) { order: 4; }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__grid { order: 5; }
+html:not(.tv) body :is(#detail-ratings-section, #series-ratings-section) { order: 6; }
+html:not(.tv) body #detail-tech-section { order: 7; margin-inline: var(--cx-gutter); }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__h { font-size: 19px; font-weight: 800; letter-spacing: -.015em; }
+
+/* Distribution : grands portraits */
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__cast .cv-detail__track { grid-auto-columns: 106px; gap: 14px; margin: -8px -10px -6px; padding: 16px 10px; scroll-padding-inline: 10px; }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__person { position: relative; align-items: flex-start; gap: 4px; text-align: left; transition: transform var(--cv-dur-base) var(--cv-ease-standard); }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__person-photo {
+  width: 100%; height: auto; aspect-ratio: 2 / 3; margin-bottom: 8px; border-radius: 12px; overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--cx-line); transition: box-shadow var(--cv-dur-base);
+}
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__person-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__person-name { font-size: 13.5px; font-weight: 700; text-align: left; }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__person-role { font-size: 12px; text-align: left; }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__person:hover { z-index: 3; transform: translateY(-4px) scale(1.07); }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__person:hover .cv-detail__person-photo { box-shadow: 0 0 0 2px var(--cv-accent), 0 16px 34px rgb(0 0 0 / .55); }
+}
+
+/* Saga : le nom, le compte, puis toute la collection avec le film ouvert en évidence.
+   Le bloc du haut porte déjà le nom : le titre de section reste pour les lecteurs d'écran. */
+html:not(.tv) body #detail-modal #detail-collection-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html:not(.tv) body #detail-modal #detail-collection-section .cv-detail__saga-banner { aspect-ratio: auto; max-height: none; height: auto; margin: 0 var(--cx-gutter) 4px; overflow: visible; border-radius: 0; background: none; }
+html:not(.tv) body #detail-modal .cv-detail__saga-banner :is(img, .cv-detail__saga-k), html:not(.tv) body #detail-modal .cv-detail__saga-banner::after { display: none; }
+html:not(.tv) body #detail-modal .cv-detail__saga-txt { position: static; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+html:not(.tv) body #detail-modal .cv-detail__saga-name { font-size: 19px; font-weight: 800; letter-spacing: -.015em; }
+html:not(.tv) body #detail-modal #detail-saga-track { grid-auto-columns: 126px; gap: 14px; }
+html:not(.tv) body #detail-modal #detail-saga-track [aria-current="true"] .cv-detail__card-art { box-shadow: 0 0 0 3px var(--cv-accent); }
+html:not(.tv) body #detail-modal #detail-saga-track [aria-current="true"] .cv-detail__card-meta { color: var(--cv-gold-hi); font-weight: 700; }
+
+/* Affiches similaires : plus nombreuses, qui se soulèvent au survol */
+html:not(.tv) body :is(#detail-modal, #series-modal) :is(#detail-similar, #series-similar) { grid-auto-columns: 130px; gap: 14px; }
+@media (min-width: 600px) {
+  /* « Similaires » : une grille qu'on voit d'un coup, plus une rangée à faire défiler */
+  html:not(.tv) body :is(#detail-modal, #series-modal) :is(#detail-similar, #series-similar) { display: grid; grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); overflow: visible; }
+  html:not(.tv) body :is(#detail-similar-section, #series-similar-section) .cv-detail__arrow { display: none; }
+}
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__card-art { border-radius: 14px; transition: translate var(--cv-dur-base) var(--cv-ease-standard), box-shadow var(--cv-dur-base); }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__card:hover .cv-detail__card-art { translate: 0 -4px; box-shadow: 0 14px 30px rgb(0 0 0 / .5); }
+}
+
+/* ── Détails : une liste nette (le résumé est déjà sur l'image) ─────── */
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-inline: var(--cx-gutter); }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__synopsis { gap: 12px; padding: 0; }
+html:not(.tv) body :is(#detail-modal, #series-modal) :is(#detail-overview, #series-overview, #detail-overview-toggle, #series-overview-toggle) { display: none; }
+html:not(.tv) body #detail-modal .cv-detail__tagline { max-width: none; margin: 0; color: var(--cv-text-2); font: italic 400 16px/1.4 Georgia, 'Times New Roman', serif; }
+html:not(.tv) body #detail-modal #detail-universe { max-width: 440px; }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__side { padding: 0; border: 0; }
+html:not(.tv) body :is(#detail-info-card, #series-info-card) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 0 24px; margin: 0; padding: 2px 18px; border-radius: 16px; background: var(--cv-fill-1); }
+html:not(.tv) body :is(#detail-info-card, #series-info-card) .cv-detail__fact { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 0; border: 0; border-top: 1px solid var(--cx-line); border-radius: 0; background: none; text-align: left; }
+html:not(.tv) body :is(#detail-info-card, #series-info-card) .cv-detail__fact dt { color: var(--cv-text-3, var(--cv-text-2)); font-size: 12px; font-weight: 500; }
+html:not(.tv) body :is(#detail-info-card, #series-info-card) .cv-detail__fact dd { margin: 0; color: var(--cv-text-1); font-size: 14.5px; text-align: left; overflow-wrap: anywhere; }
+
+/* Notes : de petites pastilles, plus de grande case vide */
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-movie__ratings { padding-inline: var(--cx-gutter); }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-movie__scoreboard { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__notes { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__note { flex: 0 0 auto; min-width: 168px; padding: 16px 22px; border: 1px solid var(--cx-line); border-radius: 16px; background: var(--cv-fill-1); }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__note:first-child { padding-left: 22px; }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__note-val { font: 800 34px/1.1 var(--cv-font); }
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-movie__quote { flex: 1 1 320px; border: 1px solid var(--cx-line); border-radius: 16px; }
+
+/* ── Épisodes : une liste nette, numéro · image · titre · résumé ─────── */
+html:not(.tv) body #series-modal #series-episodes-section { padding-inline: var(--cx-gutter); gap: 16px; }
+html:not(.tv) body #series-modal .cv-episodes { display: flex; flex-direction: column; gap: 0; width: 100%; }
+html:not(.tv) body #series-modal .cv-episode { position: relative; height: auto; border: 0; border-top: 1px solid var(--cx-line); border-radius: 0; background: none; box-shadow: none; }
+html:not(.tv) body #series-modal .cv-episode::before { content: attr(data-ep); position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 40px; text-align: center; color: var(--cv-text-2); font: 500 19px/1 var(--cv-font); font-variant-numeric: tabular-nums; pointer-events: none; }
+html:not(.tv) body #series-modal .cv-episode__main { display: grid; grid-template: none; grid-template-columns: clamp(136px, 17vw, 176px) minmax(0, 1fr); align-items: center; gap: 16px; width: 100%; height: auto; margin: 4px 0; padding: 12px 44px 12px 44px; border-radius: 14px; background: none; box-shadow: none; text-align: left; }
+html:not(.tv) body #series-modal .cv-episode__main:focus-visible { box-shadow: var(--cv-focus-ring-shadow); }
+html:not(.tv) body #series-modal .cv-episode__thumb { grid-area: auto; width: 100%; align-self: center; aspect-ratio: 16 / 9; height: auto; border-radius: 10px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--cx-line); }
+html:not(.tv) body #series-modal .cv-episode__thumb img { transition: scale var(--cv-dur-slow) var(--cv-ease-standard), filter var(--cv-dur-base); }
+html:not(.tv) body #series-modal .cv-episode__thumb.is-veiled img { filter: brightness(.42) blur(7px); scale: 1.08; }
+html:not(.tv) body #series-modal .cv-episode__body { grid-area: auto; display: flex; flex-direction: column; justify-content: center; gap: 8px; min-width: 0; padding: 0; }
+html:not(.tv) body #series-modal .cv-episode__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+html:not(.tv) body #series-modal .cv-episode__title { flex: 1 1 220px; min-width: 0; font-size: 16px; font-weight: 700; }
+html:not(.tv) body #series-modal .cv-episode__meta { flex: none; font-size: 13px; }
+html:not(.tv) body #series-modal .cv-episode__synopsis { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin: 0; max-width: 820px; color: var(--cv-text-2); font-size: 14px; line-height: 1.55; }
+html:not(.tv) body #series-modal .cv-episode__num, html:not(.tv) body #series-modal .cv-episode__title-index { display: none; }
+html:not(.tv) body #series-modal .cv-episode__next { top: 8px; right: auto; bottom: auto; left: 8px; }
+html:not(.tv) body #series-modal .cv-episode__menu { position: absolute; top: 50%; right: 8px; transform: none; translate: 0 -50%; background: transparent; }
+html:not(.tv) body #series-modal .cv-episode.is-progress .cv-episode__main { background: var(--cv-fill-1); box-shadow: none; }
+html:not(.tv) body #series-modal :is(.cv-episode.is-next, .cv-episode.is-progress) .cv-episode__thumb { box-shadow: 0 0 0 2px var(--cv-accent); }
+html:not(.tv) body #series-modal :is(.cv-episode.is-next, .cv-episode.is-progress)::before { color: var(--cv-gold-hi); }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.tv) body #series-modal .cv-episode__main:hover { background: var(--cv-fill-1); }
+  html:not(.tv) body #series-modal .cv-episode__main:hover .cv-episode__thumb:not(.is-veiled) img { scale: 1.05; }
+}
+
+/* ── Fenêtre moyenne ─────────────────────────────────────────────────── */
+@media (max-width: 1023px) {
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ── Téléphone ───────────────────────────────────────────────────────── */
+@media (max-width: 599px) {
+  html:not(.tv) body :is(#detail-overlay, #series-overlay) { padding: 26px 0 0; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) { --cx-hero: 56vh; --cx-gutter: 18px; --cv-modal-w: 100%; min-height: 100%; border-radius: 22px 22px 0 0; }
+  html:not(.tv) body #series-modal .cv-series__masthead { min-height: 0; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__scrim {
+    background: linear-gradient(0deg, var(--cx-bg) 0%, color-mix(in srgb, var(--cx-bg) 68%, transparent) 30%, transparent 68%),
+      linear-gradient(180deg, color-mix(in srgb, var(--cv-bg) 55%, transparent), transparent 24%);
+  }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__titleblock { min-height: 0; align-items: center; padding-top: 32vh; padding-bottom: 8px; gap: 12px; text-align: center; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__titleblock > :not(.cv-detail__skel) { max-width: 100%; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__title { font-size: clamp(30px, 9vw, 40px); }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__meta, html:not(.tv) body #detail-modal .cv-movie__genres { justify-content: center; }
+  html:not(.tv) body :is(#detail-lead, #series-intro) { font-size: 15px; }
+  html:not(.tv) body :is(#detail-modal .cv-movie__dock, #series-modal .cv-series__controls) { justify-content: center; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__cta { flex: 1 0 100%; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__cta .cv-btn { flex: 1 1 100%; width: 100%; min-height: 52px; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__actions { width: 100%; justify-content: center; gap: 12px 0; }
+  html:not(.tv) body :is(#detail-modal .cv-detail__action, #series-modal .cv-detail__action) { width: 25%; height: auto; min-height: 0; gap: 6px; border-radius: 12px; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__action-label {
+    position: static; translate: none; max-width: 100%; padding: 0; border: 0; background: none; opacity: 1; white-space: normal;
+    color: var(--cv-text-2); font-size: 11.5px; text-align: center;
+  }
+  html:not(.tv) body #series-modal :is(#series-watched-btn, #series-share-btn, #series-ost-btn) { width: 25%; min-width: 0; height: auto; min-height: 0; }
+  html:not(.tv) body #series-modal :is(#series-watched-btn, #series-share-btn, #series-ost-btn) .cv-detail__action-label { position: static; width: auto; max-width: 100%; }
+  html:not(.tv) body #series-follow-calendar { width: 100%; display: flex; justify-content: center; }
+  html:not(.tv) body #series-modal .cv-detail__upnext { width: 100%; text-align: left; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__body { gap: 40px; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-movie__people { gap: 40px; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__cast .cv-detail__track { grid-auto-columns: 112px; gap: 12px; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) :is(#detail-similar, #series-similar) { grid-auto-columns: 30%; gap: 10px; }
+  html:not(.tv) body #detail-modal #detail-saga-track { grid-auto-columns: 30%; gap: 10px; }
+  html:not(.tv) body :is(#detail-modal .cv-movie__dock, #series-modal .cv-series__controls) { display: contents; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__cta { order: 1; flex: none; width: 100%; margin-top: 4px; }
+  html:not(.tv) body :is(#detail-lead, #series-intro) { order: 2; }
+  html:not(.tv) body :is(#detail-lead-more, #series-intro-more) { order: 3; }
+  html:not(.tv) body #series-modal .cv-series__genres { order: 4; }
+  html:not(.tv) body :is(#detail-credits, #series-credits) { order: 5; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__actions { order: 6; }
+  html:not(.tv) body #series-modal .cv-episode::before { content: none; }
+  html:not(.tv) body #series-modal .cv-episode__main { grid-template-columns: 128px minmax(0, 1fr); grid-template-areas: "thumb head" "syn syn"; gap: 10px 12px; margin: 0; padding: 14px 0; border-radius: 0; }
+  html:not(.tv) body #series-modal .cv-episode__thumb { grid-area: thumb; border-radius: 8px; }
+  html:not(.tv) body #series-modal .cv-episode__body { display: contents; }
+  html:not(.tv) body #series-modal .cv-episode__head { grid-area: head; flex-direction: column; flex-wrap: nowrap; justify-content: center; align-items: flex-start; gap: 4px; min-width: 0; padding-right: 34px; }
+  html:not(.tv) body #series-modal .cv-episode__title { flex: none; font-size: 14.5px; }
+  html:not(.tv) body #series-modal .cv-episode__title-index { display: inline; }
+  html:not(.tv) body #series-modal .cv-episode__meta { font-size: 12px; }
+  html:not(.tv) body #series-modal .cv-episode__synopsis { grid-area: syn; -webkit-line-clamp: 3; line-clamp: 3; font-size: 13px; }
+  html:not(.tv) body #series-modal .cv-episode__next { top: auto; bottom: 6px; left: 6px; }
+  html:not(.tv) body #series-modal .cv-episode__menu { top: 40px; right: -8px; translate: none; }
+}
+
+/* ── Épuré : une seule fois chaque information ──────────────────────── */
+html:not(.tv) body :is(#detail-genres, #series-genres):not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+html:not(.tv) body :is(#detail-genres .cv-detail__genre, #series-genres .cvx-chip) {
+  min-height: 0; padding: 5px 12px; border: 1px solid var(--cv-stroke-2); border-radius: 999px; background: var(--cv-fill-1);
+  backdrop-filter: none; color: var(--cv-text-1); font-size: 12.5px; line-height: 1.35;
+}
+@media (hover: hover) and (pointer: fine) { html:not(.tv) body #detail-modal #detail-genres .cv-detail__genre:hover { border-color: var(--cv-accent); color: var(--cv-accent); } }
+html:not(.tv) body #detail-modal:has(#detail-status.is-progress) .cv-detail__cta-sub { display: none; }   /* le reste est écrit sous la barre */
+html:not(.tv) body :is(#detail-modal, #series-modal) .cv-movie__ratings:not(:has(.cv-detail__note:nth-child(2), .cv-movie__quote:not([hidden]))) { display: none; }   /* la seule note est déjà en haut */
+html:not(.tv) body #series-modal #series-upnext { display: none; }   /* « Lecture S1 · É1 » et l'épisode surligné le disent déjà */
+html:not(.tv) body :is(#detail-lead, #series-intro).is-open { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; }
+.cvx-lead-more { align-self: flex-start; margin-top: -8px; padding: 2px 0; border: 0; background: none; color: var(--cv-text-2); font: 600 13px/1.4 var(--cv-font); cursor: pointer; }
+.cvx-lead-more:hover { color: var(--cv-text-1); text-decoration: underline; }
+.cvx-lead-more:focus-visible { outline: none; box-shadow: var(--cv-focus-ring-shadow); }
+
+/* ── Le secondaire est rangé dans « Plus » (la TV garde tous ses boutons) ── */
+html:not(.tv) body #detail-modal :is(#detail-restart-btn, #detail-offline-btn, #detail-video-list-btn, #detail-video-queue-btn, #detail-share-btn, #detail-ost-btn),
+html:not(.tv) body #series-modal :is(#series-video-list-btn, #series-share-btn, #series-ost-btn, #series-follow-calendar) { display: none; }
+html.tv .cvx-more, html.tv .cvx-lead-more { display: none; }
+@media (max-width: 599px) { .cvx-lead-more { align-self: center; } }
+
+html:is(.perf, .cv-reduce-motion):not(.tv) body .cv-detail-layer.visible :is(#detail-modal, #series-modal), body.no-animations .cv-detail-layer.visible :is(#detail-modal, #series-modal) { animation: none; }
+html:is(.perf, .cv-reduce-motion):not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__backdrop, body.no-animations :is(#detail-modal, #series-modal) .cv-detail__backdrop { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  html:not(.tv) body .cv-detail-layer.visible :is(#detail-modal, #series-modal), html:not(.tv) body :is(#detail-modal, #series-modal) .cv-detail__backdrop { animation: none; }
+  html:not(.tv) body :is(#detail-modal, #series-modal) * { transition: none; }
+}

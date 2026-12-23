@@ -1,0 +1,28 @@
+/* Film et série : la vidéo devient lisible quand les informations du héros
+   s'effacent. Les épisodes et le reste de la fiche gardent leur lisibilité. */
+html:not(.tv) :is(#detail-modal,#series-modal) .cv-detail__titleblock {
+  /* Le fondu d'arrivée doit libérer opacity à sa fin, sans le figer à 1. */
+  animation-fill-mode: backwards;
+  transition: opacity var(--cv-dur-base) var(--cv-ease-standard), visibility var(--cv-dur-base);
+}
+html:not(.tv) :is(#detail-modal,#series-modal) .cv-detail__body { animation-fill-mode: backwards; }
+html:not(.tv) :is(#detail-modal,#series-modal).is-cinema .cv-detail__titleblock {
+  opacity: 0; visibility: hidden; pointer-events: none;
+}
+html:not(.tv) :is(#detail-modal,#series-modal).is-cinema .cv-detail__body { opacity: 1; }
+html:not(.tv) :is(#detail-modal,#series-modal).is-cinema .cv-detail__scrim { opacity: .12; }
+html:not(.tv) :is(#detail-modal,#series-modal) .cv-detail__video video {
+  inset: auto; left: var(--cv-trailer-x, 0px); top: var(--cv-trailer-y, 0px);
+  width: var(--cv-trailer-w, 100%); height: var(--cv-trailer-h, 100%);
+  object-fit: cover; background: var(--cv-bg);
+}
+html:not(.tv) :is(#detail-modal,#series-modal) > .cv-detail__mute {
+  top: var(--cv-sp-4); bottom: auto;
+  right: calc(var(--cv-sp-4) + var(--cv-hit-min) + var(--cv-sp-2));
+  width: var(--cv-hit-min); height: var(--cv-hit-min);
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.tv) :is(#detail-modal,#series-modal) .cv-detail__titleblock { transition: none; }
+}
+html.cv-reduce-motion :is(#detail-modal,#series-modal) .cv-detail__titleblock,
+.no-animations :is(#detail-modal,#series-modal) .cv-detail__titleblock { transition: none; }

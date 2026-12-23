@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#0A0E14</color>
+    <!-- Fond de l'app (= CvColors.bg / CV.bg côté Flutter, design system v3 « nuit de salle ») :
+         écran de lancement + fenêtre + splash système Android 12+, jamais de flash blanc -->
+    <color name="cv_bg">#000000</color>
+    <color name="cv_accent">#FFC583</color>
+</resources>

@@ -1,0 +1,9 @@
+/* Only the physical left/right gaps receive colour; the video stays untouched. */
+.plx-ambient { position:absolute; inset:0; pointer-events:none; display:flex; justify-content:space-between; overflow:hidden; opacity:0; transition:opacity var(--cv-dur-slow) var(--cv-ease-standard); }
+.plx-ambient[hidden] { display:none; }
+.plx-ambient.has-frame { opacity:1; }
+.plx-ambient__side { position:relative; width:var(--pl-ambient-gap,0px); height:100%; overflow:hidden; background:var(--cv-bg); }
+.plx-ambient__side canvas { position:absolute; inset:calc(-3 * var(--pl-ambient-blur,40px)); width:calc(100% + 6 * var(--pl-ambient-blur,40px)); height:calc(100% + 6 * var(--pl-ambient-blur,40px)); filter:blur(var(--pl-ambient-blur,40px)) saturate(1.06); }
+.plx-ambient__side::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,var(--cv-bg),transparent 95%),linear-gradient(180deg,var(--cv-bg),transparent 28%,transparent 78%,var(--cv-bg)); opacity:.22; }
+.plx-ambient__side:last-child::after { transform:scaleX(-1); }
+.player-overlay.minimized .plx-ambient { display:none; }

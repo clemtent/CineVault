@@ -1,0 +1,140 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   CinéVault — COUCHE DE MOUVEMENT SOBRE  (2026-12)
+   Chargée APRÈS style.css. Même grammaire que l'app (CvMotion) :
+     • rapide 120 ms (survol, appui) · base 180 ms (états) · lent 240 ms (entrées) ;
+     • une seule courbe de décélération, sans dépassement ni rebond ;
+     • rien ne bouge tout seul : pas de fond qui dérive, de Ken Burns, de nav qui
+       pulse ni de flou animé (coûteux sur TV et distrayant).
+   Le focus clavier/télécommande reste net : anneau + légère échelle.
+═══════════════════════════════════════════════════════════════════════════ */
+
+:root{
+  /* Branché sur les jetons du design (tokens.css) : réduits à ~0 sous
+     « réduire les animations » comme le reste de l'interface. */
+  --mo-fast: var(--cv-dur-fast, 120ms);
+  --mo-base: var(--cv-dur-base, 180ms);
+  --mo-slow: var(--cv-dur-slow, 240ms);
+  --ease-std:   var(--cv-ease-standard, cubic-bezier(.2, 0, 0, 1));
+  --ease-exit:  var(--cv-ease-exit, cubic-bezier(.3, 0, 1, 1));
+  /* Anciens noms gardés (utilisés ailleurs) : même courbe, plus de « pop ». */
+  --ease-spring: var(--ease-std);
+  --ease-back:   var(--ease-std);
+}
+
+/* ── Fond ambiant : lueur accent très discrète, FIXE ───────────────────────── */
+html{ background: var(--bg); }
+body{ background: transparent; }
+html::before{
+  content:""; position:fixed; inset:-10%; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(46% 44% at 14% 10%, color-mix(in srgb, var(--accent)  22%, transparent), transparent 70%),
+    radial-gradient(42% 40% at 88% 6%,  color-mix(in srgb, var(--accent2) 18%, transparent), transparent 70%);
+  filter: blur(40px);
+  opacity: .7;
+}
+
+/* ── CARTES : légère élévation, ombre neutre, anneau accent fin ───────────── */
+.card, .row-card, .similar-card{
+  transition: transform var(--mo-base) var(--ease-std), box-shadow var(--mo-base) var(--ease-std) !important;
+}
+.card:hover, .row-card:hover, .similar-card:hover{
+  transform: translateY(-2px) scale(1.03) !important;
+  box-shadow:
+    0 14px 32px rgba(0,0,0,.55),
+    0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent) !important;
+  z-index: 5;
+}
+.card-poster, .row-card-img, .similar-poster{
+  transition: transform var(--mo-slow) var(--ease-std), opacity var(--mo-base) !important;
+}
+.card:hover .card-poster,
+.row-card:hover .row-card-img,
+.similar-card:hover .similar-poster{ transform: scale(1.02); }
+
+.card-play-btn{ transition: transform var(--mo-fast) var(--ease-std), background var(--mo-fast) !important; }
+
+/* ── SKELETONS : balayage lent et discret ─────────────────────────────────── */
+.card-placeholder, .row-card-placeholder{
+  position: relative; overflow: hidden;
+  background: linear-gradient(145deg, #1e1e23 0%, #16161a 100%);
+}
+.card-placeholder::after, .row-card-placeholder::after{
+  content:""; position:absolute; inset:0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.045) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: mo-shimmer 1.6s linear infinite;
+}
+@keyframes mo-shimmer{ to{ transform: translateX(100%); } }
+
+/* ── BARRE LATÉRALE : indicateur actif net, pas de pulsation ─────────────── */
+.nav-item{ position: relative; transition: background var(--mo-fast), color var(--mo-fast) !important; }
+.nav-item svg{ transition: opacity var(--mo-fast), color var(--mo-fast); }
+.nav-item::before{
+  content:""; position:absolute; left:2px; top:50%; transform: translateY(-50%) scaleY(0);
+  width:3px; height:56%; border-radius:3px;
+  background: var(--accent);
+  transition: transform var(--mo-base) var(--ease-std); transform-origin: center;
+}
+.nav-item.active::before{ transform: translateY(-50%) scaleY(1); }
+.nav-item.active{ box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 26%, transparent); }
+.nav-item.active svg{ color: var(--accent); }
+
+/* ── ENTRÉE DE SECTION : fondu court + 6 px, sans flou ni zoom ────────────── */
+.view.active{ animation: mo-view-in var(--mo-slow) var(--ease-std) both; }
+@keyframes mo-view-in{
+  from{ opacity: 0; transform: translateY(6px); }
+  to  { opacity: 1; transform: none; }
+}
+
+/* ── Lisibilité + focus clavier VISIBLE ───────────────────────────────────── */
+body{ -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+:focus-visible{
+  outline: 2px solid color-mix(in srgb, var(--accent) 82%, #fff);
+  outline-offset: 3px;
+}
+.card:focus-visible, .row-card:focus-visible, .similar-card:focus-visible,
+.dx-play:focus-visible, .dx-iconbtn:focus-visible, .nav-item:focus-visible{
+  outline-offset: 4px;
+}
+
+/* ── BOUTONS : appui discret, aucun saut au survol ────────────────────────── */
+.dx-play, .hero-btn-play{ transition: transform var(--mo-fast) var(--ease-std), box-shadow var(--mo-base), background var(--mo-fast) !important; }
+.dx-play:hover, .hero-btn-play:hover{ box-shadow: 0 8px 24px -8px rgba(255,255,255,.28); }
+.dx-play:active, .hero-btn-play:active{ transform: scale(.97); }
+.dx-iconbtn, .hero-btn-info, .hero-side-btn, .icon-btn{
+  transition: transform var(--mo-fast) var(--ease-std), background var(--mo-fast), border-color var(--mo-fast), color var(--mo-fast) !important;
+}
+.dx-iconbtn:active, .hero-btn-info:active, .hero-side-btn:active, .icon-btn:active{ transform: scale(.96); }
+
+/* ── OVERLAYS : ouverture courte ──────────────────────────────────────────── */
+.overlay{ transition: opacity var(--mo-base) var(--ease-std), backdrop-filter var(--mo-base) var(--ease-std) !important; }
+
+/* ── RÉVÉLATION AU SCROLL (si motion-kit la pose) ─────────────────────────── */
+.mo-reveal{ opacity: 0; transform: translateY(8px); }
+.mo-reveal.mo-in{
+  opacity: 1; transform: none;
+  transition: opacity var(--mo-slow) var(--ease-std), transform var(--mo-slow) var(--ease-std);
+}
+
+/* ── HERO : image fixe (plus de Ken Burns) ────────────────────────────────── */
+#hero-img{ animation: none; }
+.hero-dot{ transition: background var(--mo-base), width var(--mo-base) var(--ease-std) !important; }
+
+/* ── EN-TÊTE ──────────────────────────────────────────────────────────────── */
+.search-wrap{ transition: width var(--mo-slow) var(--ease-std), border-color var(--mo-base), box-shadow var(--mo-base), background var(--mo-base) !important; }
+.search-wrap svg{ transition: color var(--mo-base); }
+.search-wrap:focus-within svg{ color: var(--accent); }
+.btn-accent{ transition: background var(--mo-fast), border-color var(--mo-fast), box-shadow var(--mo-base), transform var(--mo-fast) var(--ease-std) !important; }
+.btn-accent:hover{ box-shadow: var(--lg-hi), 0 6px 18px -8px var(--accent); }
+.btn-accent:active{ transform: scale(.97); }
+.user-avatar-btn{ transition: box-shadow var(--mo-base) !important; }
+.user-avatar-btn:hover{ box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 60%, transparent); }
+
+/* ── « Tout voir » ────────────────────────────────────────────────────────── */
+.row-header a, .row-see-all, .dx-section-more{ transition: opacity var(--mo-fast), color var(--mo-fast) !important; }
+
+/* ── Réduire les animations : plus de shimmer, entrée de section instantanée. */
+@media (prefers-reduced-motion: reduce){
+  .card-placeholder::after, .row-card-placeholder::after{ animation: none; }
+  .view.active{ animation: none; }
+}

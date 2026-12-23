@@ -1,0 +1,48 @@
+/* cv-legacy.css — alias des variables historiques de style.css vers les
+   jetons v3. Chargé JUSTE APRÈS style.css : ses :root (l. 9, 5471, 5893,
+   8518) sont ainsi écrasés sans les réécrire. Les 9 266 lignes existantes
+   prennent tout de suite les nouveaux contrastes et neutres.
+   Dans index.html il suit TOUTES les feuilles héritées (style, motion,
+   detail, auth, bubbles) et précède les feuilles v3 (shell, components…).
+   ⚠️ L'accent se règle via les jetons --cv-accent* posés sur <html> par
+   app.js (cvAccentTokens) : plus jamais --accent en style inline, sinon
+   l'alias ci-dessous serait court-circuité. */
+:root {
+  --bg: var(--cv-bg);
+  --bg2: var(--cv-surface-1);
+  --bg3: var(--cv-surface-2);
+  --surface: var(--cv-surface-1);
+  --surface2: var(--cv-surface-2);
+  --border: var(--cv-stroke-1);
+  --glass-border: var(--cv-stroke-2);
+  --accent: var(--cv-accent);
+  --accent2: var(--cv-accent-hover);
+  --accent-rgb: var(--cv-accent-rgb);
+  --gold: var(--cv-gold);
+  --text: var(--cv-text-1);
+  --text2: var(--cv-text-2);
+  --text3: var(--cv-text-3);          /* 2,10:1 → 6,60:1 */
+  --muted: var(--cv-text-3);          /* utilisé 13 fois, jamais défini */
+  --danger: var(--cv-danger);
+  --success: var(--cv-success);
+  --radius: var(--cv-r-sm);
+  --radius-lg: var(--cv-r-lg);
+  --transition: var(--cv-dur-base) var(--cv-ease-standard);
+  --shadow-card: var(--cv-e2);
+  --shadow-modal: var(--cv-e3);
+  --font: var(--cv-font);
+  /* verre historique → valeurs sobres (le flou lui-même disparaît au lot Coque) */
+  --lg-sat: 150%;
+  --lg-bg: var(--cv-fill-1);
+  --lg-bg-2: var(--cv-fill-2);
+  --lg-brd: var(--cv-stroke-2);
+  --lg-hi: var(--cv-sheen);
+  --lg-sheen: linear-gradient(135deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, 0) 60%);
+  --lg-shadow: var(--cv-e2);
+  --lg1: var(--cv-fill-1);
+  --lg2: var(--cv-fill-2);
+  --lg3: var(--cv-fill-3);
+  --lgb: var(--cv-stroke-2);
+}
+/* À ajouter AU LOT COQUE seulement (le rail v3 doit exister) :
+   :root { --sidebar-w: var(--cv-nav-w); } */

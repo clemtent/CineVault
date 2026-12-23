@@ -1,0 +1,61 @@
+Spicy motion primitives for CineVault
+
+Upstream: https://github.com/Spikerko/spicy-lyrics
+Revision: 0ecf3925aac0e9b76b9095ee23b6d5118d9a18cc (inspected 2026-10-15)
+Source: src/modules/Spring.ts. Its exact source is included in source/Spring.ts.
+Spicy Lyrics is distributed under GNU AGPL version 3; the complete licence is
+LICENSE-AGPL-3.0.txt. Spring.ts identifies its original Fraktality/spr algorithm
+as MIT. That original copyright/permission text is LICENSE-Fraktality-MIT.txt.
+
+cubic-spline 3.0.3, https://github.com/morganherlocker/cubic-spline, MIT.
+Exact npm source: source/cubic-spline-3.0.3.js. Licence: LICENSE-cubic-spline-MIT.txt.
+npm tarball SHA-512:
+yAvcHgrpf/k83pZiO4+R2reWOJlufgjpQhmDD3OXa8YMbjmRgjtUK8pcFOCZvJwqXaMD1isZdL7Z4ghqDPN/yw==
+
+Adaptation by CineVault, 2026-10-15: build.cjs removes only
+TypeScript type annotations/private modifiers/export syntax, changes the
+cubic-spline CommonJS export into a local binding and adds a global wrapper.
+The algorithms remain unchanged. The wrapper adds five spline curves using
+the upstream LyricsAnimator.ts scale, letter scale, Y offset and glow knots.
+No account, Spotify service, external fetch, player controller or credentials
+are included. The generated unminified source is spicy-motion.js. Its source
+files, licence texts and deterministic build remain available in this folder.
+Run node build.cjs here, or node tools/build_spicy_motion.cjs from the project;
+the latter delegates to the same builder. No network is needed to rebuild.
+
+The complete upstream src/utils/Lyrics/Animator/Lyrics/LyricsAnimator.ts and
+src/utils/Lyrics/Applyer/Utils/Emphasize.ts are now also included in source/
+and compiled into spicy-animate.js. Their function bodies are unchanged;
+TypeScript/import/export syntax is stripped by Node.js >=23.2. The wrapper
+isolates their LyricsObject, three stores, style caches, virtualizer mount hook
+and component clock for each owner document. The original Mixed.css is included
+verbatim in source/Mixed.css; its generated selectors are scoped to the local
+component in spicy-renderer.css and embedded in spicy-animate.js. Generated CSS
+maps its fixed white RGB paint to --cv-al-ink, inherited from the local theme's
+--pip-text or --cv-text-1. Animated alpha values, gradient stops and positions
+are unchanged, so both light and dark backgrounds remain readable. The local
+adapter supplies its smaller font size and reduced-motion overrides. Automatic
+motion follows the OS setting; an explicit full-motion choice excludes only
+those OS media-query overrides, while explicitly reduced motion remains static.
+The source Animate/Emphasize/Spring function bodies are unchanged. This is
+the full Animate/Emphasize engine, not the complete Spotify extension.
+
+The local timing adapter also supplies finite, static Scale/YOffset/Glow
+registry values in reduced-motion mode. Upstream's simple-mode Scale/Glow
+Step stubs return undefined; feeding numeric constants prevents non-finite
+shadow paint and avoids invisible springs without changing Animate itself.
+
+d3-ease 3.0.1, Mike Bostock (MIT): exact source/sin.js used as easeSinOut is in
+source/d3-ease-3.0.1/, together with math.js; LICENSE-d3-ease-MIT.txt contains
+its full licence. The official npm tarball was integrity-checked before use.
+The complete sources of the required registry constants and configuration are
+also included as source/Shared.ts, source/IsLetterCapable.ts and source/lyrics.ts.
+
+Run node build.cjs with Node.js >=23.2, or the project tools wrapper. It builds
+both unminified JavaScript components and scoped CSS with no network required.
+index.html exposes this source offer, linked from CineVault Settings > About.
+
+This notice applies to this isolated component. It does not assert or replace
+the licence of unrelated CineVault files. Account access, Spotify services,
+external providers and credentials are not imported. CineVault retains its
+timing-data adapter, bounded DOM mounting, player lifecycle and accessibility.

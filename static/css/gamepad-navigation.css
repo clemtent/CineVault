@@ -1,0 +1,4 @@
+html.cv-gamepad-focus :is(a[href], button, input, select, textarea, [role="button"], [data-nav-row]):focus {
+  outline: 2px solid #9bdbff;
+  outline-offset: 3px;
+}

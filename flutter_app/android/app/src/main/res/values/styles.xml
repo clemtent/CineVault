@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Thème de la fenêtre pendant le démarrage du processus. SOMBRE quel que soit le
+         thème du téléphone (avant : Theme.Light → flash blanc puis noir à chaque ouverture). -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+    </style>
+    <!-- Thème appliqué dès que le processus a démarré : fond de la fenêtre DERRIÈRE l'UI
+         Flutter (visible pendant son initialisation / un redimensionnement) = CV.bg. -->
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/cv_bg</item>
+    </style>
+</resources>

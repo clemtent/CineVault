@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône du splash système Android 12+ (canevas 288 dp, sans fond d'icône) : le logo
+     est ramené à ~112 dp au centre (30,5 % de marge de chaque côté), soit la même taille
+     que le splash Flutter qui prend le relais. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/splash_mark"
+    android:inset="30.5%" />

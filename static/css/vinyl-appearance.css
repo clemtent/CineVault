@@ -1,0 +1,20 @@
+/* Couleurs documentées de pressages ; les pochettes locales restent au centre. */
+.music-vinyl-record .music-vinyl-rotor[data-cv-vinyl],.music-vinyl-record[data-cv-vinyl],.pip-root[data-theme=vinyl] .pip-vinyl-rotor[data-cv-vinyl] {
+  background-color: var(--cv-vinyl-base);
+  background-image: repeating-radial-gradient(circle at center,transparent 0 calc(2 * var(--cv-dp,1px)),color-mix(in srgb,var(--cv-vinyl-shadow) 28%,transparent) calc(2 * var(--cv-dp,1px)) calc(2.7 * var(--cv-dp,1px)),color-mix(in srgb,var(--cv-vinyl-light) 9%,transparent) calc(2.7 * var(--cv-dp,1px)) calc(3 * var(--cv-dp,1px)),transparent calc(3 * var(--cv-dp,1px)) calc(5 * var(--cv-dp,1px))),var(--cv-vinyl-pattern,linear-gradient(transparent,transparent));
+}
+[data-cv-vinyl][data-cv-vinyl-finish=transparent] {
+  --cv-vinyl-pattern: conic-gradient(from 25deg,transparent,color-mix(in srgb,var(--cv-vinyl-light) 25%,transparent),transparent 35%,color-mix(in srgb,var(--cv-vinyl-second) 40%,transparent),transparent 80%),radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--cv-vinyl-light) 30%,transparent),transparent 66%);
+}
+[data-cv-vinyl][data-cv-vinyl-finish=marble] {
+  --cv-vinyl-pattern: repeating-conic-gradient(from 34deg,color-mix(in srgb,var(--cv-vinyl-second) 70%,transparent) 0 3deg,transparent 8deg 30deg,color-mix(in srgb,var(--cv-vinyl-third) 58%,transparent) 33deg 36deg,transparent 42deg 70deg),radial-gradient(ellipse at 22% 64%,var(--cv-vinyl-second),transparent 58%),radial-gradient(ellipse at 82% 25%,var(--cv-vinyl-third),transparent 62%);
+}
+[data-cv-vinyl][data-cv-vinyl-finish=splatter] {
+  --cv-vinyl-pattern: radial-gradient(ellipse at 26% 34%,var(--cv-vinyl-second) 0 2%,transparent 3%),radial-gradient(ellipse at 72% 65%,var(--cv-vinyl-third) 0 1.5%,transparent 2.6%),radial-gradient(ellipse at 62% 22%,var(--cv-vinyl-second) 0 1%,transparent 2%),repeating-conic-gradient(from 14deg,transparent 0 8deg,color-mix(in srgb,var(--cv-vinyl-second) 78%,transparent) 9deg 10deg,transparent 11deg 33deg,color-mix(in srgb,var(--cv-vinyl-third) 68%,transparent) 34deg 35deg,transparent 36deg 58deg);
+  background-size: 100% 100%,21% 25%,29% 31%,17% 19%,100% 100%;
+}
+/* Picture signifie un support illustré connu, sans inventer son illustration :
+   l'image locale du morceau reste la seule image imprimée par l'interface. */
+[data-cv-vinyl][data-cv-vinyl-finish=picture] {
+  --cv-vinyl-pattern: conic-gradient(from -15deg,var(--cv-vinyl-base),var(--cv-vinyl-second),var(--cv-vinyl-third),var(--cv-vinyl-base));
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran de lancement CinéVault : fond sombre @color/cv_bg + logo « C » (112 dp) centré.
+     Le splash Flutter (main.dart, _Splash) reprend EXACTEMENT ce logo, à la même taille et
+     au même endroit → aucun flash blanc ni saut visuel au démarrage. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/cv_bg" />
+    <item>
+        <bitmap
+            android:gravity="center"
+            android:src="@drawable/splash_mark" />
+    </item>
+</layer-list>

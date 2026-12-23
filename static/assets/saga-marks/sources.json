@@ -1,0 +1,16 @@
+[
+  {
+    "file": "marvel-studios.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Marvel_Studios_2016_logo.svg",
+    "license": "PD-textlogo (voir la page de source)",
+    "size": 7383,
+    "adaptation": "Lettres noires passées en blanc pour le fond sombre."
+  },
+  {
+    "file": "star-wars.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Star_Wars_Logo.svg",
+    "license": "PD-textlogo (voir la page de source)",
+    "size": 8754,
+    "adaptation": "Fond noir retiré, dessin jaune conservé."
+  }
+]

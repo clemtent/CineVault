@@ -1,0 +1,87 @@
+.cv-workspace__launch {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: .625rem;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.cv-workspace__launch svg { width: 1.2rem; height: 1.2rem; }
+.cv-workspace__launch:is(:hover, :focus-visible) { background: rgba(255,255,255,.1); }
+.cv-workspace {
+  width: min(40rem, calc(100vw - 2rem));
+  box-sizing: border-box;
+  margin: min(16vh, 7rem) auto auto;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 1.1rem;
+  background: #17191f;
+  color: #f3f4f7;
+  box-shadow: 0 1.5rem 6rem #0009;
+}
+.cv-workspace::backdrop { background: #080a10a6; }
+.cv-workspace__header, .cv-workspace__footer {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  padding: .75rem 1rem;
+}
+.cv-workspace__header { border-bottom: 1px solid #ffffff1a; }
+.cv-workspace__header input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: .65rem .25rem;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+}
+.cv-workspace__header button {
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: .5rem;
+  background: #ffffff12;
+  color: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.cv-workspace__list { overflow-y: auto; max-height: min(55vh, 27rem); padding: .5rem; }
+.cv-workspace__list p { padding: .65rem; color: #afbacd; }
+.cv-workspace__result {
+  display: flex;
+  width: 100%;
+  min-height: 2.5rem;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75rem;
+  padding: .625rem .75rem;
+  border: 1px solid transparent;
+  border-radius: .55rem;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.cv-workspace__result:is(.is-selected, :hover, :focus-visible) {
+  background: #546caa2e;
+  border-color: #889ddd80;
+}
+.cv-workspace__result small, .cv-workspace__footer { color: #b4bfd2; }
+.cv-workspace__result small { flex-shrink: 0; }
+.cv-workspace__footer { flex-wrap: wrap; border-top: 1px solid #ffffff1a; font-size: .75rem; }
+.cv-workspace__footer kbd {
+  padding: .07rem .27rem; border: 1px solid #ffffff32; border-radius: .23rem;
+  font: inherit; color: #f3f4f7;
+}
+html.tv .cv-workspace__launch { display: none; }
+@media (pointer: coarse) {
+  .cv-workspace__launch { display: none; }
+}

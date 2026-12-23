@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>CinéVault · Connexion au serveur</title>
+  <link rel="stylesheet" href="/appearance.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/i18n.js" defer></script>
+  <script src="/appearance.js" defer></script>
+  <script src="/renderer.js" defer></script>
+</head>
+<body>
+  <main class="connection">
+    <header class="brand">
+      <img src="/assets/cinevault-mark.png" alt="" width="64" height="64">
+      <div><span class="brand-name">CinéVault</span><span class="brand-tag">Lecteur Windows</span></div>
+      <span id="version" class="version"></span>
+      <label class="appearance-field" for="appearance-mode">Apparence <select id="appearance-mode" disabled><option value="default">Par défaut (Windows)</option><option value="dark">Sombre</option><option value="light">Clair</option><option value="console">Console</option></select></label>
+    </header>
+    <div class="connection-body">
+    <section class="intro" aria-labelledby="heading">
+      <div><h1 id="heading">Retrouve ta médiathèque.</h1><p id="description">Connecte le lecteur à ton serveur CinéVault pour accéder à tes films, séries et à ta musique.</p></div>
+      <div class="signal-art" aria-hidden="true"><span class="signal-track"></span><span class="signal-node signal-node--server"></span><span class="signal-node signal-node--player"></span></div>
+    </section>
+    <section class="panel" aria-labelledby="server-title">
+      <div class="panel-head"><h2 id="server-title">Connexion au serveur</h2><div id="status" role="status" aria-live="polite"><span class="status-dot"></span><span id="status-text">Adresses de connexion</span></div></div>
+      <form id="server-form">
+        <label for="public-url">Adresse publique de la maison</label>
+        <input id="public-url" name="public-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" required aria-describedby="public-help" placeholder="IP publique:5174 ou https://ton-domaine.fr">
+        <p id="public-help" class="help">Pour accéder à la bibliothèque depuis un autre réseau. Une IP seule utilise le port 5174.</p>
+        <label for="local-url">Adresse locale <span class="optional">Facultatif</span></label>
+        <input id="local-url" name="local-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="local-help" placeholder="192.168.1.50:5174">
+        <p id="local-help" class="help">Connexion directe lorsque tu es sur le Wi-Fi de la maison.</p>
+        <p id="error" role="alert" hidden></p>
+        <div class="actions"><button type="submit" id="connect-button"><span class="button-label">Enregistrer et ouvrir</span><span aria-hidden="true">→</span></button><button type="button" id="retry-button" class="secondary">Réessayer</button></div>
+      </form>
+    </section>
+    </div>
+    <footer><button type="button" id="offline-button" class="secondary">Bibliothèque hors ligne</button><span>Modifier l’adresse à tout moment : <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>S</kbd></span></footer>
+  </main>
+</body>
+</html>

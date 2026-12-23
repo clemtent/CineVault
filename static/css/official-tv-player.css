@@ -1,0 +1,66 @@
+/* Broadcaster-owned live players, including an honest DRM compatibility fallback. */
+.cv-official-card-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--cv-sp-3); margin-top: auto; padding-top: var(--cv-sp-3); }
+.cv-official-card-actions .livetv-official__visit { margin-top: 0; padding-top: 0; font: var(--cv-type-label); text-decoration: none; }
+.cv-official-card-play { display: inline-flex; align-items: center; justify-content: center; gap: var(--cv-sp-2); min-height: var(--cv-hit-min); padding: var(--cv-sp-2) var(--cv-sp-3); border: 1px solid var(--cv-cta); border-radius: var(--cv-r-md); background: var(--cv-cta); color: var(--cv-cta-ink); font: var(--cv-type-label); cursor: pointer; }
+.cv-official-card-play:focus-visible, .cv-official-card-actions a:focus-visible { outline: none; box-shadow: var(--cv-focus-ring-shadow); }
+.cv-official-tv {
+  box-sizing: border-box;
+  width: min(calc(1060 * var(--cv-dp)), calc(100vw - 2 * var(--cv-sp-5)));
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--cv-sp-5));
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--cv-stroke-3);
+  border-radius: var(--cv-r-xl);
+  background: var(--cv-bg);
+  color: var(--cv-text-1);
+  color-scheme: dark;
+  overscroll-behavior: contain;
+}
+.cv-official-tv::backdrop { background: var(--cv-veil); }
+.cv-official-tv[open] { animation: cv-official-tv-in var(--cv-dur-base) var(--cv-ease-standard) both; }
+.cv-official-tv__header, .cv-official-tv__footer { display: flex; align-items: center; justify-content: space-between; gap: var(--cv-sp-4); padding: var(--cv-sp-4) var(--cv-sp-5); }
+.cv-official-tv__header { border-bottom: 1px solid var(--cv-stroke-1); }
+.cv-official-tv__eyebrow { color: var(--cv-accent); font: var(--cv-type-caption); }
+.cv-official-tv__header h2 { margin: var(--cv-sp-1) 0 0; font: var(--cv-type-title-lg); }
+.cv-official-tv__close { display: grid; place-items: center; flex: none; width: var(--cv-hit-min); height: var(--cv-hit-min); border: 1px solid var(--cv-stroke-2); border-radius: var(--cv-r-pill); background: var(--cv-surface-2); color: var(--cv-text-1); font: var(--cv-type-title-lg); cursor: pointer; }
+.cv-official-tv__stage { position: relative; display: grid; min-height: min(calc(400 * var(--cv-dp)), 55dvh); aspect-ratio: 16/9; background: var(--cv-bg); }
+.cv-official-tv__stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.cv-official-tv__message { align-self: center; justify-self: center; display: flex; flex-direction: column; align-items: center; gap: var(--cv-sp-3); max-width: calc(560 * var(--cv-dp)); padding: var(--cv-sp-6); text-align: center; }
+.cv-official-tv__message[hidden] { display: none; }
+.cv-official-tv--native[open]{display:flex;flex-direction:column;height:min(88dvh,calc(800 * var(--cv-dp)));overflow:hidden;animation:none}
+.cv-official-tv--native .cv-official-tv__header,.cv-official-tv--native .cv-official-tv__footer{flex:none}
+.cv-official-tv--native .cv-official-tv__stage{flex:1;min-height:0;aspect-ratio:auto}
+.cv-official-tv--native [hidden]{display:none}
+.cv-official-tv--expanded[open]{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border:0}
+.cv-official-tv--expanded .cv-official-tv__footer{display:none}
+.cv-official-tv__message h3 { margin: 0; font: var(--cv-type-title-lg); }
+.cv-official-tv__message p { margin: 0; font: var(--cv-type-body); color: var(--cv-text-2); }
+.cv-official-tv__symbol { display: grid; place-items: center; width: calc(64 * var(--cv-dp)); height: calc(64 * var(--cv-dp)); border: 1px solid var(--cv-stroke-3); border-radius: var(--cv-r-lg); background: var(--cv-accent-soft); color: var(--cv-accent); font: var(--cv-type-display); }
+.cv-official-tv__footer { border-top: 1px solid var(--cv-stroke-1); background: var(--cv-surface-1); }
+.cv-official-tv__footer p { flex: 1; margin: 0; font: var(--cv-type-body-sm); color: var(--cv-text-2); }
+.cv-official-tv__site { display: inline-flex; align-items: center; justify-content: center; flex: none; min-height: var(--cv-hit-min); padding: var(--cv-sp-2) var(--cv-sp-4); border: 1px solid var(--cv-stroke-2); border-radius: var(--cv-r-md); background: var(--cv-surface-2); color: var(--cv-text-1); font: var(--cv-type-label); text-decoration: none; }
+.cv-official-tv__site--primary { background: var(--cv-cta); color: var(--cv-cta-ink); border-color: var(--cv-cta); }
+.cv-official-tv__site:disabled { opacity: .6; cursor: progress; }
+.cv-official-tv--browser .cv-official-tv__footer { flex-wrap: wrap; }
+.cv-official-tv--browser .cv-official-tv__footer p { flex-basis: 100%; }
+.cv-official-tv__close:focus-visible, .cv-official-tv__site:focus-visible { outline: none; box-shadow: var(--cv-focus-ring-shadow); }
+.cv-official-tv--browser { width: min(calc(660 * var(--cv-dp)), calc(100vw - 2 * var(--cv-sp-5))); }
+.cv-official-tv--browser .cv-official-tv__stage { aspect-ratio: auto; min-height: calc(260 * var(--cv-dp)); background: linear-gradient(150deg, var(--cv-accent-soft), transparent 80%), var(--cv-bg); }
+@media (hover: hover) and (pointer: fine) {
+  .cv-official-card-play:hover { background: var(--cv-cta-hover); }
+  .cv-official-card-actions a:hover { color: var(--cv-accent-hover); text-decoration: underline; }
+  .cv-official-tv__close:hover, .cv-official-tv__site:hover { background: var(--cv-surface-3); text-decoration: none; }
+  .cv-official-tv__site--primary:hover { background: var(--cv-cta-hover); }
+}
+@media (max-width: 600px) {
+  .cv-official-tv { width: calc(100vw - 2 * var(--cv-sp-2)); max-height: calc(100dvh - 2 * var(--cv-sp-2)); border-radius: var(--cv-r-lg); }
+  .cv-official-tv__header, .cv-official-tv__footer { padding: var(--cv-sp-3); }
+  .cv-official-tv__footer { align-items: stretch; flex-direction: column; gap: var(--cv-sp-3); }
+  .cv-official-tv__stage { min-height: 0; }
+  .cv-official-tv__message { padding: var(--cv-sp-5); }
+}
+@media (prefers-reduced-motion: reduce) { .cv-official-tv[open] { animation: none; } }
+body.no-animations .cv-official-tv[open] { animation: none; }
+@keyframes cv-official-tv-in { from { opacity: 0; transform: translateY(var(--cv-sp-3)) scale(.985); } to { opacity: 1; transform: none; } }

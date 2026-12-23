@@ -1,0 +1,16 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),context={window:{},Intl};
+vm.runInNewContext(fs.readFileSync(path.join(root,'static_next/js/music-library-crates.js'),'utf8'),context);
+const {groupAlbums}=context.window.CvMusicLibraryCrates,rows=JSON.parse(fs.readFileSync(path.join(root,'logs/artist_crates_real_albums_20261015.json'),'utf8'));
+const model=groupAlbums(rows,{includeCredits:true}),names=['(G)I-DLE','(G)I-DLE((여자)아이들)','(여자)아이들 (G)I-DLE','i-dle'];
+const groups=model.groups.filter(group=>names.some(name=>group.aliases.has(name)));
+assert.equal(groups.length,1);assert.equal(groups[0].albums.length,16);assert.equal(groups[0].artist,'(G)I-DLE');
+assert.equal(new Set(groups[0].albums.map(album=>album.key)).size,16);
+for(const name of names)assert(groups[0].aliases.has(name));
+assert.equal(model.albums,new Set(rows.map(album=>album.key)).size);assert.equal(model.matched,model.albums);
+const future={...groups[0].albums[0],key:'future-release-fixture',album:'Futur album',album_artist:names[2],artist_credits:[{key:'ancien-identifiant',name:names[2]}]};
+const next=groupAlbums([...rows,future],{includeCredits:true});assert.equal(next.groups.find(group=>group.artist==='(G)I-DLE').albums.length,17);
+for(const group of model.groups.filter(group=>/^(YUQI|MINNIE)/.test(group.artist)))assert.notEqual(group.key,groups[0].key);
+const distinct=groupAlbums([{key:'a',album:'A',artist:'Sia'},{key:'b',album:'B',artist:'Sia Furler'},{key:'c',album:'C',artist:'Океан'},{key:'d',album:'D',artist:'Океан Ельзи'}]);assert.equal(distinct.groups.length,4);
+console.log(JSON.stringify({ok:true,albums:model.albums,artists:model.groups.length,idleAlbums:16,aliases:4,futureAutomatic:true,membersSeparate:true}));

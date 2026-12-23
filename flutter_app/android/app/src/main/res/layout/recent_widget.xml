@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rc_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/glass_widget_bg"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="✨  RÉCEMMENT AJOUTÉS"
+        android:textColor="#7FB8E6"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="10dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:weightSum="3">
+
+        <ImageView android:id="@+id/rc_p1" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginEnd="8dp" android:scaleType="centerCrop"
+            android:background="#0C0D11" android:contentDescription="@null" />
+        <ImageView android:id="@+id/rc_p2" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginEnd="8dp" android:scaleType="centerCrop"
+            android:background="#0C0D11" android:contentDescription="@null" />
+        <ImageView android:id="@+id/rc_p3" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:scaleType="centerCrop"
+            android:background="#0C0D11" android:contentDescription="@null" />
+    </LinearLayout>
+</LinearLayout>

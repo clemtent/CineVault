@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CinéVault — Ton cinéma, chez toi</title>
+  <meta name="description" content="CinéVault réunit tes films, tes séries, ta musique, la TV en direct et la radio sur ton propre serveur, avec des applications pour Windows, Android, Android TV et le Web.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0A0A09">
+  <link rel="icon" href="../favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="cinema/693134-scene.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="vitrine.css?v=20261214v11">
+  <script>(function(d){var l,q;try{q=new URLSearchParams(location.search).get('lang');if(q==='fr'||q==='en')localStorage.setItem('cv-lang',q);l=q||localStorage.getItem('cv-lang')}catch(e){}if(l!=='fr'&&l!=='en'){var n=(navigator.languages&&navigator.languages[0])||navigator.language||'fr';l=/^fr\b/i.test(n)?'fr':'en'}d.classList.add('js');d.setAttribute('data-lang',l);if(l==='en'){d.lang='en';d.classList.add('i18n-wait');setTimeout(function(){d.classList.remove('i18n-wait')},3000)}})(document.documentElement);</script>
+  <script src="i18n.js?v=20261214v5" defer></script>
+  <script src="vitrine.js?v=20261214v8" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.9v14.2a.9.9 0 0 0 1.37.77l11.3-7.1a.9.9 0 0 0 0-1.54L8.37 4.13A.9.9 0 0 0 7 4.9z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-account" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+      <symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M8 4v16M16 4v16M3.5 9H8M3.5 15H8M16 9h4.5M16 15h4.5"/></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.6l11-2.1V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+      <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="12.5" rx="2.5"/><path d="M8 21h8M12 17.5V21"/></symbol>
+      <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.4 5.4a9.3 9.3 0 0 0 0 13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2"/></symbol>
+      <symbol id="i-radio" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="m7 8 10-4.5"/><circle cx="15.5" cy="14" r="2.5"/><path d="M6.5 12.5h4M6.5 15.5h4"/></symbol>
+      <symbol id="i-clips" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/></symbol>
+      <symbol id="i-plane" viewBox="0 0 24 24"><path d="M12 2.8c.8 0 1.4.7 1.4 1.5V9.2l6.8 4v2l-6.8-2.1v4.5l2.1 1.6v1.9L12 20.2l-3.5.9v-1.9l2.1-1.6v-4.5l-6.8 2.1v-2l6.8-4V4.3c0-.8.6-1.5 1.4-1.5z"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 20a6 6 0 0 1 12 0M15.5 5.4a3.3 3.3 0 0 1 0 6.3M17.6 14.3A6 6 0 0 1 21 20"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01M12 7.5h5M12 16.5h5"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2.2"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
+      <symbol id="i-windows" viewBox="0 0 24 24"><path d="M4 5.8 10.6 4.9v6.5H4zM12.6 4.6 20 3.6v7.8h-7.4zM4 13.2h6.6v6.5L4 18.8zM12.6 13.2H20V21l-7.4-1z"/></symbol>
+      <symbol id="i-android" viewBox="0 0 24 24"><path d="M5.5 16.5v-3a6.5 6.5 0 0 1 13 0v3zM7.6 8.6 5.8 6M16.4 8.6 18.2 6M9.5 12.8h.01M14.5 12.8h.01"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M11 18.5h2"/></symbol>
+      <symbol id="i-devices" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="14" height="10" rx="1.8"/><path d="M6 18.5h6M9.5 14.5v4"/><rect x="15.5" y="9" width="6" height="11" rx="1.6"/></symbol>
+      <symbol id="i-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-rewind" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2"/><path d="M3.5 4.5v4.3h4.3M12 8v4.4l2.8 1.8"/></symbol>
+      <symbol id="i-guide" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M3 14.8h18M9 4v16"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+      <symbol id="i-cast" viewBox="0 0 24 24"><path d="M3 8V6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4M3 20h.01"/></symbol>
+      <symbol id="i-widgets" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></symbol>
+      <symbol id="i-remote" viewBox="0 0 24 24"><rect x="7.5" y="2.5" width="9" height="19" rx="4.5"/><circle cx="12" cy="8" r="2"/><path d="M10.5 13.5h.01M13.5 13.5h.01M10.5 16.5h.01M13.5 16.5h.01"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18.5h2M18.5 14h1.5"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5 13.8 9a2 2 0 0 0 1.2 1.2l5.5 1.8-5.5 1.8a2 2 0 0 0-1.2 1.2L12 20.5 10.2 15A2 2 0 0 0 9 13.8L3.5 12 9 10.2A2 2 0 0 0 10.2 9z"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 20v-6M5 10V4M12 20v-8M12 8V4M19 20v-4M19 12V4M3 14h4M10 8h4M17 16h4"/></symbol>
+      <symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M4 6h16M4 11h11M4 16h7"/><circle cx="17.5" cy="17" r="2.5"/><path d="M20 17V9.5"/></symbol>
+      <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 15.5-5-5-9 9"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-subtitles" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 12.5h4M13 12.5h4M7 15.5h7"/></symbol>
+      <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4" height="6.5" rx="1.6"/></symbol>
+      <symbol id="i-skip-back" viewBox="0 0 24 24"><path d="M18 5.5v13L8.5 12zM6 5.5v13"/></symbol>
+      <symbol id="i-skip-next" viewBox="0 0 24 24"><path d="M6 5.5v13l9.5-6.5zM18 5.5v13"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.2a1.7 1.7 0 0 0-1.7-1.7H6.2a1.7 1.7 0 0 0-1.7 1.7v7.6a1.7 1.7 0 0 0 1.7 1.7h2.3"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 15.9a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7M12 17.2h.01"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 17h.01"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#contenu">Passer au contenu</a>
+
+  <header class="top" data-top>
+    <div class="wrap top-inner">
+      <a class="brand" href="index.html" aria-label="CinéVault, accueil">
+        <img src="../favicon-64.png" width="34" height="34" alt="">
+        <span class="brand-word"><span class="brand-cine">Ciné</span><span class="brand-vault">Vault</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#tv">TV en direct</a>
+        <a href="#musique">Musique</a>
+        <a href="applications.html">Applications</a>
+        <a href="guide.html">Guide</a>
+        <div class="nav-extra">
+          <a class="btn btn-glass" href="/#/profil"><svg class="i" aria-hidden="true"><use href="#i-account"/></svg>Mon compte</a>
+        </div>
+      </nav>
+      <div class="top-actions">
+        <div class="lang" role="group" aria-label="Langue">
+          <button type="button" data-lang="fr" lang="fr" title="Français" aria-pressed="true">FR</button>
+          <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-ghost btn-sm account" href="/#/profil" aria-label="Mon compte"><svg class="i" aria-hidden="true"><use href="#i-account"/></svg><span>Mon compte</span></a>
+        <a class="btn btn-gold btn-sm" href="/#/" aria-label="Ouvrir le lecteur"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Ouvrir le lecteur</span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu" data-menu>
+          <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <!-- ═════════ Héros ═════════ -->
+    <section class="hero" aria-labelledby="hero-title" data-hero>
+      <div class="hero-media" aria-hidden="true">
+        <div class="hero-scenes"><img class="is-on" src="cinema/693134-scene.jpg" alt="" width="1280" height="720" fetchpriority="high" decoding="async"></div>
+        <div class="hero-shade"></div>
+        <div class="hero-light"></div>
+        <div class="grain"></div>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="kicker"><span class="pulse" aria-hidden="true"></span>Ton serveur média maison</p>
+          <h1 id="hero-title"><span class="h-line">Ton cinéma,</span> <span class="h-line gold-text">chez toi.</span></h1>
+          <p class="hero-lede">Films, séries, musique, TV en direct et radio&nbsp;: CinéVault réunit tout sur ton propre serveur et te suit sur chaque écran de la maison.</p>
+          <div class="cta-row">
+            <a class="btn btn-gold btn-lg" href="/#/"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Ouvrir le lecteur</a>
+            <a class="btn btn-glass btn-lg" href="guide.html#installation"><svg class="i" aria-hidden="true"><use href="#i-server"/></svg>Installer le serveur</a>
+          </div>
+          <ul class="proof">
+            <li><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Tes fichiers restent chez toi</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Un compte par personne</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-devices"/></svg>Reprise sur tous tes écrans</li>
+          </ul>
+        </div>
+
+        <aside class="now" aria-labelledby="now-label" aria-roledescription="carrousel">
+          <div class="now-head">
+            <p class="now-label" id="now-label"><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg>À l’affiche aujourd’hui</p>
+            <button class="round round-sm now-pause" type="button" aria-label="Suspendre le défilement" hidden><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg></button>
+          </div>
+          <button class="now-title" type="button" aria-label="Voir la fiche de Dune : Deuxième partie" data-now-open>
+            <img class="now-logo" src="cinema/693134.png" alt="" width="500" height="200" decoding="async">
+            <span class="now-meta">2024 · Science-fiction · 2&nbsp;h&nbsp;45</span>
+          </button>
+          <div class="now-actions">
+            <button class="btn btn-gold-soft btn-sm" type="button" data-now-trailer><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Bande-annonce</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-now-open><svg class="i" aria-hidden="true"><use href="#i-info"/></svg>La fiche</button>
+          </div>
+          <div class="now-dots" role="group" aria-label="Choisir une œuvre"></div>
+        </aside>
+      </div>
+      <a class="scroll-cue" href="#fonctionnalites"><span>Découvrir</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Films</span><span>Séries</span><span>Musique</span><span>TV en direct</span><span>Guide télé</span><span>Enregistrements</span><span>Radio</span><span>Clips</span><span>Hors ligne</span><span>Android TV</span><span>Android</span><span>Windows</span><span>Web</span>
+        <span>Films</span><span>Séries</span><span>Musique</span><span>TV en direct</span><span>Guide télé</span><span>Enregistrements</span><span>Radio</span><span>Clips</span><span>Hors ligne</span><span>Android TV</span><span>Android</span><span>Windows</span><span>Web</span>
+      </div>
+    </div>
+
+    <!-- ═════════ Fonctionnalités (bento) ═════════ -->
+    <section class="section" id="fonctionnalites" aria-labelledby="feat-title">
+      <div class="wrap">
+        <header class="head head-center" data-reveal>
+          <p class="eyebrow">Tout en un</p>
+          <h2 id="feat-title">Une seule app. <span class="gold-text">Tout ce que tu aimes.</span></h2>
+          <p>Ta vidéothèque, ta musique, la télé et la radio, réunies dans une interface pensée autant pour le salon que pour le téléphone.</p>
+        </header>
+
+        <div class="bento">
+          <article class="tile tile-films" data-reveal>
+            <div class="tile-visual" aria-hidden="true">
+              <div class="fan">
+                <img src="cinema/872585.jpg" alt="" width="342" height="513" loading="lazy" decoding="async">
+                <img src="cinema/157336.jpg" alt="" width="342" height="513" loading="lazy" decoding="async">
+                <img src="cinema/94605.jpg" alt="" width="342" height="513" loading="lazy" decoding="async">
+              </div>
+              <div class="resume-chip">
+                <img src="cinema/157336-scene.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                <div><small>Reprendre</small><strong>Interstellar</strong><span class="bar"><i style="width:62%"></i></span><small>1&nbsp;h&nbsp;04 restante</small></div>
+                <span class="mini-play"><svg class="i"><use href="#i-play"/></svg></span>
+              </div>
+            </div>
+            <div class="tile-copy">
+              <span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-film"/></svg></span>
+              <h3>Films et séries</h3>
+              <p>Fiches détaillées, bandes-annonces, choix de la piste audio et des sous-titres. Tu reprends exactement là où tu t’étais arrêté, peu importe l’écran.</p>
+              <ul class="tags"><li>Ma liste</li><li>Reprise</li><li>Sous-titres</li><li>Coffrets de sagas</li><li>Demandes</li></ul>
+            </div>
+          </article>
+
+          <article class="tile tile-music" data-reveal>
+            <div class="tile-copy">
+              <span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-music"/></svg></span>
+              <h3>Musique</h3>
+              <p>Paroles qui s’animent au rythme de la chanson, égaliseur 10 bandes et radio qui enchaîne toute seule.</p>
+              <a class="more" href="#musique">Découvrir la musique<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="tile-visual" aria-hidden="true">
+              <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </article>
+
+          <article class="tile tile-tv" data-reveal>
+            <div class="tile-copy">
+              <span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-live"/></svg></span>
+              <h3>TV en direct</h3>
+              <p>Des chaînes gratuites d’ici et d’ailleurs, un vrai guide télé, le retour en arrière et les enregistrements.</p>
+              <a class="more" href="#tv">Découvrir la télé<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="tile-visual" aria-hidden="true">
+              <div class="mini-guide">
+                <div class="mg-row"><b>2</b><span class="mg-prog is-now"><i style="width:58%"></i>Nouvelles</span><span class="mg-prog">Météo</span></div>
+                <div class="mg-row"><b>7</b><span class="mg-prog">Cuisine</span><span class="mg-prog is-now"><i style="width:34%"></i>Match en direct</span></div>
+                <div class="mg-row"><b>12</b><span class="mg-prog is-now is-rec"><i style="width:71%"></i>Film de la soirée</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="tile tile-radio" data-reveal>
+            <div class="tile-visual" aria-hidden="true">
+              <div class="waves"><span></span><span></span><span></span><svg class="i"><use href="#i-radio"/></svg></div>
+            </div>
+            <div class="tile-copy">
+              <h3><svg class="i" aria-hidden="true"><use href="#i-radio"/></svg>Radio</h3>
+              <p>Les stations de Montréal et du monde, avec le titre qui joue en direct. Tes trois favorites t’attendent sur l’accueil.</p>
+            </div>
+          </article>
+
+          <article class="tile tile-clips" data-reveal>
+            <div class="tile-visual" aria-hidden="true">
+              <div class="clip-grid">
+                <img src="cinema/569094-scene.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                <img src="cinema/1022789-scene.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                <img src="cinema/94605-scene.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                <img src="cinema/1184918-scene.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                <span class="mini-play"><svg class="i"><use href="#i-play"/></svg></span>
+              </div>
+            </div>
+            <div class="tile-copy">
+              <h3><svg class="i" aria-hidden="true"><use href="#i-clips"/></svg>Clips</h3>
+              <p>Tes vidéoclips rangés par genre, par année et par énergie, prêts à jouer en continu.</p>
+            </div>
+          </article>
+
+          <article class="tile tile-offline" data-reveal>
+            <div class="tile-visual" aria-hidden="true">
+              <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle class="ring-fill" cx="60" cy="60" r="50" pathLength="100"/></svg><svg class="i"><use href="#i-plane"/></svg></div>
+            </div>
+            <div class="tile-copy">
+              <h3><svg class="i" aria-hidden="true"><use href="#i-plane"/></svg>Hors ligne</h3>
+              <p>Télécharge un film ou un épisode sur ton téléphone ou ton PC, et regarde-le sans réseau. Ta progression suit au retour.</p>
+            </div>
+          </article>
+
+          <article class="tile tile-home" data-reveal>
+            <div class="tile-visual" aria-hidden="true">
+              <div class="avatars"><span>É</span><span>M</span><span>L</span><span>J</span><span class="more-av"><svg class="i"><use href="#i-plus"/></svg></span></div>
+            </div>
+            <div class="tile-copy">
+              <h3><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Toute la maison</h3>
+              <p>Un compte par personne&nbsp;: chacun garde sa liste, son historique et ses accès aux bibliothèques.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ À l'affiche (TMDB) ═════════ -->
+    <section class="section section-shelf" id="selection" aria-labelledby="shelf-title">
+      <div class="wrap">
+        <div class="shelf-head" data-reveal>
+          <div>
+            <p class="eyebrow" data-shelf-stamp>Tendances du jour · TMDB</p>
+            <h2 id="shelf-title">Ce soir, on regarde quoi?</h2>
+          </div>
+          <div class="shelf-tools">
+            <div class="switch" role="group" aria-label="Type de contenu">
+              <button type="button" aria-pressed="true">Films</button>
+              <button type="button" aria-pressed="false">Séries</button>
+            </div>
+            <div class="arrows">
+              <button class="round" type="button" aria-label="Affiches précédentes" data-shelf-prev disabled><svg class="i" aria-hidden="true"><use href="#i-prev"/></svg></button>
+              <button class="round" type="button" aria-label="Affiches suivantes" data-shelf-next><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rail-shell">
+        <div class="rail" role="group" aria-label="Films" data-rail></div>
+      </div>
+      <div class="wrap">
+        <p class="fine">Les titres présentés ne sont pas fournis avec CinéVault&nbsp;: la lecture dépend des fichiers de ton serveur.</p>
+      </div>
+    </section>
+
+    <!-- ═════════ TV en direct ═════════ -->
+    <section class="section showcase" id="tv" aria-labelledby="tv-title">
+      <div class="wrap split">
+        <div class="split-copy" data-reveal>
+          <p class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-live"/></svg>TV en direct</p>
+          <h2 id="tv-title">La télé, <span class="gold-text">comme un vrai décodeur.</span></h2>
+          <p class="lede">Des chaînes gratuites du Canada, de la France, des États-Unis et d’ailleurs, avec le guide des émissions sur plusieurs jours.</p>
+          <ul class="checks">
+            <li><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-guide"/></svg></span><div><strong>Guide télé</strong><span>Ce qui joue maintenant et plus tard, chaîne par chaîne, avec les images des émissions.</span></div></li>
+            <li><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-rewind"/></svg></span><div><strong>Retour en arrière</strong><span>Mets sur pause, recule jusqu’à deux heures, puis reviens au direct.</span></div></li>
+            <li><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-record"/></svg></span><div><strong>Enregistrements</strong><span>Programme une émission ou toute une série depuis le guide&nbsp;: ça s’enregistre même si tu ne regardes pas.</span></div></li>
+            <li><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><div><strong>Mes chaînes</strong><span>Tes chaînes favorites t’attendent directement sur l’accueil.</span></div></li>
+          </ul>
+        </div>
+
+        <div class="split-visual tv-stage" data-reveal aria-hidden="true">
+          <div class="tv-set">
+            <div class="screen">
+              <img src="cinema/335984-scene.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+              <div class="osd-top"><span class="live-pill"><i></i>Direct</span><span class="osd-channel">12 · Cinéma</span><span class="osd-clock" data-clock>20:42</span></div>
+              <div class="osd-bottom">
+                <div class="osd-title"><strong>Film de la soirée</strong><small>20:00 – 22:15</small></div>
+                <div class="timeshift"><span class="ts-buffer"></span><span class="ts-head"></span></div>
+                <div class="osd-row"><small><svg class="i"><use href="#i-rewind"/></svg>−&nbsp;12&nbsp;min</small><span class="osd-btn">Revenir au direct</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="epg">
+            <div class="epg-head"><strong>Guide télé</strong><span>Ce soir</span></div>
+            <div class="epg-times"><span></span><span>20:00</span><span>20:30</span><span>21:00</span><span>21:30</span></div>
+            <div class="epg-grid">
+              <div class="epg-row"><b>2</b><span style="--s:0;--e:2">Bulletin de nouvelles</span><span style="--s:2;--e:4">Grand reportage</span></div>
+              <div class="epg-row"><b>7</b><span style="--s:0;--e:3" class="is-on">Match en direct</span><span style="--s:3;--e:4">Résumé</span></div>
+              <div class="epg-row"><b>12</b><span style="--s:0;--e:4" class="is-on is-rec"><svg class="i"><use href="#i-record"/></svg>Film de la soirée</span></div>
+              <div class="epg-row"><b>21</b><span style="--s:0;--e:1">Jeunesse</span><span style="--s:1;--e:4">Documentaire nature</span></div>
+            </div>
+            <span class="epg-now" style="--t:1.4"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ Musique ═════════ -->
+    <section class="section showcase showcase-music" id="musique" aria-labelledby="music-title">
+      <div class="wrap split split-reverse">
+        <div class="split-copy" data-reveal>
+          <p class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-music"/></svg>Musique</p>
+          <h2 id="music-title">Ta musique, <span class="gold-text">mise en scène.</span></h2>
+          <p class="lede">Ta collection prend vie&nbsp;: grandes pochettes, paroles synchronisées et enchaînements soignés, du téléphone jusqu’à la télé du salon.</p>
+          <ul class="checks">
+            <li><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-lyrics"/></svg></span><div><strong>Paroles animées</strong><span>Les paroles défilent et s’animent au rythme de la voix.</span></div></li>
+            <li><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-headphones"/></svg></span><div><strong>Écoute à plusieurs</strong><span>Avec Jam, écoutez la même musique au même moment, même à distance.</span></div></li>
+            <li><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span><div><strong>Égaliseur 10 bandes</strong><span>Règle le son à ton goût, sans toucher aux fichiers.</span></div></li>
+          </ul>
+        </div>
+
+        <div class="split-visual music-stage" data-reveal aria-hidden="true">
+          <div class="halo"></div>
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="ps-top"><small>Lecture en cours</small></div>
+              <div class="cover"><span class="cover-disc"></span><img src="../favicon-64.png" alt="" width="64" height="64" loading="lazy"></div>
+              <div class="ps-track"><strong>Lumière d’or</strong><small>Ton artiste préféré</small></div>
+              <div class="ps-progress"><span><i></i></span><small><b>1:48</b><b>3:52</b></small></div>
+              <div class="ps-controls"><svg class="i"><use href="#i-skip-back"/></svg><span class="ps-play"><svg class="i"><use href="#i-pause"/></svg></span><svg class="i"><use href="#i-skip-next"/></svg></div>
+              <div class="lyrics" data-lyrics>
+                <p>Les néons s’allument sur la ville</p>
+                <p class="is-on">On monte le son, la nuit est à nous</p>
+                <p>Et chaque refrain nous ramène ici</p>
+                <p>Sous la lumière d’or, on danse encore</p>
+              </div>
+            </div>
+          </div>
+          <div class="float-card fc-radio"><span class="ibox"><svg class="i"><use href="#i-radio"/></svg></span><div><small>Radio en direct</small><strong>Montréal</strong></div><span class="mini-eq"><i></i><i></i><i></i></span></div>
+          <div class="float-card fc-jam"><span class="ibox"><svg class="i"><use href="#i-users"/></svg></span><div><small>Jam</small><strong>2 personnes à l’écoute</strong></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ Appareils ═════════ -->
+    <section class="section section-devices" id="appareils" aria-labelledby="devices-title">
+      <div class="wrap">
+        <header class="head head-center" data-reveal>
+          <p class="eyebrow">Windows · Android · Android TV · Web</p>
+          <h2 id="devices-title">Sur tous tes écrans. <span class="gold-text">Au même endroit.</span></h2>
+          <p>Commence un film sur la télé du salon, finis-le au lit sur ton téléphone. Ta progression suit ton compte, d’un appareil à l’autre.</p>
+        </header>
+
+        <div class="devices" data-reveal aria-hidden="true">
+          <div class="dv-tv"><div class="dv-screen"><img src="cinema/693134-scene.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="dv-ui"><b>Dune : Deuxième partie</b><i><em style="width:44%"></em></i></span></div></div>
+          <div class="dv-laptop"><div class="dv-screen"><img src="cinema/100088-scene.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="dv-ui"><b>The Last of Us</b><i><em style="width:71%"></em></i></span></div><span class="dv-base"></span></div>
+          <div class="dv-phone"><div class="dv-screen"><img src="cinema/1184918-scene.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="dv-ui"><b>Le Robot sauvage</b><i><em style="width:28%"></em></i></span></div></div>
+        </div>
+
+        <div class="platforms">
+          <a class="platform" href="applications.html#android-tv" data-reveal>
+            <span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-tv"/></svg></span>
+            <h3>Android TV</h3>
+            <p>Pensée pour la télécommande. Connecte la télé en scannant un code QR avec ton téléphone.</p>
+            <ul class="tags"><li>Télécommande</li><li>Code QR</li><li>Audio et sous-titres</li></ul>
+            <span class="go">Voir l’application<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="platform" href="applications.html#android" data-reveal>
+            <span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <h3>Android</h3>
+            <p>Widgets d’écran d’accueil, diffusion vers la télé, contrôles sur l’écran verrouillé et téléchargements hors ligne.</p>
+            <ul class="tags"><li>Widgets</li><li>Chromecast</li><li>Hors ligne</li></ul>
+            <span class="go">Voir l’application<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="platform" href="applications.html#windows" data-reveal>
+            <span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-windows"/></svg></span>
+            <h3>Windows</h3>
+            <p>Le lecteur de bureau, avec sa fenêtre flottante pour garder ta vidéo ou ta musique à portée de main.</p>
+            <ul class="tags"><li>Fenêtre flottante</li><li>Hors ligne</li></ul>
+            <span class="go">Voir l’application<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="platform" href="applications.html#navigateur" data-reveal>
+            <span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span>
+            <h3>Navigateur</h3>
+            <p>Rien à installer&nbsp;: ouvre l’adresse de ton serveur sur le réseau de la maison et c’est parti.</p>
+            <ul class="tags"><li>Aucune installation</li><li>Tous les ordis</li></ul>
+            <span class="go">Voir comment<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ Serveur / Régie ═════════ -->
+    <section class="section showcase" id="serveur" aria-labelledby="server-title">
+      <div class="wrap split">
+        <div class="split-copy" data-reveal>
+          <p class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-server"/></svg>Ton serveur</p>
+          <h2 id="server-title">Ta médiathèque. <span class="gold-text">Tes règles.</span></h2>
+          <p class="lede">CinéVault tourne sur ton PC Windows. Avec Régie, tu choisis les dossiers à partager, tu crées les comptes du foyer et tu vois ce qui joue en direct.</p>
+          <ul class="checks">
+            <li><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg></span><div><strong>Dossiers et bibliothèques</strong><span>Ajoute tes dossiers et choisis les sections qui apparaissent dans le lecteur.</span></div></li>
+            <li><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><div><strong>Accès par bibliothèque</strong><span>Décide qui voit quoi. Chacun garde ses listes et son historique.</span></div></li>
+            <li><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-photo"/></svg></span><div><strong>Photos et vidéos du foyer</strong><span>Tes souvenirs de famille, à côté de tes films.</span></div></li>
+            <li><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></span><div><strong>Demandes de films et séries</strong><span>Chacun peut demander un titre; tu vois tout au même endroit.</span></div></li>
+          </ul>
+        </div>
+
+        <figure class="split-visual console" data-reveal>
+          <figcaption class="console-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><img src="../favicon-64.png" width="20" height="20" alt=""><strong>Régie</strong><small>Aperçu interactif</small></figcaption>
+          <div class="console-body">
+            <div class="console-nav" role="group" aria-label="Sections de Régie (aperçu)">
+              <button type="button" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-server"/></svg>Vue d’ensemble</button>
+              <button type="button" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Bibliothèques</button>
+              <button type="button" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Comptes</button>
+              <button type="button" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg>Performances</button>
+            </div>
+            <div class="console-panel" aria-live="polite">
+              <p class="console-title">Vue d’ensemble</p>
+              <div class="console-rows">
+                <div class="c-row"><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg></span><div><strong>Indexation</strong><small>Suivre les dossiers analysés</small></div></div>
+                <div class="c-row"><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span><div><strong>Lectures en direct</strong><small>Voir qui regarde ou écoute</small></div></div>
+                <div class="c-row"><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg></span><div><strong>Stockage</strong><small>Consulter l’espace des volumes</small></div></div>
+              </div>
+              <div class="spark" aria-hidden="true"><svg viewBox="0 0 300 70" preserveAspectRatio="none"><defs><linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8B84B" stop-opacity=".35"/><stop offset="1" stop-color="#E8B84B" stop-opacity="0"/></linearGradient></defs><path d="M0 52 C25 48 35 30 60 34 S100 58 125 46 165 14 190 22 230 44 255 30 285 18 300 20 V70 H0Z" fill="url(#spark-fill)"/><path d="M0 52 C25 48 35 30 60 34 S100 58 125 46 165 14 190 22 230 44 255 30 285 18 300 20" fill="none" stroke="#E8B84B" stroke-width="2"/></svg></div>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ═════════ Installation ═════════ -->
+    <section class="section section-steps" id="installation" aria-labelledby="setup-title">
+      <div class="wrap">
+        <header class="head head-center" data-reveal>
+          <p class="eyebrow">Installation</p>
+          <h2 id="setup-title">Prêt en trois étapes.</h2>
+          <p>Commence sur le PC qui héberge tes médias, puis connecte tes appareils sur le réseau de la maison.</p>
+        </header>
+        <ol class="steps" data-reveal>
+          <li><span class="step-n">1</span><h3>Installe Régie</h3><p>Sur le PC Windows qui héberge tes fichiers, lance la version autonome de CinéVault Serveur. Python et FFmpeg sont inclus.</p></li>
+          <li><span class="step-n">2</span><h3>Configure ton foyer</h3><p>Crée le premier compte administrateur, choisis tes dossiers et lance leur indexation.</p></li>
+          <li><span class="step-n">3</span><h3>Connecte tes écrans</h3><p>Entre l’adresse du serveur dans l’application, ou ouvre-la simplement dans ton navigateur.</p></li>
+        </ol>
+        <div class="steps-cta" data-reveal>
+          <a class="btn btn-gold btn-lg" href="guide.html#installation">Suivre le guide d’installation<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-glass btn-lg" href="applications.html"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Les applications</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ Questions ═════════ -->
+    <section class="section" id="questions" aria-labelledby="faq-title">
+      <div class="wrap faq-layout">
+        <header class="head" data-reveal>
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-title">Tu te demandes…</h2>
+          <p>Le guide couvre l’installation pas à pas et les problèmes courants.</p>
+          <a class="more" href="guide.html#depannage">Consulter le dépannage<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </header>
+        <div class="faq" data-reveal>
+          <details><summary>CinéVault fournit-il les films et la musique?</summary><p>Non. CinéVault organise et lit les médias que tu ajoutes depuis tes propres dossiers.</p></details>
+          <details><summary>Le PC serveur doit-il rester allumé?</summary><p>Oui&nbsp;: il doit rester allumé, connecté au réseau et exécuter le serveur pendant que les autres appareils l’utilisent.</p></details>
+          <details><summary>Faut-il installer Python sur tous les appareils?</summary><p>Non. La version autonome du serveur inclut Python et FFmpeg. Sur les autres appareils, utilise l’application CinéVault ou le navigateur.</p></details>
+          <details><summary>Est-ce que chaque personne garde sa progression?</summary><p>Oui. Crée un compte par personne dans Régie pour que chacun retrouve sa progression, son historique et ses favoris.</p></details>
+          <details><summary>Je peux regarder sans réseau?</summary><p>Oui&nbsp;: télécharge d’abord le film ou l’épisode dans l’application Android ou Windows. Ta progression se synchronise quand tu retrouves ton serveur.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ Appel final ═════════ -->
+    <section class="finale" aria-labelledby="finale-title">
+      <div class="finale-bg" aria-hidden="true"></div>
+      <div class="wrap finale-inner" data-reveal>
+        <img class="finale-mark" src="../cinevault-mark.png" width="360" height="360" alt="" loading="lazy" decoding="async">
+        <h2 id="finale-title">La salle est prête. <span class="gold-text">Les lumières s’éteignent.</span></h2>
+        <p>Ouvre ton lecteur et retrouve tout ce que tu aimes, au même endroit.</p>
+        <div class="cta-row cta-center">
+          <a class="btn btn-gold btn-lg" href="/#/"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Ouvrir le lecteur</a>
+          <a class="btn btn-glass btn-lg" href="guide.html#installation"><svg class="i" aria-hidden="true"><use href="#i-server"/></svg>Installer le serveur</a>
+        </div>
+        <p class="finale-community">Une question, une idée? <a href="https://lenavireclem.com" target="_blank" rel="noopener">Rejoins la communauté sur <span translate="no">lenavireclem.com</span></a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" aria-label="CinéVault, accueil"><img src="../favicon-64.png" width="34" height="34" alt="" loading="lazy"><span class="brand-word"><span class="brand-cine">Ciné</span><span class="brand-vault">Vault</span></span></a>
+        <p>Ta médiathèque personnelle, sur ton propre serveur.</p>
+      </div>
+      <nav aria-label="Découvrir"><h2>Découvrir</h2><a href="#fonctionnalites">Fonctionnalités</a><a href="#tv">TV en direct</a><a href="#musique">Musique</a><a href="#appareils">Appareils</a></nav>
+      <nav aria-label="Aide"><h2>Aide</h2><a href="guide.html">Guide</a><a href="guide.html#depannage">Dépannage</a><a href="applications.html">Applications</a><a href="guide.html#faq">Questions fréquentes</a><a href="https://lenavireclem.com" target="_blank" rel="noopener">Communauté</a><a href="conditions.html">Conditions et confidentialité</a></nav>
+      <nav aria-label="Compte"><h2>Compte</h2><a href="/#/">Ouvrir le lecteur</a><a href="/#/profil">Mon compte</a></nav>
+    </div>
+    <div class="wrap foot-legal">
+      <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer"><img src="tmdb.svg" width="57" height="41" alt="TMDB" loading="lazy"></a>
+      <p>Visuels et données cinéma fournis par TMDB. <span lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</span></p>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#contenu" aria-label="Retour en haut" data-to-top><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+
+  <dialog class="sheet" aria-labelledby="sheet-title" data-sheet>
+    <button type="button" class="round sheet-close" aria-label="Fermer la fiche" autofocus><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="sheet-media"><img alt="" width="1280" height="720"><div class="sheet-trailer" hidden></div></div>
+    <div class="sheet-body">
+      <p class="sheet-meta"></p>
+      <h2 id="sheet-title"></h2>
+      <p class="sheet-story"></p>
+      <p class="sheet-credit"></p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="/#/" data-sheet-find><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Chercher dans le lecteur</a>
+        <button type="button" class="btn btn-glass" data-sheet-trailer aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Bande-annonce</span></button>
+      </div>
+      <p class="sheet-note">La bande-annonce est lue depuis YouTube, seulement quand tu la demandes.</p>
+    </div>
+  </dialog>
+</body>
+</html>

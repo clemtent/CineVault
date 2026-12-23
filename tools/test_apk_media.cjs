@@ -1,0 +1,68 @@
+'use strict';
+// Charge les vrais assets APK ; réponses en mémoire, aucun serveur ni lecture audio.
+const {app,BrowserWindow,ipcMain,nativeImage}=require('electron');
+const fs=require('fs'),path=require('path'),assert=require('assert/strict'),crypto=require('crypto');
+const root=path.resolve(__dirname,'..'),assets=path.join(root,'flutter_app/assets/media'),log=path.join(root,'logs/apk_web_media_20261019_qa.json');
+const report={ok:false,errors:[],captures:[],checks:[],requests:[],actions:[],serverImported:false,mediaPlayed:false};
+app.setPath('userData',path.join(root,'logs/apk-media-profile-'+Date.now()));app.disableHardwareAcceleration();
+let win;const watchdog=setTimeout(()=>finish(Error('Délai maximal dépassé')),90000);
+const pause=ms=>new Promise(r=>setTimeout(r,ms)),read=code=>win.webContents.executeJavaScript(code),call=(method,value)=>read('CvNativeMedia.'+method+'('+JSON.stringify(value)+');null');
+const medium='/api/music/edition-art/'+'a'.repeat(64);
+function edition(kind){return {status:'found',colors:['#151719'],finish:'solid',media_type:kind,physical_version:2,artwork_status:'found',artist:'ILLENIUM',album:'ILLENIUM',source_url:'https://www.discogs.com/release/123',artwork:{front:{url:medium},medium:{url:medium,layout:kind==='cd'?'full':'label'},liner:{url:medium}}};}
+const both={...edition('vinyl'),editions:{vinyl:edition('vinyl'),cd:edition('cd')}};
+const albums=Array.from({length:120},(_,i)=>({key:'album-'+i,album:i===0?'ILLENIUM':'Collection '+i,artist:'Artiste '+Math.floor(i/4),year:2023,cover_id:'track-'+i,tracks:12,physical:both}));
+const tracks=Array.from({length:12},(_,i)=>({id:'track-'+i,title:['Starfall','From the Ashes','Lifeline','Eyes Wide Shut'][i%4]+' '+i,artist:'ILLENIUM',album:'ILLENIUM',album_key:'album-0',duration:190+i,has_cover:1,has_lrc:1,track_no:i+1}));
+const playlist={id:7,name:'Nuits électriques',count:12,covers:['track-0','track-1','track-2'],items:tracks};
+const universe={id:'mcu',name:'Marvel Cinematic Universe',kind:'curated',order:'release',orders:['release','chronological'],poster_path:'/cover.jpg',backdrop_path:'/backdrop.jpg',counts:{total:8,in_library:6,watched:2},entries:Array.from({length:8},(_,i)=>({position:i+1,tmdb_id:100+i,media_type:i===2?'tv':'movie',title:['Avengers : Endgame','Iron Man','Loki — Saison 1','Black Widow'][i%4],year:2008+i,label:i<4?'Phase 1':'Phase 2',poster_path:'/poster-'+i+'.jpg',backdrop_path:'/backdrop-'+i+'.jpg',in_library:i<6,overview:'Une grande aventure de cinéma. '.repeat(12),watched:i<2}))};
+function dataFor(v){const u=new URL(v.path,'http://fixture.local'),p=u.pathname,q=u.searchParams;report.requests.push({method:v.method,path:v.path});
+ if(p==='/api/music/albums'){let rows=albums;if(q.get('artist'))rows=rows.filter(a=>a.artist===q.get('artist'));if(q.has('limit')){const offset=+q.get('offset')||0,limit=+q.get('limit')||60;return {albums:rows.slice(offset,offset+limit),total:rows.length,next_offset:offset+limit,has_more:offset+limit<rows.length,formats:{all:120,vinyl:120,cd:120}};}return rows;}
+ if(p==='/api/music/album')return tracks;if(p==='/api/music/playlists')return [playlist];if(p==='/api/music/playlist/7')return playlist;
+ if(p==='/api/music/entities')return Object.fromEntries((v.body?.ids||[]).map(id=>[id,{artists:['ILLENIUM'],album:'ILLENIUM',album_key:'album-0'}]));
+ if(p==='/api/music/catalog')return {tracks,facets:{genres:['Électronique']},total:12};
+ if(p==='/api/music/home')return {recent:tracks,most_played:tracks,favorites:tracks,forgotten:[],recently_added:albums.slice(0,6),discover:albums.slice(6,12),playlists:[playlist],mixes:[{kind:'daily',value:'',title:'Mix du jour',covers:['track-0']}],daily_mixes:[{kind:'daily1',title:'Daily Mix 1',covers:['track-0']}],genre_mixes:[],decade_mixes:[],artists:[{name:'ILLENIUM',cover_id:'track-0',tracks:12}]};
+ if(p==='/api/music/vinyl-appearance')return {items:Object.fromEntries((q.get('ids')||'').split(',').filter(Boolean).map(id=>[id,both])),albums:Object.fromEntries((q.get('keys')||'').split(',').filter(Boolean).map(id=>[id,both]))};
+ if(p==='/api/music/editions-status')return {total:120,done:120,running:false};
+ if(p==='/api/music/charts')return {charts:[]};if(p==='/api/music/top50')return {entries:[]};
+ if(p==='/api/music/artist-profile')return {name:'ILLENIUM',image:'http://fixture.local/artist.jpg',hero_image:'http://fixture.local/artist.jpg',bio:'Compositeur et producteur.'};
+ if(p==='/api/music/artist-top'||p==='/api/music/artist-tracks')return tracks;if(p==='/api/music/artist-similar')return [];
+ if(p==='/api/music/search')return {tracks,albums:[],artists:[]};if(p==='/api/music/mix'||p==='/api/music/liked')return tracks;
+ if(p==='/api/universes/mcu')return universe;if(p==='/api/tmdb/detail')return {overview:'Résumé du film',runtime:132,director:'Réalisateur',cast:[],genres:['Aventure']};
+ if(p==='/api/logos')return {movie:{},tv:{}};
+ throw Error('Route de test non prévue : '+v.method+' '+v.path);
+}
+ipcMain.on('cv-apk-media',async(_,raw)=>{let value;try{value=JSON.parse(raw);if(value.action==='request'||value.action==='dialog'){let result=value.action==='dialog'?null:dataFor(value);await call('resolve',{request:value.request,ok:true,value:result});}else report.actions.push(value);}catch(e){report.errors.push(String(e));if(value?.request)await call('resolve',{request:value.request,ok:false,error:String(e)}).catch(()=>{});}});
+async function until(code,label){for(let i=0;i<120;i++){if(await read(code))return;await pause(40);}throw Error(label+' : '+await read('document.body.innerText.slice(0,500)'));}
+async function shot(name){await pause(700);const file=path.join(root,'logs/apk_web_'+name+'_20261019.png');fs.writeFileSync(file,(await win.webContents.capturePage(undefined,{stayHidden:true,stayAwake:true})).toPNG());report.captures.push(file);}
+async function configure(kind,data){await call('configure',{kind,data,base:'http://fixture.local',token:'fixture',bottomInset:30,reduced:false,textScale:1});}
+async function finish(error){clearTimeout(watchdog);if(error){report.error=error.stack||String(error);try{report.failure=await read('({state:window.CvNativeMedia?.getState(),text:document.body.innerText.slice(0,1200),errors:window.qaErrors})');}catch(_){}}fs.writeFileSync(log,JSON.stringify(report,null,2));win?.destroy();app.exit(report.ok?0:1);}
+app.whenReady().then(async()=>{try{
+ const manifest=JSON.parse(fs.readFileSync(path.join(assets,'sources.json'),'utf8'));for(const [name,sha]of Object.entries(manifest.files)){assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(assets,name))).digest('hex'),sha);assert.equal(Buffer.compare(fs.readFileSync(path.join(assets,name)),fs.readFileSync(path.join(root,'static_next',name))),0);}
+ win=new BrowserWindow({show:false,width:1280,height:850,webPreferences:{preload:path.join(__dirname,'apk_media_preload.cjs'),offscreen:true,sandbox:true,nodeIntegration:false,contextIsolation:true,backgroundThrottling:false}});win.webContents.setAudioMuted(true);
+ const picture=nativeImage.createFromPath(path.join(root,'cache/music_covers/d61a783045380ead.img')).resize({width:500}).toPNG();
+ for(const scheme of ['http','https'])await win.webContents.session.protocol.handle(scheme,()=>new Response(picture,{headers:{'Content-Type':'image/png'}}));
+ win.webContents.on('console-message',(_,level,message)=>{if(level>=3&&!message.includes('Content Security Policy'))report.errors.push(message);});
+ await win.loadFile(path.join(assets,'index.html'));win.webContents.startPainting();await until('!!window.CvNativeMedia','Adaptateur chargé');
+ await read(`window.qaErrors=[];addEventListener('error',e=>qaErrors.push(e.message));addEventListener('unhandledrejection',e=>qaErrors.push(String(e.reason)));null`);
+ win.webContents.debugger.attach('1.3');await win.webContents.debugger.sendCommand('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+ await configure('music',{page:'albums'});await until('document.querySelectorAll(".malbum").length>=60','Albums paginés');await shot('albums');assert(await read('!!document.querySelector(".mlc-format-tabs")'));assert(await read('document.querySelectorAll(".cv-music-gallery-bg img").length>0&&!document.querySelector(".cv-music-gallery-bg").hidden'));await read('window.sameAlbum=document.querySelector(".malbum");null');await configure('music',{page:'albums'});assert(await read('sameAlbum===document.querySelector(".malbum")'));
+ await read(`document.querySelector('.malbum').click();null`);await until('!!document.querySelector(".music-album-panorama .mtrack")','Panorama album');await until('!!document.querySelector(".cv-edition-format-switch")','Deux éditions disponibles');await shot('album');
+ await read(`document.querySelector('.malbum-head-play').click();null`);await until('true','');assert(report.actions.some(v=>v.action==='play'&&v.tracks.length===12));
+ await call('back',null);await until('document.querySelectorAll(".malbum").length>=60','Retour albums');
+ await configure('music',{page:'artists'});await until('document.querySelectorAll(".mlc-crate").length===24','Bacs artistes paginés');await read(`document.querySelector('.mlc-crate-trigger').click();null`);await until('!!document.querySelector(".mlc-tray .mlc-browser-album")','Bac ouvert');assert(await read('document.querySelectorAll(".mlc-browser-album").length<=7'));await shot('artists');
+ await configure('music',{page:'playlists'});await until('!!document.querySelector(".plhome")','Playlists cinéma');await read(`document.querySelector('.plhome .music-collection-open').click();null`);await until('!!document.querySelector(".pl-page .plrow")','Playlist ouverte');await shot('playlist');
+ await read(`document.querySelector('.native-track-more').click();null`);assert(report.actions.some(v=>v.action==='trackMenu'));
+ await configure('music',{page:'playlists',playlistKind:'video',route:'video-playlists'});await until('!!document.querySelector(".plhome")','Playlists de clips');await read(`document.querySelector('.plhome .music-collection-play').click();null`);await pause(80);assert(report.actions.some(v=>v.action==='play'&&v.tracks.length===12&&v.tracks.every(t=>t.kind==='clip')));
+ await configure('music',{page:'home'});await until('!!document.querySelector(".mhome-banner:not(.mhome-banner--skel)")','Accueil musical');await shot('home');
+ await configure('sagas',{universes:[universe]});await until('document.querySelectorAll(".uv-coffret__sleeve-art").length>0','Coffret rempli');await shot('sagas');
+ await configure('dossier',{universe});await until('document.querySelectorAll(".uv-dvd__case").length===8','Dossier DVD');await shot('dossier');await read(`document.querySelectorAll('[data-dossier-pos]')[1].click();document.querySelector('[data-dossier-play]').click();null`);assert(report.actions.some(v=>v.action==='playEntry'&&v.position===2));
+ for(const size of [[360,800],[844,390],[960,540]]){win.setContentSize(...size);await pause(120);await shot('dossier_'+size.join('x'));assert(await read('document.documentElement.scrollWidth<=innerWidth+1'));}
+ win.setContentSize(360,800);for(const page of ['albums','artists','playlists','home']){await configure('music',{page});await until(page==='artists'?'!!document.querySelector(".mlc-crate")':page==='albums'?'!!document.querySelector(".malbum")':page==='playlists'?'!!document.querySelector(".plhome")':'!!document.querySelector(".mhome-banner:not(.mhome-banner--skel)")','Musique mobile '+page);await shot(page+'_360x800');assert(await read('document.documentElement.scrollWidth<=innerWidth+1'));}
+ win.setContentSize(960,540);
+ await configure('disc',{track:{...tracks[0],physical:both}});await until('!!document.querySelector(".cv-edition-medium")','Disque imprimé');await shot('disc');
+ await read(`document.querySelector('[data-cv-format-choice="cd"]').click();null`);await until('!!document.querySelector(".cv-cd-toggle:not([hidden])")','CD tactile');await read(`document.querySelector('.cv-cd-toggle').click();null`);await shot('disc_cd_open');assert(await read('!!document.querySelector(".cv-cd-lid-inside .cv-cd-booklet")'));
+ for(const size of [[360,340],[844,300],[960,540],[400,150]]){win.setContentSize(...size);await pause(1000);const bounds=await read('(()=>{const lid=document.querySelector(".cv-cd-lid"),b=lid.getBoundingClientRect(),shell=lid.closest(".mlc-browser-album"),style=getComputedStyle(shell);return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,w:innerWidth,h:innerHeight,caseWidth:style.width,caseLeft:style.left,caseTop:style.top,open:shell.dataset.cvCaseOpen,perspective:style.perspective};})()');assert(bounds.left>=0&&bounds.right<=bounds.w+1&&bounds.top>=0&&bounds.bottom<=bounds.h+1,JSON.stringify(bounds));await shot('disc_cd_'+size.join('x'));}
+ await call('player',{track:tracks[0],playing:true});assert.equal(await read('document.body.dataset.playing'),'true');await call('visible',false);assert.equal(await read('document.body.dataset.visible'),'false');
+ assert.equal((await read('CvNativeMedia.getState()')).audioElements,0);assert.deepEqual(await read('qaErrors'),[]);assert.deepEqual(report.errors,[]);
+ report.checks.push('Sources web identiques et cartes catalogue extraites sans changement','Albums, deux supports, bacs paginés, ouverture, playlist et retour dans la même vue','Lecture et menus transmis au natif sans créer de lecteur web','Coffrets de saga, DVD et bannière dynamique ; détails/lecture liés au titre sélectionné','Téléphone, paysage et tablette sans débordement ; pause des animations hors écran');report.ok=true;
+ await call('destroy',null);await finish();
+ }catch(error){await finish(error);}});

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Fusionné automatiquement par `cargo tauri build` dans CineVault Lite.app (macOS).
+     - La page est servie en http://127.0.0.1 par le relais Rust : ATS doit l'autoriser.
+     - Le relais joint le serveur de la maison (192.168.x) : macOS 15+ demande la
+       permission « Réseau local » ; la phrase ci-dessous est affichée à l'utilisateur. -->
+<plist version="1.0">
+<dict>
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <true/>
+    <key>NSAllowsLocalNetworking</key>
+    <true/>
+  </dict>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>CinéVault Lite se connecte au serveur CinéVault de la maison pour lire tes films, séries et musiques.</string>
+</dict>
+</plist>

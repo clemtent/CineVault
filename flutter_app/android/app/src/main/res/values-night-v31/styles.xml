@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ : le système affiche SON splash (fond + icône). Sans ces attributs il
+         prenait un fond blanc en thème clair. Même rendu que launch_background.xml. -->
+    <!-- (Défini aussi dans values-night-v31 : le qualificatif « night » passe AVANT le
+         niveau d'API, sinon values-night masquerait ce fichier en thème sombre.) -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowSplashScreenBackground">@color/cv_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/cv_bg</item>
+    </style>
+</resources>

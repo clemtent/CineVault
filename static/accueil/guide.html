@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guide d’installation · CinéVault</title>
+  <meta name="description" content="Installe le serveur CinéVault, configure Régie et connecte ton navigateur, ton PC Windows ou ton appareil Android.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0A0A09">
+  <link rel="icon" href="../favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vitrine.css?v=20261214v11">
+  <script>(function(d){var l,q;try{q=new URLSearchParams(location.search).get('lang');if(q==='fr'||q==='en')localStorage.setItem('cv-lang',q);l=q||localStorage.getItem('cv-lang')}catch(e){}if(l!=='fr'&&l!=='en'){var n=(navigator.languages&&navigator.languages[0])||navigator.language||'fr';l=/^fr\b/i.test(n)?'fr':'en'}d.classList.add('js');d.setAttribute('data-lang',l);if(l==='en'){d.lang='en';d.classList.add('i18n-wait');setTimeout(function(){d.classList.remove('i18n-wait')},3000)}})(document.documentElement);</script>
+  <script src="i18n.js?v=20261214v5" defer></script>
+  <script src="vitrine.js?v=20261214v8" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.9v14.2a.9.9 0 0 0 1.37.77l11.3-7.1a.9.9 0 0 0 0-1.54L8.37 4.13A.9.9 0 0 0 7 4.9z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-account" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+      <symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M8 4v16M16 4v16M3.5 9H8M3.5 15H8M16 9h4.5M16 15h4.5"/></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.6l11-2.1V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+      <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="12.5" rx="2.5"/><path d="M8 21h8M12 17.5V21"/></symbol>
+      <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.4 5.4a9.3 9.3 0 0 0 0 13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2"/></symbol>
+      <symbol id="i-radio" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="m7 8 10-4.5"/><circle cx="15.5" cy="14" r="2.5"/><path d="M6.5 12.5h4M6.5 15.5h4"/></symbol>
+      <symbol id="i-clips" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/></symbol>
+      <symbol id="i-plane" viewBox="0 0 24 24"><path d="M12 2.8c.8 0 1.4.7 1.4 1.5V9.2l6.8 4v2l-6.8-2.1v4.5l2.1 1.6v1.9L12 20.2l-3.5.9v-1.9l2.1-1.6v-4.5l-6.8 2.1v-2l6.8-4V4.3c0-.8.6-1.5 1.4-1.5z"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 20a6 6 0 0 1 12 0M15.5 5.4a3.3 3.3 0 0 1 0 6.3M17.6 14.3A6 6 0 0 1 21 20"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01M12 7.5h5M12 16.5h5"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2.2"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
+      <symbol id="i-windows" viewBox="0 0 24 24"><path d="M4 5.8 10.6 4.9v6.5H4zM12.6 4.6 20 3.6v7.8h-7.4zM4 13.2h6.6v6.5L4 18.8zM12.6 13.2H20V21l-7.4-1z"/></symbol>
+      <symbol id="i-android" viewBox="0 0 24 24"><path d="M5.5 16.5v-3a6.5 6.5 0 0 1 13 0v3zM7.6 8.6 5.8 6M16.4 8.6 18.2 6M9.5 12.8h.01M14.5 12.8h.01"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M11 18.5h2"/></symbol>
+      <symbol id="i-devices" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="14" height="10" rx="1.8"/><path d="M6 18.5h6M9.5 14.5v4"/><rect x="15.5" y="9" width="6" height="11" rx="1.6"/></symbol>
+      <symbol id="i-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-rewind" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2"/><path d="M3.5 4.5v4.3h4.3M12 8v4.4l2.8 1.8"/></symbol>
+      <symbol id="i-guide" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M3 14.8h18M9 4v16"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+      <symbol id="i-cast" viewBox="0 0 24 24"><path d="M3 8V6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4M3 20h.01"/></symbol>
+      <symbol id="i-widgets" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></symbol>
+      <symbol id="i-remote" viewBox="0 0 24 24"><rect x="7.5" y="2.5" width="9" height="19" rx="4.5"/><circle cx="12" cy="8" r="2"/><path d="M10.5 13.5h.01M13.5 13.5h.01M10.5 16.5h.01M13.5 16.5h.01"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18.5h2M18.5 14h1.5"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5 13.8 9a2 2 0 0 0 1.2 1.2l5.5 1.8-5.5 1.8a2 2 0 0 0-1.2 1.2L12 20.5 10.2 15A2 2 0 0 0 9 13.8L3.5 12 9 10.2A2 2 0 0 0 10.2 9z"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 20v-6M5 10V4M12 20v-8M12 8V4M19 20v-4M19 12V4M3 14h4M10 8h4M17 16h4"/></symbol>
+      <symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M4 6h16M4 11h11M4 16h7"/><circle cx="17.5" cy="17" r="2.5"/><path d="M20 17V9.5"/></symbol>
+      <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 15.5-5-5-9 9"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-subtitles" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 12.5h4M13 12.5h4M7 15.5h7"/></symbol>
+      <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4" height="6.5" rx="1.6"/></symbol>
+      <symbol id="i-skip-back" viewBox="0 0 24 24"><path d="M18 5.5v13L8.5 12zM6 5.5v13"/></symbol>
+      <symbol id="i-skip-next" viewBox="0 0 24 24"><path d="M6 5.5v13l9.5-6.5zM18 5.5v13"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.2a1.7 1.7 0 0 0-1.7-1.7H6.2a1.7 1.7 0 0 0-1.7 1.7v7.6a1.7 1.7 0 0 0 1.7 1.7h2.3"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 15.9a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7M12 17.2h.01"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 17h.01"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#contenu">Passer au contenu</a>
+
+  <header class="top" data-top>
+    <div class="wrap top-inner">
+      <a class="brand" href="index.html" aria-label="CinéVault, accueil">
+        <img src="../favicon-64.png" width="34" height="34" alt="">
+        <span class="brand-word"><span class="brand-cine">Ciné</span><span class="brand-vault">Vault</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="index.html#fonctionnalites">Fonctionnalités</a>
+        <a href="index.html#tv">TV en direct</a>
+        <a href="index.html#musique">Musique</a>
+        <a href="applications.html">Applications</a>
+        <a href="guide.html" aria-current="page">Guide</a>
+        <div class="nav-extra">
+          <a class="btn btn-glass" href="/#/profil"><svg class="i" aria-hidden="true"><use href="#i-account"/></svg>Mon compte</a>
+        </div>
+      </nav>
+      <div class="top-actions">
+        <div class="lang" role="group" aria-label="Langue">
+          <button type="button" data-lang="fr" lang="fr" title="Français" aria-pressed="true">FR</button>
+          <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-ghost btn-sm account" href="/#/profil" aria-label="Mon compte"><svg class="i" aria-hidden="true"><use href="#i-account"/></svg><span>Mon compte</span></a>
+        <a class="btn btn-gold btn-sm" href="/#/" aria-label="Ouvrir le lecteur"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Ouvrir le lecteur</span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu" data-menu>
+          <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <section class="page-hero" aria-labelledby="titre-guide">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="wrap page-hero-inner">
+        <div class="page-hero-copy">
+          <nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><svg class="i" aria-hidden="true"><use href="#i-next"/></svg><span aria-current="page">Guide d’installation</span></nav>
+          <h1 id="titre-guide">Installer <span class="gold-text">CinéVault.</span></h1>
+          <p class="lede">Tu héberges le serveur? Commence sur le PC Windows qui a accès à tes disques. Tu rejoins un foyer existant? Passe directement à la connexion de ton appareil.</p>
+          <div class="cta-row">
+            <a class="btn btn-gold btn-lg" href="#prerequis"><svg class="i" aria-hidden="true"><use href="#i-server"/></svg>Préparer le serveur</a>
+            <a class="btn btn-glass btn-lg" href="#appareils"><svg class="i" aria-hidden="true"><use href="#i-devices"/></svg>Connecter mon appareil</a>
+          </div>
+        </div>
+        <div class="page-hero-visual glass-card">
+          <p>Ce qu’il te faut</p>
+          <ul class="need">
+            <li><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg></span><div><strong>Un PC Windows</strong><small>Allumé quand tu veux regarder</small></div></li>
+            <li><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg></span><div><strong>Tes dossiers de médias</strong><small>Sur un disque ou un partage réseau</small></div></li>
+            <li><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-wifi"/></svg></span><div><strong>Le réseau de la maison</strong><small>Pour relier tes appareils au serveur</small></div></li>
+          </ul>
+          <a class="more" href="applications.html">Voir les applications<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap guide">
+      <aside class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">Sur cette page</h2>
+        <nav aria-labelledby="toc-title">
+          <a href="#prerequis"><b>01</b>Prérequis</a>
+          <a href="#installation"><b>02</b>Installer le serveur</a>
+          <a href="#appareils"><b>03</b>Connecter un appareil</a>
+          <a href="#depannage"><b>04</b>Dépannage</a>
+          <a href="#faq"><b>05</b>Questions fréquentes</a>
+        </nav>
+        <div class="toc-cta card">
+          <p>Ton serveur est déjà en ligne?</p>
+          <a class="btn btn-gold btn-sm" href="/#/"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Ouvrir le lecteur</a>
+        </div>
+      </aside>
+
+      <div class="g-body">
+        <section id="prerequis" class="g-section" aria-labelledby="titre-prerequis">
+          <div class="g-head"><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></span><div><small>01</small><h2 id="titre-prerequis">Préparer le PC serveur</h2></div></div>
+          <ul class="prereq">
+            <li class="card" data-reveal><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg></span><strong>Le PC serveur</strong><p>Un PC Windows qui peut rester allumé lorsque tu souhaites utiliser CinéVault, avec accès aux disques ou aux partages qui contiennent tes médias.</p></li>
+            <li class="card" data-reveal><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-server"/></svg></span><strong>CinéVault Serveur</strong><p>La version autonome inclut Régie, le serveur, Python et les outils vidéo FFmpeg et ffprobe. Le lecteur s’installe séparément sur les appareils de ton choix.</p></li>
+            <li class="card" data-reveal><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-wifi"/></svg></span><strong>Le réseau de la maison</strong><p>Connecte d’abord le serveur et tes appareils au même réseau local. Essaie le lecteur Web avant d’installer des applications clientes.</p></li>
+          </ul>
+        </section>
+
+        <section id="installation" class="g-section" aria-labelledby="titre-installation">
+          <div class="g-head"><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-server"/></svg></span><div><small>02</small><h2 id="titre-installation">Installer le serveur Windows</h2></div></div>
+          <ol class="g-steps">
+            <li data-reveal><div>
+              <h3>Ouvrir la version autonome</h3>
+              <p data-i18n="g-inst-1">Lance l’installateur CinéVault Serveur. Avec la version portable, extrais toute l’archive dans le dossier de ton choix, puis ouvre <code>CineVault-Serveur.exe</code>. Garde les dossiers <code>server</code>, <code>runtime</code> et <code>data</code> à côté de l’application.</p>
+            </div></li>
+            <li data-reveal><div>
+              <h3>Configurer ton foyer</h3>
+              <p>Dans l’assistant de Régie, crée le premier administrateur, indique tes dossiers de films, de séries et de musique et choisis la fréquence des analyses. Vérifie que le serveur est en ligne.</p>
+            </div></li>
+            <li data-reveal><div>
+              <h3>Partager tes bibliothèques</h3>
+              <p data-i18n="g-inst-3">Dans <strong>Bibliothèques › Ajouter une bibliothèque</strong>, choisis le type, donne un nom à la collection et ajoute son dossier. Tu peux par exemple séparer les vidéos de famille de tes films. Dans <strong>Comptes</strong>, accorde l’accès aux membres de ton choix.</p>
+            </div></li>
+          </ol>
+
+          <details class="manual" data-reveal>
+            <summary><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></span>Installation manuelle depuis le code source</summary>
+            <div class="manual-body">
+              <p data-i18n="g-man-intro">Cette méthode utilise le dossier contenant <code>server.py</code> et <code>requirements.txt</code>, la console portable, <a href="https://www.python.org/downloads/windows/">Python 3.12 pour Windows</a> et <a href="https://ffmpeg.org/download.html">FFmpeg avec ffprobe</a>.</p>
+              <ol class="g-steps">
+                <li><div>
+                  <h3>Préparer l’environnement Python</h3>
+                  <p data-i18n="g-man-1a">Ouvre PowerShell dans le dossier qui contient <code>server.py</code>. Ces commandes créent un environnement dans <code>.venv</code> et y installent les dépendances du serveur.</p>
+                  <div class="code">
+                    <div class="code-bar"><span>PowerShell</span><button type="button" class="btn btn-glass copy-btn" data-copy-code="powershell-setup" hidden><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copier</span></button></div>
+                    <pre><code id="powershell-setup">py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt</code></pre>
+                  </div>
+                  <p data-i18n="g-man-1b">Si le lanceur <code>py</code> ne trouve pas Python, vérifie que <code>python --version</code> indique 3.12, puis utilise <code>python -m venv .venv</code> pour la première commande.</p>
+                  <p><a href="https://docs.python.org/3.12/library/venv.html">Documentation des environnements Python</a></p>
+                </div></li>
+                <li><div>
+                  <h3>Lancer Régie</h3>
+                  <p data-i18n="g-man-2a">Extrais l’archive de Régie au complet, puis lance <code>CineVault-Serveur.exe</code>. Ouvre <strong>Paramètres › Réseau et lecteurs › Connexion et lancement</strong>. Indique le dossier qui contient <code>server.py</code> et le chemin complet vers le nouveau <code>.venv\Scripts\python.exe</code>. Le port par défaut est <code>5174</code>.</p>
+                  <p data-i18n="g-man-2b">Ajoute le dossier contenant <code>ffmpeg.exe</code> et <code>ffprobe.exe</code> au <code>PATH</code> de Windows ou renseigne le chemin de FFmpeg dans <strong>Paramètres › Transcodage</strong>. Vérifie ensuite que Régie indique que le serveur est en ligne.</p>
+                </div></li>
+                <li><div>
+                  <h3>Créer le premier administrateur</h3>
+                  <p data-i18n="g-man-3">Avec une nouvelle base de comptes, Régie ouvre le formulaire dans <strong>Comptes</strong>. Crée ton compte administrateur depuis le PC serveur, puis utilise les mêmes identifiants dans le lecteur. Si tu réutilises une installation, ouvre une session avec ton compte existant.</p>
+                </div></li>
+                <li><div>
+                  <h3>Ajouter une bibliothèque</h3>
+                  <p data-i18n="g-man-4a">Dans <strong>Bibliothèques</strong>, choisis le type de média et ajoute le dossier correspondant. Par exemple, associe le dossier de films à <strong>Films</strong> et le dossier des saisons à <strong>Séries</strong>. Lance l’indexation et vérifie les premières fiches dans le lecteur.</p>
+                  <p data-i18n="g-man-4b">Tu peux renommer et afficher les bibliothèques de ton choix. Dans <strong>Comptes</strong>, attribue à chaque membre les bibliothèques qu’il peut consulter.</p>
+                </div></li>
+              </ol>
+            </div>
+          </details>
+        </section>
+
+        <section id="appareils" class="g-section" aria-labelledby="titre-appareils">
+          <div class="g-head"><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-devices"/></svg></span><div><small>03</small><h2 id="titre-appareils">Connecter tes appareils</h2></div></div>
+          <p class="g-intro" data-i18n="g-dev-intro">Sur le PC serveur, ouvre <strong>Paramètres › Réseau et lecteurs</strong> dans Régie et relève l’adresse IPv4 annoncée. Sur chaque appareil, utilise cette adresse avec le port affiché, puis ouvre une session avec ton compte CinéVault.</p>
+          <div class="addr" data-reveal>
+            <strong>Exemple d’adresse locale</strong> <code>http://192.168.1.10:5174</code>
+            <p data-i18n="g-dev-addr">Remplace l’exemple par les valeurs de Régie. L’adresse <code>127.0.0.1</code> fonctionne uniquement sur le PC qui héberge le serveur.</p>
+          </div>
+          <div class="dev-grid">
+            <div class="card" data-reveal>
+              <h3><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span>Navigateur Web</h3>
+              <p data-i18n="g-dev-web">Entre l’adresse dans la barre d’adresse du navigateur. Si ce guide est ouvert sur ton serveur, tu peux aussi <a href="/#/">lancer le lecteur Web ici</a>.</p>
+            </div>
+            <div class="card" data-reveal>
+              <h3><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-windows"/></svg></span>Windows</h3>
+              <p data-i18n="g-dev-win">Ouvre l’installateur du lecteur CinéVault ou sa version portable. Saisis l’adresse dans l’écran de connexion au serveur. Pour les chaînes officielles intégrées, installe le runtime Evergreen si nécessaire. <a href="https://developer.microsoft.com/fr-fr/microsoft-edge/webview2/">Microsoft Edge WebView2</a></p>
+            </div>
+            <div class="card" data-reveal>
+              <h3><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span>Téléphone ou tablette Android</h3>
+              <p>Installe l’APK CinéVault sur ton appareil et renseigne l’adresse locale dans l’écran de configuration.</p>
+            </div>
+            <div class="card" data-reveal>
+              <h3><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-tv"/></svg></span>Android TV</h3>
+              <p>Installe l’APK CinéVault sur ta télé ou ton boîtier Android TV. Utilise la télécommande pour entrer l’adresse et sélectionner les champs de connexion.</p>
+            </div>
+          </div>
+          <p class="g-after"><a class="btn btn-glass" href="applications.html#lecteurs">Comparer les applications<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </section>
+
+        <section id="depannage" class="g-section" aria-labelledby="titre-depannage">
+          <div class="g-head"><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><div><small>04</small><h2 id="titre-depannage">Dépannage</h2></div></div>
+          <div class="trouble">
+            <div class="card" data-reveal><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-server"/></svg></span><h3>Régie indique que le serveur est hors ligne.</h3>
+              <p data-i18n="g-tr-1">Vérifie le dossier serveur, le chemin de l’exécutable Python et le port dans <strong>Connexion et lancement</strong>. Consulte les <strong>Journaux</strong> pour retrouver le message de démarrage.</p></div>
+            <div class="card" data-reveal><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-wifi"/></svg></span><h3>La page est inaccessible depuis un autre appareil.</h3>
+              <p>Vérifie l’adresse locale, le port, le réseau de l’appareil et que le PC serveur est réveillé. Un Wi-Fi invité peut isoler les appareils. Si nécessaire, vérifie que le pare-feu Windows autorise les connexions du serveur sur ton réseau privé.</p></div>
+            <div class="card" data-reveal><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg></span><h3>Un dossier apparaît vide.</h3>
+              <p data-i18n="g-tr-3">Dans <strong>Bibliothèques</strong>, vérifie l’accessibilité du dossier et lance l’indexation. Si ton administrateur voit les contenus, contrôle les accès du membre dans <strong>Comptes</strong>.</p></div>
+            <div class="card" data-reveal><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-film"/></svg></span><h3>Certains films refusent de démarrer.</h3>
+              <p data-i18n="g-tr-4">Vérifie que le fichier est accessible depuis le serveur, puis que FFmpeg est détecté dans <strong>Paramètres › Transcodage</strong>. Consulte <strong>Incidents</strong> ou <strong>Journaux</strong> pour distinguer un fichier inaccessible d’un échec de conversion.</p></div>
+          </div>
+        </section>
+
+        <section id="faq" class="g-section" aria-labelledby="titre-faq">
+          <div class="g-head"><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg></span><div><small>05</small><h2 id="titre-faq">Questions fréquentes</h2></div></div>
+          <div class="faq" data-reveal>
+            <details><summary>Dois-je installer Python sur chaque appareil?</summary><p>La version autonome inclut déjà Python. Sur les autres appareils, ouvre le lecteur Web ou installe l’application CinéVault adaptée à ton appareil.</p></details>
+            <details><summary>Dois-je copier mes films sur le PC serveur?</summary><p>Le serveur peut indexer les fichiers à leur emplacement actuel, sur un disque ou un partage réseau. Le compte Windows qui lance le serveur doit pouvoir lire les dossiers sélectionnés.</p></details>
+            <details><summary>Chaque personne peut-elle avoir sa propre progression?</summary><p data-i18n="g-faq-3">Oui. Dans <strong>Comptes</strong>, crée un membre par personne et choisis ses bibliothèques. Les favoris, l’historique et la progression sont associés au compte utilisé pour la lecture.</p></details>
+            <details><summary>Comment inviter quelqu’un à rejoindre le foyer?</summary><p data-i18n="g-faq-4">Dans <strong>Comptes › Invitations</strong>, crée un lien à usage unique. Tu peux le copier ou ouvrir un brouillon de courriel. L’invité suit le lien avec une adresse qui lui permet de joindre ton serveur.</p></details>
+            <details><summary>Puis-je accéder à mes médias en dehors de la maison?</summary><p>Pour l’accès à distance, le PC serveur doit rester allumé et le lecteur doit disposer d’une adresse configurée pour cet accès. Commence par valider la connexion sur le réseau de la maison. Utilise une adresse HTTPS pour un accès publié sur Internet.</p></details>
+            <details><summary>Où poser une question ou proposer une idée?</summary><p>Rejoins la communauté CinéVault pour l’entraide, les idées et les nouveautés : <a href="https://lenavireclem.com" target="_blank" rel="noopener" translate="no">lenavireclem.com</a>.</p></details>
+          </div>
+        </section>
+
+        <div class="cta-band" data-reveal>
+          <div><h2>Tout est prêt?</h2><p>Ouvre le lecteur et retrouve tes bibliothèques, tes favoris et ta progression.</p></div>
+          <div class="cta-row">
+            <a class="btn btn-gold btn-lg" href="/#/"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Ouvrir le lecteur</a>
+            <a class="btn btn-glass btn-lg" href="applications.html"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Les applications</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" aria-label="CinéVault, accueil"><img src="../favicon-64.png" width="34" height="34" alt="" loading="lazy"><span class="brand-word"><span class="brand-cine">Ciné</span><span class="brand-vault">Vault</span></span></a>
+        <p>Ta médiathèque personnelle, sur ton propre serveur.</p>
+      </div>
+      <nav aria-label="Découvrir"><h2>Découvrir</h2><a href="index.html#fonctionnalites">Fonctionnalités</a><a href="index.html#tv">TV en direct</a><a href="index.html#musique">Musique</a><a href="index.html#appareils">Appareils</a></nav>
+      <nav aria-label="Aide"><h2>Aide</h2><a href="guide.html">Guide</a><a href="guide.html#depannage">Dépannage</a><a href="applications.html">Applications</a><a href="guide.html#faq">Questions fréquentes</a><a href="https://lenavireclem.com" target="_blank" rel="noopener">Communauté</a><a href="conditions.html">Conditions et confidentialité</a></nav>
+      <nav aria-label="Compte"><h2>Compte</h2><a href="/#/">Ouvrir le lecteur</a><a href="/#/profil">Mon compte</a></nav>
+    </div>
+    <div class="wrap foot-legal">
+      <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer"><img src="tmdb.svg" width="57" height="41" alt="TMDB" loading="lazy"></a>
+      <p>Visuels et données cinéma fournis par TMDB. <span lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</span></p>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#contenu" aria-label="Retour en haut" data-to-top><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</body>
+</html>

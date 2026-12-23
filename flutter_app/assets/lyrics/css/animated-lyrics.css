@@ -1,0 +1,99 @@
+/* Shared, locally rendered lyrics. This file is embedded byte for byte by animated-lyrics.js for native PiP. */
+.cv-al-root{--cv-al-ink:var(--pip-text,var(--cv-text-1,currentColor));--cv-al-accent:var(--pip-accent,var(--cv-accent,currentColor));--cv-al-bg:var(--pip-bg,var(--cv-bg,Canvas));--cv-al-size:clamp(1.35rem,7.5cqw,4.4rem);--cv-al-small:clamp(.75rem,2.6vw,1rem);--cv-al-level:0;--cv-al-backing-size:.75em;--cv-al-aside-size:.78em;--cv-al-layer-back:-1;--cv-al-layer-text:1;--cv-al-layer-gap:2;--cv-al-layer-controls:3;--cv-al-spring:cubic-bezier(.2,.85,.2,1);position:relative;isolation:isolate;width:100%;height:100%;min-height:0;overflow:hidden;color:var(--cv-al-ink);container-type:size}
+.cv-al-root *{box-sizing:border-box}
+.cv-al-scroller{position:relative;z-index:var(--cv-al-layer-text);width:100%;height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;scroll-behavior:smooth;outline-offset:-4px;mask-image:linear-gradient(transparent,CanvasText 13%,CanvasText 83%,transparent);-webkit-mask-image:linear-gradient(transparent,CanvasText 13%,CanvasText 83%,transparent)}
+.cv-al-scroller::-webkit-scrollbar{display:none}
+.cv-al-lines{position:relative;min-height:100%;padding:42cqh 5% 48cqh;transition:opacity .4s ease}
+.cv-al-row{--cv-al-depth:3;display:block;position:relative;width:100%;margin:0;padding:clamp(11px,2.6cqw,22px) 0;border:0;border-radius:0;background:none;color:inherit;font-family:inherit;font-size:var(--cv-al-size);font-weight:700;letter-spacing:-.035em;line-height:1.24;text-align:left;text-wrap:pretty;overflow-wrap:anywhere;cursor:pointer;opacity:calc(.76 - var(--cv-al-depth) * .13);filter:blur(calc(var(--cv-al-depth) * .32px));transform:translate3d(0,calc(var(--cv-al-depth) * 1px),0) scale(.975);transform-origin:0 50%;transition:transform .75s var(--cv-al-spring),opacity .55s ease,filter .55s ease;transition-delay:calc(var(--cv-al-depth) * 14ms);-webkit-tap-highlight-color:transparent}
+.cv-al-row[data-active=true]{--cv-al-depth:0;opacity:1;filter:none;transform:translate3d(0,0,0) scale(1.025);text-shadow:0 0 calc(12px + var(--cv-al-level) * 18px) color-mix(in srgb,var(--cv-al-accent) 25%,transparent)}
+.cv-al-row[data-near=true]{will-change:transform,opacity}
+.cv-al-row:focus-visible{outline:2px solid var(--cv-al-accent);outline-offset:3px}
+.cv-al-row:hover{opacity:1;filter:none}
+.cv-al-copy{--cv-al-progress:0%;display:inline;white-space:pre-wrap}
+.cv-al-copy[data-word-sync=false][data-lyric-active=true]{background:linear-gradient(90deg,var(--cv-al-ink) var(--cv-al-progress),color-mix(in srgb,var(--cv-al-ink) 47%,transparent) var(--cv-al-progress));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cv-al-word{--cv-al-word-progress:0%;--cv-al-word-lift:0;--cv-al-word-scale:1;display:inline-block;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;transform-origin:50% 80%}
+.cv-al-copy[data-lyric-active=true] .cv-al-syllable{background:linear-gradient(90deg,var(--cv-al-ink) var(--cv-al-progress),color-mix(in srgb,var(--cv-al-ink) 51%,transparent) var(--cv-al-progress));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cv-al-row[data-active=true] .cv-al-word[data-singing=true]{text-shadow:0 0 calc(10px + var(--cv-al-level) * 16px) color-mix(in srgb,var(--cv-al-ink) 36%,transparent);transform:translateY(calc(var(--cv-al-word-lift) * -1.1px)) scale(var(--cv-al-word-scale))}
+.cv-al-root[data-follow=false] .cv-al-row{filter:none;opacity:.7}
+.cv-al-root[data-follow=false] .cv-al-row[data-active=true]{opacity:1}
+.cv-al-root[data-mode=plain] .cv-al-lines{padding-block:16px}
+.cv-al-root[data-mode=plain] .cv-al-row{cursor:text;filter:none;opacity:1;transform:none;font-size:calc(var(--cv-al-size) * .78);font-weight:500;line-height:1.55;transition:none}
+.cv-al-spacer{display:block;width:1px;pointer-events:none}
+.cv-al-follow{position:absolute;z-index:var(--cv-al-layer-controls);left:50%;bottom:14px;display:flex;align-items:center;justify-content:center;gap:8px;transform:translateX(-50%);max-width:calc(100% - 28px);min-height:40px;padding:10px 16px;border:1px solid color-mix(in srgb,var(--cv-al-ink) 24%,transparent);border-radius:999px;background:color-mix(in srgb,var(--cv-al-bg) 94%,transparent);color:var(--cv-al-ink);font-family:inherit;font-size:var(--cv-al-small);font-weight:600;white-space:nowrap;cursor:pointer;box-shadow:0 8px 24px color-mix(in srgb,var(--cv-al-bg) 70%,transparent)}
+.cv-al-follow svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cv-al-follow:focus-visible{outline:2px solid var(--cv-al-accent);outline-offset:3px}
+.cv-al-dots{position:absolute;z-index:var(--cv-al-layer-gap);left:5%;top:46%;display:flex;align-items:center;gap:9px;height:40px;pointer-events:none}
+.cv-al-dots span{width:9px;height:9px;border-radius:50%;background:var(--cv-al-ink);opacity:.38;animation:cvAlBreath 1.3s ease-in-out infinite;animation-play-state:paused}
+.cv-al-dots span:nth-child(2){animation-delay:.18s}.cv-al-dots span:nth-child(3){animation-delay:.36s}
+.cv-al-root[data-playing=true] .cv-al-dots span{animation-play-state:running}
+.cv-al-root[data-gap=true] .cv-al-lines{opacity:.32}
+.cv-al-root[data-empty=true] .cv-al-scroller{mask-image:none;-webkit-mask-image:none}
+.cv-al-empty{display:grid;place-items:center;min-height:100%;margin:0;padding:20px;text-align:center;font-size:var(--cv-al-small);font-weight:500;line-height:1.6;color:color-mix(in srgb,var(--cv-al-ink) 70%,transparent)}
+.cv-al-ambient,.cv-al-cover-light,.cv-al-glow{position:absolute;pointer-events:none;z-index:var(--cv-al-layer-back)}
+.cv-al-ambient{inset:0;overflow:hidden;opacity:.65;mask-image:radial-gradient(ellipse at 50% 50%,CanvasText 28%,transparent 74%);-webkit-mask-image:radial-gradient(ellipse at 50% 50%,CanvasText 28%,transparent 74%)}
+.cv-al-cover-light{inset:-20%;background-position:center;background-size:cover;filter:blur(48px) saturate(1.1);opacity:.36;animation:cvAlDrift 24s ease-in-out infinite alternate;animation-play-state:paused}
+.cv-al-glow{inset:-20%;background:radial-gradient(ellipse at 22% 25%,color-mix(in srgb,var(--cv-al-accent) 27%,transparent),transparent 62%);opacity:calc(.5 + var(--cv-al-level) * .3);transform:scale(calc(1 + var(--cv-al-level) * .035))}
+.cv-al-root[data-playing=true] .cv-al-cover-light{animation-play-state:running}
+.cv-al-root[data-no-ambient=true] .cv-al-ambient{display:none}
+.cv-al-root [hidden]{display:none}
+.cv-al-root[data-reduce-motion=true] *{animation:none;transition:none}
+.cv-al-root[data-reduce-motion=true] .cv-al-row{transform:none;filter:none}
+.cv-al-root[data-reduce-motion=true] .cv-al-word,.cv-al-root[data-reduce-motion=true] .cv-al-row .cv-al-word[data-singing]{transform:none}
+.cv-al-root[data-reduce-motion=true] .cv-al-scroller{scroll-behavior:auto}
+@keyframes cvAlBreath{0%,100%{opacity:.32;transform:translateY(0) scale(.9)}50%{opacity:1;transform:translateY(-4px) scale(1.1)}}
+@keyframes cvAlDrift{from{transform:translate3d(-2%,-1%,0) scale(1.04)}to{transform:translate3d(2%,2%,0) scale(1.1)}}
+@supports(transition-timing-function:linear(0,1.03,1)){.cv-al-root{--cv-al-spring:linear(0,.06,.22,.47,.72,.9,1.015,1.035,1.025,1.01,1)}}
+@media(prefers-reduced-motion:reduce){.cv-al-root:not([data-respect-system-motion=false]) *{animation:none;transition:none}.cv-al-root:not([data-respect-system-motion=false]) .cv-al-row{transform:none;filter:none}.cv-al-root:not([data-respect-system-motion=false]) .cv-al-word,.cv-al-root:not([data-respect-system-motion=false]) .cv-al-row[data-active] .cv-al-word[data-singing]{transform:none}.cv-al-root:not([data-respect-system-motion=false]) .cv-al-scroller{scroll-behavior:auto}}
+@container(max-width:500px){.cv-al-lines{padding-inline:3%}.cv-al-row{letter-spacing:-.025em}.cv-al-dots{left:3%}}
+.pip-lyrics-live.has-animated-lyrics{padding:0;overflow:hidden;mask-image:none;-webkit-mask-image:none}
+.pip-lyrics-live.has-animated-lyrics::before,.pip-lyrics-live.has-animated-lyrics::after{display:none}
+#fs-lyrics-body.has-animated-lyrics{padding:0;overflow:hidden;min-height:0;mask-image:none;-webkit-mask-image:none;--cv-al-accent:var(--fs-accent,var(--cv-accent))}
+#fs-lyrics-body.has-animated-lyrics .cv-al-root{--cv-al-accent:var(--fs-accent,var(--cv-accent))}
+
+/* Independent voices and sustained syllables keep their real timing data. */
+.cv-al-primary{display:block}
+.cv-al-row[data-opposite=true]{text-align:right;transform-origin:100% 50%}
+.cv-al-backing{display:block;margin-top:6px;font-size:var(--cv-al-backing-size);font-weight:600;line-height:1.4;opacity:.34;transition:opacity .35s ease}
+.cv-al-backing[data-lyric-active=true]{opacity:.92}
+.cv-al-aside{font-size:var(--cv-al-aside-size);opacity:.8}
+.cv-al-syllable{--cv-al-progress:0%;display:inline-block;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+.cv-al-letter{--cv-al-letter-wave:0;--cv-al-letter-fill:0%;display:inline-block;white-space:pre;transform-origin:50% 85%}
+.cv-al-copy[data-lyric-active=true] .cv-al-syllable[data-held=true]{background:none;-webkit-text-fill-color:initial}
+.cv-al-copy[data-lyric-active=true] .cv-al-syllable[data-held=true] .cv-al-letter{background:linear-gradient(90deg,var(--cv-al-ink) var(--cv-al-letter-fill),color-mix(in srgb,var(--cv-al-ink) 51%,transparent) var(--cv-al-letter-fill));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cv-al-copy[data-lyric-active=true] .cv-al-syllable[data-held=true][data-singing=true] .cv-al-letter{transform:translate3d(0,calc(var(--cv-al-letter-wave) * -.09em),0) scale(calc(.98 + var(--cv-al-letter-wave) * .195));text-shadow:0 0 calc(var(--cv-al-letter-wave) * .38em) color-mix(in srgb,var(--cv-al-ink) 46%,transparent)}
+.cv-al-root[data-reduce-motion=true] .cv-al-copy[data-lyric-active] .cv-al-syllable[data-held][data-singing] .cv-al-letter{transform:none;text-shadow:none}
+@media(prefers-reduced-motion:reduce){.cv-al-root:not([data-respect-system-motion=false]) .cv-al-copy[data-lyric-active] .cv-al-syllable[data-held][data-singing] .cv-al-letter{transform:none;text-shadow:none}}
+
+.cv-al-row[data-active=true] .cv-al-primary[data-lyric-active=false]{opacity:.51}
+.cv-al-copy[data-word-sync=true] .cv-al-word{transform:translate3d(0,calc(var(--cv-al-word-y,0) * 1em),0) scale(var(--cv-al-word-scale));text-shadow:none}
+.cv-al-row[data-active=true] .cv-al-copy[data-word-sync=true] .cv-al-word[data-singing=true]{text-shadow:0 0 calc(4px + var(--cv-al-word-glow,0) * 2px) color-mix(in srgb,var(--cv-al-ink) calc(var(--cv-al-word-glow,0) * 35%),transparent)}
+.cv-al-copy[data-lyric-active=true] .cv-al-syllable[data-held=true][data-singing=true] .cv-al-letter{transform:translate3d(0,calc(var(--cv-al-letter-y,0) * 1em),0) scale(var(--cv-al-letter-scale,1));text-shadow:0 0 calc(4px + var(--cv-al-letter-glow,0) * 12px) color-mix(in srgb,var(--cv-al-ink) calc(var(--cv-al-letter-glow,0) * 74%),transparent)}
+.cv-al-root[data-reduce-motion=true] .cv-al-copy[data-word-sync] .cv-al-word,.cv-al-root[data-reduce-motion=true] .cv-al-copy[data-lyric-active] .cv-al-syllable[data-held][data-singing] .cv-al-letter{transform:none;text-shadow:none}
+@media(prefers-reduced-motion:reduce){.cv-al-root:not([data-respect-system-motion=false]) .cv-al-copy[data-word-sync] .cv-al-word,.cv-al-root:not([data-respect-system-motion=false]) .cv-al-copy[data-lyric-active] .cv-al-syllable[data-held][data-singing] .cv-al-letter{transform:none;text-shadow:none}}
+
+/* Compact lyrics follow near the top so the next phrases remain visible. */
+.cv-al-root[data-compact=true] .cv-al-lines{padding-block:min(50px,20cqh) calc(100cqh - min(50px,20cqh))}
+.cv-al-root[data-compact=true] .cv-al-scroller{mask-image:linear-gradient(transparent,CanvasText 7%,CanvasText 86%,transparent);-webkit-mask-image:linear-gradient(transparent,CanvasText 7%,CanvasText 86%,transparent)}
+
+/* Layout bridge only: the isolated upstream stylesheet and Animate own vocal paint/state. */
+.cv-al-root[data-upstream=true]{--DefaultLyricsSize:var(--cv-al-size);--SpicyLyrics-LineSpacing:1cqw 0}
+.cv-al-root[data-upstream=true] .cv-al-row{display:block;filter:none;transform:none;text-shadow:none;transition:opacity .2s cubic-bezier(.61,1,.88,1);transition-delay:0}
+.cv-al-root[data-upstream=true] .cv-al-copy{display:block;background:none;-webkit-text-fill-color:inherit;text-shadow:inherit}
+.cv-al-root[data-upstream=true] .cv-al-word{display:inline;max-width:none;transform:none;text-shadow:none;white-space:normal}
+.cv-al-root[data-upstream=true] .cv-al-syllable{display:inline-block;background:none;text-shadow:none}
+.cv-al-root[data-upstream=true] .cv-al-syllable::after{content:none}
+.cv-al-root[data-upstream=true] .cv-al-backing{font-size:inherit;font-weight:inherit;opacity:1;margin:0;line-height:inherit}
+.cv-al-root[data-upstream=true] .cv-al-backing-row{font-size:calc(var(--cv-al-size) * .75)}
+.cv-al-root[data-upstream=true] .cv-al-row[data-opposite=true]{text-align:right}
+.cv-al-root[data-upstream=true] .cv-al-copy[data-word-sync=false][data-lyric-active=true]{background:none;-webkit-text-fill-color:inherit}
+/* A partial timed-word payload keeps its remaining phrases in the real Line
+   engine. Their paint stays at phrase granularity inside the mixed container. */
+.cv-al-root[data-upstream=true].SpicyRenderer .cv-al-scroller .SpicyLyricsScrollContainer[data-lyrics-type=Syllable] .line.cv-al-line-fallback[data-word-sync=false].Active{background-image:linear-gradient(var(--gradient-degrees),color-mix(in srgb,var(--cv-al-ink) calc(var(--gradient-alpha) * 100%),transparent) var(--gradient-position),color-mix(in srgb,var(--cv-al-ink) calc(var(--gradient-alpha-end) * 100%),transparent) calc(var(--gradient-position) + 20% + var(--gradient-offset)));scale:1.05}
+/* Audio energy moves the whole active LRC phrase; it never fabricates word clocks. */
+.cv-al-root[data-upstream=true][data-reduce-motion=false] .cv-al-row[data-word-sync=false][data-active=true]{transform:translate3d(0,calc(var(--cv-al-vocal,0) * -.8px),0);filter:drop-shadow(0 0 calc(var(--cv-al-vocal,0) * 8px) color-mix(in srgb,var(--cv-al-ink) calc(var(--cv-al-vocal,0) * 18%),transparent))}
+/* Explicit Full strengthens only the whole-phrase audio envelope. The original
+   Line scale/paint and every measured word remain owned by upstream Animate. */
+.cv-al-root[data-upstream=true][data-reduce-motion=false][data-respect-system-motion=false] .cv-al-row[data-word-sync=false][data-active=true]{transform:translate3d(0,calc(var(--cv-al-vocal,0) * -1.1px),0) scale(calc(1 + var(--cv-al-vocal,0) * .004));filter:drop-shadow(0 0 calc(var(--cv-al-vocal,0) * 6px) color-mix(in srgb,var(--cv-al-ink) calc(var(--cv-al-vocal,0) * 20%),transparent));will-change:transform,filter}
+/* Progress metadata stays outside the lyric flow and away from the bottom follow control. */
+.cv-lyrics-preparation{--cv-al-status-size:.75rem;position:absolute;z-index:var(--cv-al-layer-controls);top:10px;right:12px;display:block;max-width:calc(100% - 24px);padding:5px 9px;border:1px solid color-mix(in srgb,var(--cv-al-ink) 12%,transparent);border-radius:999px;background:color-mix(in srgb,var(--cv-al-bg) 72%,transparent);color:color-mix(in srgb,var(--cv-al-ink) 82%,transparent);font-family:inherit;font-size:var(--cv-al-status-size);font-weight:500;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.cv-lyrics-preparation[hidden],.cv-lyrics-preparation:empty{display:none}

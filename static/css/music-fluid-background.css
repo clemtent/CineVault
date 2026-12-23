@@ -1,0 +1,10 @@
+/* The CSS artwork remains the fallback until a decoded texture has really drawn. */
+.cv-fluid-canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:0;pointer-events:none;opacity:0;transition:opacity .65s ease}
+.cv-fluid-ready>.cv-fluid-canvas{opacity:1}
+#fs-modal .fs-bg.cv-fluid-ready::before,#fs-modal .fs-bg.cv-fluid-ready::after,.pip-root[data-theme] .pip-bg.cv-fluid-ready::before,.pip-root[data-theme] .pip-bg.cv-fluid-ready::after{opacity:0;animation:none;will-change:auto}
+/* The texture is already softened once; the legacy artwork blur erased its motion behind the reading veil. */
+#fs-modal .fs-bg.cv-fluid-ready{animation:none;transform:none;filter:brightness(.82);will-change:auto}
+#fs-modal .fs-bg.cv-fluid-ready~.fs-veil{background:linear-gradient(160deg,color-mix(in srgb,var(--cv-bg) 50%,transparent),color-mix(in srgb,var(--cv-bg) 46%,transparent) 38%,color-mix(in srgb,var(--cv-bg) 78%,transparent))}
+.pip-root[data-theme] .pip-bg.cv-fluid-ready{opacity:.92}
+@media(prefers-reduced-motion:reduce){.cv-fluid-canvas{transition:none}}
+.pip-reduce-motion .cv-fluid-canvas,html.cv-reduce-motion .cv-fluid-canvas,body.no-animations .cv-fluid-canvas{transition:none}

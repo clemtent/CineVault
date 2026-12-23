@@ -1,0 +1,375 @@
+/* Public live channels and their official platforms. */
+#view-livetv .cv-page-head { align-items: center; gap: var(--cv-sp-4); }
+.livetv-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cv-sp-2);
+  flex: none;
+  min-height: var(--cv-hit-min);
+  padding: var(--cv-sp-2) var(--cv-sp-4);
+  border: 1px solid var(--cv-stroke-2);
+  border-radius: var(--cv-r-pill);
+  background: var(--cv-surface-2);
+  color: var(--cv-text-1);
+  font: var(--cv-type-label);
+  cursor: pointer;
+  transition: background-color var(--cv-dur-fast) var(--cv-ease-standard), border-color var(--cv-dur-fast) var(--cv-ease-standard);
+}
+.livetv-refresh:disabled { opacity: .6; cursor: progress; }
+.livetv-refresh:focus-visible, .livetv-official__link:focus-visible { outline: none; box-shadow: var(--cv-focus-ring-shadow); }
+.livetv-refresh[aria-busy="true"] > span { animation: cv-live-refresh 1s linear infinite; }
+.livetv-status {
+  display: flex;
+  align-items: center;
+  gap: var(--cv-sp-2);
+  margin: 0 0 var(--cv-sp-4);
+  min-height: calc(20 * var(--cv-dp));
+  color: var(--cv-text-3);
+  font: var(--cv-type-caption);
+  line-height: var(--cv-lh-body);
+}
+.livetv-status::before { content: ""; flex: none; width: calc(6 * var(--cv-dp)); height: calc(6 * var(--cv-dp)); border-radius: 50%; background: var(--cv-watched); }
+.livetv-status.is-warning::before { background: var(--cv-warning); }
+.livetv-status:empty { display: none; }
+.livetv-tile__text { display: flex; flex-direction: column; min-width: 0; gap: var(--cv-sp-1); }
+.livetv-tile__country { color: var(--cv-text-3); font: var(--cv-type-caption); }
+/* Guide des programmes : titre en cours, avancement, puis « Ensuite ». */
+.livetv-tile.has-now .livetv-name { -webkit-line-clamp: 1; }
+.livetv-now { color: var(--cv-text-2); font: var(--cv-type-body-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.livetv-now__bar { display: block; height: 3px; border-radius: 2px; background: var(--cv-progress-track, rgba(255,255,255,.18)); overflow: hidden; }
+.livetv-now__bar > i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--cv-progress, var(--cv-accent)); }
+.livetv-tile__next { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.tv .livetv-tile__main:focus-visible .livetv-now,
+html.tv .livetv-tile__main:focus-visible .livetv-tile__country { color: var(--cv-cta-ink); }
+.livetv-section-note { margin: calc(-1 * var(--cv-sp-1)) 0 var(--cv-sp-4); color: var(--cv-text-3); font: var(--cv-type-body-sm); max-width: var(--cv-text-max); }
+.livetv-group--known {
+  padding: var(--cv-sp-5);
+  border: 1px solid var(--cv-stroke-2);
+  border-radius: var(--cv-r-xl);
+  background: linear-gradient(120deg, var(--cv-accent-soft), transparent 70%), var(--cv-surface-1);
+}
+.livetv-group--known .livetv-tile { background: var(--cv-surface-2); }
+.livetv-group--known .livetv-logo { background: var(--cv-surface-1); }
+.livetv-official { padding-top: var(--cv-sp-5); border-top: 1px solid var(--cv-stroke-1); }
+.livetv-official__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(205 * var(--cv-dp)), 1fr)); gap: var(--cv-card-gap); }
+.livetv-official__item { min-width: 0; }
+.livetv-official__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cv-sp-2);
+  height: 100%;
+  padding: var(--cv-sp-4);
+  border: 1px solid var(--cv-stroke-1);
+  border-radius: var(--cv-r-lg);
+  background: var(--cv-surface-1);
+  color: var(--cv-text-1);
+  text-decoration: none;
+  transition: background-color var(--cv-dur-fast) var(--cv-ease-standard), border-color var(--cv-dur-fast) var(--cv-ease-standard), transform var(--cv-dur-fast) var(--cv-ease-standard);
+}
+.livetv-official__top { display: flex; align-items: center; justify-content: space-between; gap: var(--cv-sp-3); margin-bottom: var(--cv-sp-2); }
+.livetv-official__external { align-self: flex-start; color: var(--cv-text-3); font: var(--cv-type-title); }
+.livetv-official__access { align-self: flex-start; margin-top: var(--cv-sp-1); padding: var(--cv-sp-1) var(--cv-sp-2); border-radius: var(--cv-r-sm); background: var(--cv-surface-2); color: var(--cv-text-2); font: var(--cv-type-caption); }
+.livetv-official__visit { margin-top: auto; padding-top: var(--cv-sp-3); color: var(--cv-accent); font: var(--cv-type-label); }
+.livetv-official__info {
+  min-height: var(--cv-hit-min);
+  padding: var(--cv-sp-2) var(--cv-sp-3);
+  border: 1px solid var(--cv-stroke-2);
+  border-radius: var(--cv-r-pill);
+  background: var(--cv-surface-2);
+  color: var(--cv-text-2);
+  font: var(--cv-type-label);
+  cursor: pointer;
+}
+.livetv-requested {
+  margin-top: var(--cv-sp-6);
+  padding: var(--cv-sp-4) var(--cv-sp-5);
+  border: 1px solid var(--cv-stroke-2);
+  border-radius: var(--cv-r-lg);
+  background: var(--cv-surface-1);
+}
+.livetv-requested > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--cv-sp-3);
+  min-height: var(--cv-hit-min);
+  color: var(--cv-text-1);
+  font: var(--cv-type-label);
+  cursor: pointer;
+  list-style: none;
+}
+.livetv-requested > summary::-webkit-details-marker { display: none; }
+.livetv-requested > summary::after { content: "+"; margin-left: auto; color: var(--cv-text-3); }
+.livetv-requested[open] > summary::after { content: "−"; }
+.livetv-requested > .livetv-section-note { margin-top: var(--cv-sp-3); }
+.livetv-requested__group + .livetv-requested__group { margin-top: var(--cv-sp-5); }
+.livetv-requested__group h3 { display: flex; align-items: center; gap: var(--cv-sp-2); margin: 0 0 var(--cv-sp-2); color: var(--cv-text-2); font: var(--cv-type-label); }
+.livetv-requested__group ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(330 * var(--cv-dp))), 1fr)); gap: 0 var(--cv-sp-5); margin: 0; padding: 0; list-style: none; }
+.livetv-requested__group li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--cv-sp-3); min-width: 0; padding: var(--cv-sp-3) 0; border-bottom: 1px solid var(--cv-stroke-1); }
+.livetv-requested__name { color: var(--cv-text-1); font: var(--cv-type-body-sm); overflow-wrap: anywhere; }
+.livetv-requested__state { flex: 0 0 44%; color: var(--cv-text-3); font: var(--cv-type-caption); text-align: right; }
+.livetv-requested > summary:focus-visible, .livetv-official__info:focus-visible { outline: none; box-shadow: var(--cv-focus-ring-shadow); }
+@media (hover: hover) and (pointer: fine) {
+  .livetv-refresh:hover { background: var(--cv-surface-3); border-color: var(--cv-stroke-3); }
+  .livetv-official__link:hover { transform: translateY(calc(-2 * var(--cv-dp))); background: var(--cv-surface-2); border-color: var(--cv-stroke-3); text-decoration: none; }
+}
+@media (max-width: 600px) {
+  #view-livetv .cv-page-head { flex-wrap: wrap; }
+  .livetv-group--known { padding: var(--cv-sp-3); }
+  .livetv-official__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .livetv-official__link { padding: var(--cv-sp-3); }
+  .livetv-requested { padding: var(--cv-sp-3); }
+  .livetv-official__top .livetv-logo { width: calc(60 * var(--cv-dp)); }
+}
+@media (max-width: 340px) { .livetv-official__grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .livetv-refresh[aria-busy="true"] > span { animation: none; } .livetv-official__link { transition: none; } }
+@keyframes cv-live-refresh { to { transform: rotate(1turn); } }
+
+/* Onglets Chaînes / En ce moment / Guide TV */
+.livetv-modes { display: flex; align-items: center; justify-content: space-between; gap: var(--cv-sp-3); margin-bottom: var(--cv-sp-3); }
+#livetv-now-btn[hidden], .livetv-list[hidden] { display: none; }
+
+/* « En ce moment » : une émission par ligne */
+.livetv-now-note { margin-top: 0; }
+.livetv-nowlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(420 * var(--cv-dp))), 1fr)); gap: var(--cv-card-gap); }
+.livetv-nowrow {
+  position: relative;
+  border: 1px solid var(--cv-stroke-1);
+  border-radius: var(--cv-r-md);
+  background: var(--cv-surface-1);
+  transition: background-color var(--cv-dur-fast) var(--cv-ease-standard), border-color var(--cv-dur-fast) var(--cv-ease-standard);
+}
+.livetv-nowrow__main {
+  display: flex; align-items: flex-start; gap: var(--cv-sp-3);
+  width: 100%; min-width: 0;
+  padding: var(--cv-sp-3) calc(var(--cv-hit-min) + var(--cv-sp-2)) var(--cv-sp-3) var(--cv-sp-3);
+  border-radius: var(--cv-r-md); color: var(--cv-text-1); text-align: left;
+}
+.livetv-nowrow__main:focus-visible { outline: none; box-shadow: var(--cv-focus-ring-shadow); background: var(--cv-surface-2); }
+.livetv-nowrow .livetv-fav { top: var(--cv-sp-2); transform: none; }
+.livetv-nowrow__body { display: flex; flex-direction: column; gap: var(--cv-sp-1); min-width: 0; flex: 1; }
+.livetv-nowrow__chan { color: var(--cv-text-3); font: var(--cv-type-caption); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.livetv-nowrow__title { color: var(--cv-text-1); font: var(--cv-type-title-sm, var(--cv-type-label)); font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.livetv-nowrow__desc { color: var(--cv-text-2); font: var(--cv-type-body-sm); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.livetv-nowrow__foot { display: flex; align-items: center; gap: var(--cv-sp-2); color: var(--cv-text-3); font: var(--cv-type-caption); }
+.livetv-nowrow__foot .livetv-now__bar { flex: 1; max-width: calc(180 * var(--cv-dp)); }
+.livetv-nowrow__next { color: var(--cv-text-3); font: var(--cv-type-caption); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .livetv-nowrow:hover { background: var(--cv-surface-2); border-color: var(--cv-stroke-2); }
+}
+html.tv .livetv-nowrow__main:focus-visible { background: var(--cv-cta); color: var(--cv-cta-ink); box-shadow: none; }
+html.tv .livetv-nowrow__main:focus-visible :is(.livetv-nowrow__title, .livetv-nowrow__desc, .livetv-nowrow__chan, .livetv-nowrow__foot, .livetv-nowrow__next) { color: var(--cv-cta-ink); }
+
+/* Guide TV : logo + nom dans la colonne figée (clic = regarder la chaîne) */
+.livetv-guide .cvs-epg { --cvs-epg-chan-w: calc(210 * var(--cv-dp)); }
+.livetv-guide__chan { padding: 0 !important; }
+.livetv-guide__zap {
+  display: flex; align-items: center; gap: var(--cv-sp-2);
+  width: 100%; height: 100%; padding: 0 var(--cv-sp-2);
+  color: var(--cv-text-1); text-align: left;
+}
+.livetv-guide__zap .livetv-logo { width: calc(52 * var(--cv-dp)); height: calc(36 * var(--cv-dp)); }
+.livetv-guide__zap:focus-visible { outline: none; box-shadow: inset var(--cv-focus-ring-shadow); background: var(--cv-surface-2); }
+.livetv-guide__star { color: var(--cv-gold); }
+.livetv-guide__more { display: flex; justify-content: center; padding: var(--cv-sp-4) 0; }
+html.tv .livetv-guide .cvs-epg { --cvs-epg-chan-w: calc(250 * var(--cv-dp)); }
+@media (max-width: 600px) {
+  .livetv-guide .cvs-epg { --cvs-epg-chan-w: calc(132 * var(--cv-dp)); }
+  .livetv-guide__zap .livetv-logo { display: none; }
+  .livetv-modes { flex-wrap: wrap; }
+}
+
+/* Accueil : « Mes chaînes » */
+.home-livetv[hidden] { display: none; }
+.home-livetv > .cvs-section-head { margin-top: 0; }
+.home-livetv .livetv-grid { margin-top: var(--cv-sp-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(300 * var(--cv-dp))), 1fr)); }
+
+/* Images des émissions (guide des programmes) */
+.livetv-art {
+  position: relative; flex: none; display: block;
+  width: calc(112 * var(--cv-dp)); aspect-ratio: 16 / 9;
+  border-radius: var(--cv-r-sm); overflow: hidden; background: var(--cv-surface-2);
+}
+.livetv-art--lg { width: calc(176 * var(--cv-dp)); }
+.livetv-art__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.livetv-art > .livetv-logo {
+  position: absolute; left: var(--cv-sp-1); bottom: var(--cv-sp-1);
+  width: calc(40 * var(--cv-dp)); height: calc(26 * var(--cv-dp)); padding: calc(2 * var(--cv-dp));
+  background: rgba(10, 10, 12, .78); border-radius: calc(4 * var(--cv-dp));
+}
+.livetv-art--lg > .livetv-logo { width: calc(52 * var(--cv-dp)); height: calc(34 * var(--cv-dp)); }
+.livetv-art > .livetv-logo .livetv-logo-ph { font-size: calc(10 * var(--cv-dp)); }
+/* image cassée : le logo reprend toute la place */
+.livetv-art.is-broken > .livetv-logo { position: static; width: 100%; height: 100%; padding: var(--cv-sp-1); background: var(--cv-surface-2); }
+.livetv-group--known .livetv-art > .livetv-logo { background: rgba(10, 10, 12, .78); }
+.livetv-guide .cvs-epg__prog.has-pic { padding-right: calc(96 * var(--cv-dp)); overflow: hidden; }
+.livetv-guide__pimg {
+  position: absolute; top: 0; right: 0; bottom: 0; height: 100%; width: calc(92 * var(--cv-dp));
+  object-fit: cover; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%); mask-image: linear-gradient(to right, transparent, #000 45%);
+}
+.cvs-epg__prog.is-past .livetv-guide__pimg { opacity: .45; }
+@media (max-width: 600px) {
+  .livetv-art { width: calc(96 * var(--cv-dp)); }
+  .livetv-art--lg { width: calc(120 * var(--cv-dp)); }
+  .livetv-guide__pimg { display: none; }
+  .livetv-guide .cvs-epg__prog.has-pic { padding-right: var(--cv-sp-3); }
+}
+/* Filtre de langue (avant les pays) */
+.livetv-langs { display: contents; }
+.livetv-filters__sep { flex: none; align-self: stretch; width: 1px; margin: var(--cv-sp-1) var(--cv-sp-1); background: var(--cv-stroke-2); }
+/* Guide : choisir le moment (maintenant, ce soir, demain…) et avancer de 3 h */
+.livetv-guide__when { display: flex; align-items: center; gap: var(--cv-sp-2); flex-wrap: wrap; margin-bottom: var(--cv-sp-3); }
+.livetv-guide__when .cv-chip { flex: none; }
+.livetv-guide__day { min-width: calc(110 * var(--cv-dp)); color: var(--cv-text-1); font: var(--cv-type-label); font-weight: 600; text-align: center; }
+@media (max-width: 600px) {
+  .livetv-guide__when { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: var(--cv-sp-1); }
+  .livetv-guide__when::-webkit-scrollbar { display: none; }
+  .livetv-guide__when > * { flex: none; }
+  .livetv-guide__day { display: none; }
+}
+/* ── Enregistrements (magnétoscope du serveur) ─────────────────────────────── */
+.livetv-recs[hidden], .home-recs[hidden], #livetv-filters[hidden] { display: none; }
+.livetv-rec-dot {
+  display: inline-block; flex: none; width: calc(8 * var(--cv-dp)); height: calc(8 * var(--cv-dp));
+  margin-right: calc(6 * var(--cv-dp)); border-radius: 50%; vertical-align: middle;
+  background: var(--cv-live); box-shadow: 0 0 0 calc(2 * var(--cv-dp)) rgba(176, 34, 59, .28);
+}
+/* Guide TV : point rouge des émissions prévues ou en cours d'enregistrement */
+.cvs-epg__prog.is-rec { box-shadow: inset 0 calc(-2 * var(--cv-dp)) 0 var(--cv-live); }
+.cvs-epg__prog.is-rec.is-now { box-shadow: inset calc(3 * var(--cv-dp)) 0 0 var(--cv-accent), inset 0 calc(-2 * var(--cv-dp)) 0 var(--cv-live); }
+html.tv .cvs-epg__prog.is-rec:focus-visible .livetv-rec-dot { background: var(--cv-cta-ink); }
+
+/* « En ce moment » : bouton Enregistrer sous l'étoile */
+.livetv-recbtn {
+  position: absolute; right: var(--cv-sp-1); top: calc(var(--cv-sp-2) + var(--cv-hit-min));
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--cv-hit-min); height: var(--cv-hit-min); border-radius: 50%; color: var(--cv-text-3);
+}
+.livetv-recbtn__dot { width: calc(14 * var(--cv-dp)); height: calc(14 * var(--cv-dp)); border-radius: 50%; border: calc(2 * var(--cv-dp)) solid currentColor; }
+.livetv-recbtn.is-on { color: var(--cv-live-text); }
+.livetv-recbtn.is-on .livetv-recbtn__dot { background: var(--cv-live); border-color: var(--cv-live); }
+.livetv-recbtn:focus-visible { outline: none; box-shadow: var(--cv-focus-ring-shadow); }
+@media (hover: hover) and (pointer: fine) { .livetv-recbtn:hover { color: var(--cv-live-text); background: var(--cv-fill-1); } }
+
+/* Fiche d'une émission (Guide TV / En ce moment) */
+.livetv-recsheet { width: min(calc(100vw - 2 * var(--cv-sp-4)), calc(520 * var(--cv-dp))); max-height: calc(100dvh - 2 * var(--cv-sp-4)); overflow-y: auto; padding-top: 0; }
+.livetv-recsheet.is-again { animation: none !important; transition: none !important; }
+.livetv-recsheet__pic { margin: 0 calc(-1 * var(--cv-sp-6)) var(--cv-sp-3); aspect-ratio: 16 / 7; overflow: hidden; border-radius: var(--cv-r-lg) var(--cv-r-lg) 0 0; background: var(--cv-surface-2); }
+.livetv-recsheet__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.livetv-recsheet:not(:has(.livetv-recsheet__pic)) { padding-top: var(--cv-sp-6); }
+.livetv-recsheet__chan { display: flex; align-items: center; flex-wrap: wrap; gap: var(--cv-sp-2); color: var(--cv-text-2); font: var(--cv-type-label); margin-bottom: var(--cv-sp-2); }
+.livetv-recsheet__chan .livetv-logo { width: calc(44 * var(--cv-dp)); height: calc(28 * var(--cv-dp)); }
+.livetv-recsheet__title { margin-bottom: var(--cv-sp-1); }
+.livetv-recsheet__when { margin: 0 0 var(--cv-sp-3); color: var(--cv-text-2); font: var(--cv-type-body-sm); }
+.livetv-recsheet__desc { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.livetv-recsheet__note { margin: var(--cv-sp-2) 0 var(--cv-sp-3); color: var(--cv-text-3); font: var(--cv-type-caption); }
+.livetv-recsheet__actions { display: flex; flex-wrap: wrap; gap: var(--cv-sp-2); margin-top: var(--cv-sp-4); }
+.livetv-recsheet__actions .cv-btn[data-act="close"] { margin-left: auto; }
+.livetv-recsheet[aria-busy="true"] .livetv-recsheet__actions { opacity: .6; }
+.livetv-recbadge {
+  display: inline-flex; align-items: center; padding: calc(2 * var(--cv-dp)) var(--cv-sp-2);
+  border-radius: var(--cv-r-pill); background: var(--cv-fill-1); color: var(--cv-text-1); font: var(--cv-type-caption); font-weight: 600;
+}
+.livetv-recbadge.is-live { background: var(--cv-live); color: var(--cv-live-ink); }
+.livetv-recbadge.is-live .livetv-rec-dot { background: var(--cv-live-ink); box-shadow: none; }
+.livetv-recbadge.is-done { color: var(--cv-text-2); }
+@media (max-width: 600px) {
+  .livetv-recsheet {
+    top: auto; bottom: 0; left: 0; width: 100%; max-height: 88dvh; transform: none;
+    border-radius: var(--cv-r-lg) var(--cv-r-lg) 0 0; border-bottom: 0;
+    padding-bottom: calc(var(--cv-sp-4) + env(safe-area-inset-bottom, 0px));
+    animation: livetv-sheet-up var(--cv-dur-slow) var(--cv-ease-standard);
+  }
+  .livetv-recsheet__actions { flex-direction: column; }
+  .livetv-recsheet__actions .cv-btn { width: 100%; justify-content: center; }
+  .livetv-recsheet__actions .cv-btn[data-act="close"] { margin-left: 0; }
+}
+
+@keyframes livetv-sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .livetv-recsheet { animation: none; } }
+
+/* Onglet « Enregistrements » */
+.livetv-recstats {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--cv-sp-3) var(--cv-sp-6);
+  padding: var(--cv-sp-4); margin-bottom: var(--cv-sp-4);
+  border: 1px solid var(--cv-stroke-1); border-radius: var(--cv-r-md); background: var(--cv-surface-1);
+}
+.livetv-recstats__gauge { flex: 1 1 calc(280 * var(--cv-dp)); display: flex; flex-direction: column; gap: var(--cv-sp-1); min-width: 0; }
+.livetv-recstats__row { display: flex; justify-content: space-between; gap: var(--cv-sp-3); color: var(--cv-text-1); font: var(--cv-type-label); }
+.livetv-recstats__bar { height: calc(8 * var(--cv-dp)); border-radius: var(--cv-r-pill); background: var(--cv-progress-track); overflow: hidden; }
+.livetv-recstats__bar > i { display: block; height: 100%; min-width: calc(3 * var(--cv-dp)); border-radius: inherit; background: var(--cv-progress); }
+.livetv-recstats__bar.is-full > i { background: var(--cv-live); }
+.livetv-recstats__sub { color: var(--cv-text-3); font: var(--cv-type-caption); }
+.livetv-recstats__nums { display: flex; flex-wrap: wrap; gap: var(--cv-sp-2) var(--cv-sp-4); color: var(--cv-text-2); font: var(--cv-type-body-sm); }
+.livetv-recstats__nums b { color: var(--cv-text-1); font-weight: 700; }
+.livetv-reclist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(460 * var(--cv-dp))), 1fr)); gap: var(--cv-sp-2); }
+.livetv-recline {
+  display: flex; align-items: center; gap: var(--cv-sp-3); padding: var(--cv-sp-2) var(--cv-sp-3);
+  border: 1px solid var(--cv-stroke-1); border-radius: var(--cv-r-md); background: var(--cv-surface-1); min-width: 0;
+}
+.livetv-recline.is-live { border-color: rgba(176, 34, 59, .55); }
+.livetv-recline .livetv-art { width: calc(96 * var(--cv-dp)); }
+.livetv-recline__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: calc(2 * var(--cv-dp)); }
+.livetv-recline__when { color: var(--cv-text-3); font: var(--cv-type-caption); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.livetv-recline.is-live .livetv-recline__when:first-child { color: var(--cv-live-text); }
+.livetv-recline__title { color: var(--cv-text-1); font: var(--cv-type-label); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.livetv-recline__tag { margin-left: var(--cv-sp-1); padding: 0 var(--cv-sp-1); border-radius: calc(4 * var(--cv-dp)); background: var(--cv-fill-1); color: var(--cv-text-2); font: var(--cv-type-caption); font-weight: 500; }
+.livetv-recline .livetv-now__bar { max-width: calc(220 * var(--cv-dp)); margin-top: var(--cv-sp-1); }
+.livetv-recline__acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--cv-sp-1); flex: none; }
+/* Terminés : vignettes */
+.livetv-recgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(260 * var(--cv-dp))), 1fr)); gap: var(--cv-card-gap); }
+.livetv-recgrid--row { margin-top: var(--cv-sp-2); }
+.livetv-reccard { position: relative; min-width: 0; }
+.livetv-reccard__main {
+  position: relative; display: flex; flex-direction: column; gap: var(--cv-sp-2); width: 100%;
+  padding: 0 0 var(--cv-sp-2); border-radius: var(--cv-r-md); color: var(--cv-text-1); text-align: left;
+}
+.livetv-reccard__main:disabled { cursor: default; }
+.livetv-reccard .livetv-art { width: 100%; border-radius: var(--cv-r-md); }
+.livetv-reccard .livetv-art > .livetv-logo { width: calc(56 * var(--cv-dp)); height: calc(36 * var(--cv-dp)); }
+.livetv-reccard__play {
+  position: absolute; left: 50%; top: 0; aspect-ratio: auto; width: calc(52 * var(--cv-dp)); height: calc(52 * var(--cv-dp));
+  margin: calc(28.125% - 26 * var(--cv-dp)) 0 0 calc(-26 * var(--cv-dp));
+  display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: rgba(10, 10, 12, .62); color: #fff; opacity: 0; transition: opacity var(--cv-dur-fast) var(--cv-ease-standard);
+}
+.livetv-reccard__play svg { width: calc(24 * var(--cv-dp)); height: calc(24 * var(--cv-dp)); }
+.livetv-reccard__bar { position: absolute; left: var(--cv-sp-2); right: var(--cv-sp-2); top: 0; margin-top: calc(56.25% - 12 * var(--cv-dp)); height: calc(4 * var(--cv-dp)); border-radius: var(--cv-r-pill); background: rgba(255, 255, 255, .28); overflow: hidden; }
+.livetv-reccard__bar > i { display: block; height: 100%; background: var(--cv-progress); }
+.livetv-reccard__body { display: flex; flex-direction: column; gap: calc(2 * var(--cv-dp)); padding: 0 calc(var(--cv-hit-min) + var(--cv-sp-1)) 0 var(--cv-sp-1); min-width: 0; }
+.livetv-reccard__title { font: var(--cv-type-label); font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.livetv-reccard__meta { color: var(--cv-text-3); font: var(--cv-type-caption); }
+.livetv-reccard__err { color: var(--cv-danger); font: var(--cv-type-caption); }
+.livetv-reccard.is-failed .livetv-art { opacity: .5; }
+.livetv-reccard__del {
+  position: absolute; right: 0; bottom: var(--cv-sp-1);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--cv-hit-min); height: var(--cv-hit-min); border-radius: 50%; color: var(--cv-text-3);
+}
+.livetv-reccard__del svg { width: var(--cv-icon-md); height: var(--cv-icon-md); }
+.livetv-reccard__main:focus-visible, .livetv-reccard__del:focus-visible { outline: none; box-shadow: var(--cv-focus-ring-shadow); }
+.livetv-reccard__main:focus-visible .livetv-reccard__play { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .livetv-reccard__main:not(:disabled):hover .livetv-reccard__play { opacity: 1; }
+  .livetv-reccard__del:hover { color: var(--cv-danger); background: var(--cv-fill-1); }
+}
+@media (hover: none) { .livetv-reccard__play { opacity: .9; } }
+html.tv .livetv-reccard__main:focus-visible { background: var(--cv-cta); color: var(--cv-cta-ink); box-shadow: none; }
+html.tv .livetv-reccard__main:focus-visible .livetv-reccard__meta { color: var(--cv-cta-ink); }
+.home-recs > .cvs-section-head { margin-top: 0; }
+.home-recs .cvs-live-tag { margin-left: var(--cv-sp-2); }
+.home-recs .cvs-more-link { white-space: nowrap; flex: none; }
+@media (max-width: 600px) { .home-recs .cvs-live-tag { display: none; } }
+@media (max-width: 600px) {
+  .livetv-recstats { padding: var(--cv-sp-3); }
+  .livetv-recline { gap: var(--cv-sp-2); padding: var(--cv-sp-2); }
+  .livetv-recline.is-live { flex-wrap: wrap; }
+  .livetv-recline .livetv-art { width: calc(72 * var(--cv-dp)); }
+  .livetv-recline__when { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .livetv-recline.is-live .livetv-recline__acts { width: 100%; justify-content: flex-start; }
+  .livetv-recline:not(.is-live) .livetv-recline__acts .cv-btn { padding-inline: var(--cv-sp-2); }
+  .livetv-recgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cv-sp-3) var(--cv-sp-2); }
+  .livetv-recgrid--row { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 62%; overflow-x: auto; scrollbar-width: none; }
+  .livetv-reccard__play { width: calc(40 * var(--cv-dp)); height: calc(40 * var(--cv-dp)); margin: calc(28.125% - 20 * var(--cv-dp)) 0 0 calc(-20 * var(--cv-dp)); }
+}

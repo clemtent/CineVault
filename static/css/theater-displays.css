@@ -1,0 +1,25 @@
+/* Keep playback focused on the second screen while its catalogue stays separate. */
+.cv-theater-standby[hidden],
+html[data-cv-theater="output"] :is(#player-mini-btn, #player-pip) {
+  display: none !important;
+}
+
+.cv-theater-standby {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  background: var(--cv-bg);
+  color: var(--cv-text-2);
+  font-size: 1.05rem;
+}
+
+.cv-theater-standby svg {
+  width: 3.5rem;
+  height: 3.5rem;
+  color: var(--cv-accent);
+}
+

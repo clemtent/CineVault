@@ -1,0 +1,127 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Boîtes de dialogue natives (<dialog>) — chargé en dernier.
+   style.css remet margin à 0 sur tout (« * { margin: 0 } ») : un <dialog> modal
+   perdait son centrage automatique et s'ouvrait collé en haut à gauche.
+   :where() = spécificité nulle → les composants qui ont leur propre style priment.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:where(dialog:modal) {
+  margin: auto;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  animation: cv-dialog-in 260ms cubic-bezier(.2, .8, .2, 1);
+}
+:where(dialog)::backdrop {
+  background: rgba(0, 0, 0, .62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: cv-dialog-fade 220ms ease-out;
+}
+@keyframes cv-dialog-in   { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+@keyframes cv-dialog-fade { from { opacity: 0; } }
+
+/* Boîtes simples (connexion d'une TV, signalement, calendrier…) */
+.cv-feature-dialog {
+  width: min(92vw, 30rem);
+  padding: 28px;
+  border: 1px solid var(--cv-stroke-2);
+  border-radius: 18px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--cv-surface-2) 70%, var(--cv-surface-1)), var(--cv-surface-1) 70%);
+  color: var(--cv-text-1);
+  box-shadow: 0 32px 80px -24px #000, inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.cv-feature-dialog--wide { width: min(92vw, 42rem); }
+.cv-feature-dialog h2 {
+  margin: 0 0 6px;
+  padding-right: 8px;
+  font-size: 1.35rem;
+  font-weight: 750;
+  letter-spacing: -.02em;
+}
+.cv-feature-dialog p { margin: 0; color: var(--cv-text-2); font-size: .92rem; line-height: 1.5; }
+.cv-feature-dialog p[role="status"]:empty { display: none; }
+.cv-feature-dialog p[role="status"]:not(:empty) {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--cv-fill-1);
+  color: var(--cv-text-1);
+}
+.cv-feature-dialog form { display: grid; gap: 16px !important; margin-top: 14px; }
+.cv-feature-dialog label {
+  display: grid;
+  gap: 8px;
+  color: var(--cv-text-2);
+  font-size: .82rem;
+  font-weight: 650;
+  letter-spacing: .02em;
+}
+.cv-feature-dialog :is(input, select, textarea) {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--cv-stroke-2);
+  border-radius: 12px;
+  background: var(--cv-bg);
+  color: var(--cv-text-1);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.cv-feature-dialog textarea { resize: vertical; }
+.cv-feature-dialog input[name="code"] {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: .4em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.cv-feature-dialog input[name="code"]::placeholder { color: var(--cv-text-3); opacity: .45; }
+.cv-feature-dialog :is(input, select, textarea):focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--cv-accent) 65%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cv-accent) 16%, transparent);
+}
+/* Rangée de boutons : à droite, l'action principale en dernier. */
+.cv-feature-dialog form > div:last-child,
+.cv-feature-dialog > div:has(> .cv-btn) {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 4px;
+}
+.cv-feature-dialog .cv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--cv-stroke-2);
+  border-radius: 12px;
+  background: var(--cv-fill-1);
+  color: var(--cv-text-1);
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 120ms ease, filter 160ms ease;
+}
+.cv-feature-dialog .cv-btn:hover { background: var(--cv-fill-2); }
+.cv-feature-dialog .cv-btn:active { transform: scale(.97); }
+.cv-feature-dialog .cv-btn--primary {
+  border-color: transparent;
+  background: var(--cv-accent);
+  color: var(--cv-accent-ink);
+}
+.cv-feature-dialog .cv-btn--primary:hover { background: var(--cv-accent-hover); }
+.cv-feature-dialog .cv-btn:disabled { opacity: .5; cursor: default; transform: none; }
+.cv-feature-dialog .cv-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--cv-accent) 45%, transparent); }
+.cv-feature-dialog ul { margin: 14px 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.cv-feature-dialog li { padding: 10px 12px; border-radius: 10px; background: var(--cv-fill-1); }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(dialog:modal), :where(dialog)::backdrop { animation: none; }
+}
+html:is(.perf, .cv-reduce-motion) :where(dialog:modal),
+body.no-animations :where(dialog:modal) { animation: none; }

@@ -1,0 +1,37 @@
+/* Fiche d’album intégrée à la page et au même verre que le lecteur. */
+.music-album-page-backdrop{display:none;position:fixed;inset:0;z-index:var(--cv-z-base);pointer-events:none;overflow:hidden;background:var(--cv-music-neutral-bg)}
+#view-music.active:has(.music-album-panorama)>.music-album-page-backdrop:not([hidden]){display:block}
+.music-album-page-backdrop .music-panorama-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.42;filter:blur(12px) saturate(.85);mask-image:none;transform:scale(1.06);z-index:var(--cv-z-base)}
+.music-album-page-backdrop::after{content:'';position:absolute;inset:0;background:var(--cv-album-page-veil);z-index:var(--cv-z-raised)}
+#views-wrap>#view-music.music-detail-open:has(.music-album-panorama){padding:calc(var(--cv-shell-top) + var(--cv-sp-6)) clamp(var(--cv-sp-4),4vw,var(--cv-sp-8)) calc(180px + var(--cv-tabbar-h));scroll-padding-bottom:calc(180px + var(--cv-tabbar-h));background:var(--cv-music-neutral-bg)}
+#view-music .music-album-panorama{position:relative;isolation:auto;width:100%;max-width:1280px;min-height:0;margin:0 auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+#view-music .music-album-panorama::before{display:none}
+#view-music .music-album-panorama .music-panorama-hero{display:grid;grid-template-columns:minmax(180px,280px) minmax(0,1fr);align-items:center;min-height:0;gap:clamp(24px,4vw,60px);padding:var(--cv-sp-4) 0 var(--cv-sp-7);margin:0}
+#view-music .music-panorama-hero .malbum-head-info{grid-column:2;grid-row:1;width:100%;max-width:none;padding:0;align-self:center}
+#view-music .music-panorama-hero .music-album-physical{grid-column:1;grid-row:1;width:100%;max-width:none;margin:0;padding:0;align-self:center;filter:drop-shadow(var(--cv-panorama-object-shadow))}
+#view-music .music-panorama-hero .music-album-scene{width:100%;aspect-ratio:1}
+#view-music .music-panorama-hero .malbum-head-name{max-width:100%;margin:var(--cv-sp-3) 0 var(--cv-sp-4);font-size:var(--cv-album-page-title-size);font-weight:750;line-height:1.08;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:anywhere}
+#view-music .music-panorama-eyebrow{font:var(--cv-type-overline);letter-spacing:.15em;color:var(--cv-text-2)}
+#view-music .music-panorama-hero .malbum-head-artist{font:var(--cv-type-body);margin:0 0 var(--cv-sp-5);color:var(--cv-panorama-ink)}
+#view-music .music-panorama-actions{gap:var(--cv-sp-4)}
+#view-music .music-panorama-hero .malbum-head-play{min-height:var(--cv-btn-h-lg);padding:var(--cv-sp-3) var(--cv-sp-5);font:var(--cv-type-label);border-radius:var(--cv-r-pill);box-shadow:var(--cv-e1)}
+.music-album-edition-tools{display:flex;align-items:center;flex-wrap:wrap;gap:var(--cv-sp-2);margin-top:var(--cv-sp-4)}
+.music-album-edition-tools:empty{display:none}
+.music-album-edition-tools .cv-edition-format-switch{display:inline-flex;align-items:center;gap:var(--cv-sp-1);margin:0;padding:var(--cv-sp-1);border:1px solid var(--cv-stroke-2);border-radius:var(--cv-r-pill);background:var(--cv-fill-1)}
+.music-album-edition-tools :is(.cv-cd-toggle,.cv-edition-details,[data-cv-format-choice]){position:static;display:inline-flex;align-items:center;justify-content:center;min-height:var(--cv-btn-h-sm);margin:0;padding:var(--cv-sp-2) var(--cv-sp-3);border:1px solid var(--cv-stroke-2);border-radius:var(--cv-r-pill);background:var(--cv-fill-1);color:var(--cv-text-2);font:var(--cv-type-caption);cursor:pointer}
+.music-album-edition-tools [data-cv-format-choice]{border-color:transparent;background:transparent}
+.music-album-edition-tools [data-cv-format-choice][aria-pressed=true]{background:var(--cv-fill-3);color:var(--cv-text-1);border-color:var(--cv-stroke-3)}
+.music-album-edition-tools :is(.cv-cd-toggle,.cv-edition-details):hover{background:var(--cv-fill-2);color:var(--cv-text-1)}
+.music-album-edition-tools button:focus-visible{outline:none;box-shadow:var(--cv-focus-ring-shadow)}
+.music-album-edition-tools [hidden]{display:none}
+#view-music .music-panorama-list{margin:0;padding:var(--cv-sp-4);border:1px solid var(--cv-stroke-2);border-radius:var(--cv-r-xl);background:var(--cv-album-page-panel);box-shadow:var(--cv-music-controls-sheen);backdrop-filter:var(--cv-glass-filter-sheet)}
+#view-music .music-panorama-list-heading{padding:var(--cv-sp-2) var(--cv-sp-3) var(--cv-sp-4);gap:var(--cv-sp-4)}
+#view-music .music-panorama-list-heading>span{font:var(--cv-type-caption);text-transform:none;letter-spacing:normal}
+#view-music .music-panorama-list .mtrack{margin-top:var(--cv-sp-1);padding:var(--cv-sp-3);border:1px solid transparent;border-bottom-color:var(--cv-stroke-1);border-radius:var(--cv-r-md);transform:none;background:transparent}
+#view-music .music-panorama-list .mtrack:is(:hover,:focus-visible){background:var(--cv-fill-1);transform:none}
+#view-music .music-panorama-list .mtrack.playing{background:color-mix(in srgb,var(--cv-accent) 9%,transparent);border-color:var(--cv-stroke-2);transform:none}
+#view-music .music-panorama-list .mtrack.playing .mtrack-title{color:var(--cv-text-1)}
+@media(min-width:1800px){#view-music .music-album-panorama{max-width:1440px}#view-music .music-panorama-hero .music-album-physical{width:100%}}
+@media(max-width:700px){#views-wrap>#view-music.music-detail-open:has(.music-album-panorama){padding-top:calc(var(--cv-shell-top) + var(--cv-sp-4))}#view-music .music-album-panorama .music-panorama-hero{grid-template-columns:1fr;gap:var(--cv-sp-4);padding:0 0 var(--cv-sp-5)}#view-music .music-panorama-hero .music-album-physical{grid-column:1;grid-row:1;width:min(220px,80%);justify-self:center}#view-music .music-panorama-hero .malbum-head-info{grid-column:1;grid-row:2;text-align:center}#view-music .music-panorama-hero .malbum-head-name{font-size:var(--cv-album-page-mobile-title-size);margin-block:var(--cv-sp-3)}#view-music .music-panorama-actions,.music-album-edition-tools{justify-content:center}#view-music .music-panorama-hero .malbum-head-artist{margin-bottom:var(--cv-sp-4)}#view-music .music-panorama-list{padding:var(--cv-sp-3)}#view-music .music-panorama-list .mtrack{padding:var(--cv-sp-2);gap:var(--cv-sp-2)}.music-album-page-backdrop .music-panorama-backdrop{filter:blur(10px) saturate(.8)}}
+@media(prefers-reduced-transparency:reduce){#view-music .music-panorama-list{backdrop-filter:none;background:var(--cv-surface-1)}}
+html.perf #view-music .music-panorama-list,html.tv #view-music .music-panorama-list{backdrop-filter:none;background:var(--cv-surface-1)}

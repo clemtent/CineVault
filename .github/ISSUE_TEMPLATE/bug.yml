@@ -1,0 +1,42 @@
+name: Bug report / Signaler un bogue
+description: Something does not work / Quelque chose ne marche pas
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste passwords, API keys or personal data.
+        Ne colle jamais de mot de passe, de clé ou de donnée personnelle.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Qu'est-il arrivé ?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Étapes pour le reproduire
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where? / Où ?
+      options:
+        - Web player / Lecteur web
+        - Android
+        - Android TV
+        - Windows player / Lecteur Windows
+        - CinéVault Lite
+        - Server or console / Serveur ou console
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version

@@ -1,0 +1,190 @@
+/* Habillage doux : affiches nettes, détails au survol, apparitions discrètes.
+   Hors TV (la télécommande garde ses cartes et son focus). */
+
+/* ── Cartes : l'affiche seule, le reste au survol ou au focus ─────────── */
+html:not(.tv) body .cv-card--immersive .cv-card__link { border-color: transparent; box-shadow: none; }
+html:not(.tv) body .cv-card--immersive .cv-card__art::after,
+html:not(.tv) body .cv-card--immersive .cv-card__caption,
+html:not(.tv) body .cv-card--immersive .cv-card__actions .cv-card__immersive-play {
+  opacity: 0; transition: opacity .25s ease, translate .25s cubic-bezier(.2, .7, .2, 1);
+}
+html:not(.tv) body .cv-card--immersive .cv-card__caption,
+html:not(.tv) body .cv-card--immersive .cv-card__actions .cv-card__immersive-play { translate: 0 8px; }
+html:not(.tv) body .cv-card--immersive .cv-card__actions .cv-card__immersive-play { pointer-events: none; }
+html:not(.tv) body .cv-card--immersive .cv-card__art { transition: translate .3s cubic-bezier(.2, .7, .2, 1); }
+html:not(.tv) body .cv-card--immersive .cv-card__img { transition: scale .5s cubic-bezier(.2, .7, .2, 1), opacity .3s ease; }
+html:not(.tv) body .cv-card--immersive:focus-within .cv-card__art::after,
+html:not(.tv) body .cv-card--immersive:focus-within .cv-card__caption { opacity: 1; translate: none; }
+html:not(.tv) body .cv-card--immersive:focus-within .cv-card__actions .cv-card__immersive-play { opacity: 1; translate: none; pointer-events: auto; }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.tv) body .cv-card--immersive:hover .cv-card__art::after,
+  html:not(.tv) body .cv-card--immersive:hover .cv-card__caption { opacity: 1; translate: none; }
+  html:not(.tv) body .cv-card--immersive:hover .cv-card__actions .cv-card__immersive-play { opacity: 1; translate: none; pointer-events: auto; }
+  html:not(.tv) body .cv-card--immersive:hover .cv-card__img { scale: 1.06; }
+  html:not(.tv) body .cv-card--immersive .cv-card__link { transition: translate .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease; }
+  html:not(.tv) body .cv-card--immersive:hover .cv-card__link { translate: 0 -5px; box-shadow: 0 16px 34px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .16); }
+  html:not(.tv) body .cv-card--immersive:hover .cv-card__actions { translate: 0 -5px; }
+}
+/* Au doigt : un appui ouvre la fiche, où se trouvent tous les boutons. */
+@media (hover: none) {
+  html:not(.tv) body .cv-card--immersive .cv-card__actions .cv-card__immersive-play,
+  html:not(.tv) body .cv-card--immersive .cv-card__qbtns { display: none; }
+}
+
+/* ── Accueil ──────────────────────────────────────────────────────────── */
+html:not(.tv) body #view-home .cv-row__sub { display: none; }
+html:not(.tv) body #view-home .cv-row__head { margin-bottom: 10px; }
+html:not(.tv) body #view-home .cv-row__more { opacity: .62; transition: opacity .2s ease; }
+html:not(.tv) body #view-home .cv-row:hover .cv-row__more,
+html:not(.tv) body #view-home .cv-row__more:focus-visible { opacity: 1; }
+html:not(.tv) body #view-home #hero,
+html:not(.tv) body #view-home #home-resume:has(.cv-resume-immersive) { border-color: transparent; box-shadow: 0 22px 60px rgba(0, 0, 0, .38); }
+html:not(.tv) body #view-home #home-resume { border-color: var(--cv-stroke-1); }
+html:not(.tv) body #view-home .cv-spot { box-shadow: 0 18px 46px rgba(0, 0, 0, .34); }
+/* Le texte de la bannière arrive en cascade à l'ouverture. */
+html:not(.tv) body #view-home #hero[data-ready] .cv-billboard__content > * { animation: cv-soft-fade .18s ease both; }
+
+@keyframes cv-soft-rise { from { opacity: 0; translate: 0 18px; } }
+@media (prefers-reduced-motion: reduce) {
+  html:not(.tv) body .cv-card--immersive * { transition: none !important; }
+  html:not(.tv) body #view-home :is(.cv-home-arrival, #home-resume, #hero .cv-billboard__content > *) { animation: none !important; }
+}
+html:is(.perf, .cv-reduce-motion) body .cv-card--immersive *, body.no-animations .cv-card--immersive * { transition: none !important; }
+html:is(.perf, .cv-reduce-motion) body #view-home :is(.cv-home-arrival, #home-resume, #hero .cv-billboard__content > *),
+body.no-animations #view-home :is(.cv-home-arrival, #home-resume, #hero .cv-billboard__content > *) { animation: none !important; }
+
+/* ── Recherche ──────────────────────────────────────────────── */
+html:not(.tv) #search-overlay .cv-sr-row,
+html:not(.tv) #search-overlay .cv-sr-card {
+  border-radius: 14px;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+  animation: cv-soft-in .32s cubic-bezier(.2,.7,.2,1) both;
+}
+html:not(.tv) #search-overlay .cv-sr-grid > :nth-child(2),
+html:not(.tv) #search-overlay .cv-sr-list > :nth-child(2) { animation-delay: .03s; }
+html:not(.tv) #search-overlay .cv-sr-grid > :nth-child(3),
+html:not(.tv) #search-overlay .cv-sr-list > :nth-child(3) { animation-delay: .06s; }
+html:not(.tv) #search-overlay .cv-sr-grid > :nth-child(4),
+html:not(.tv) #search-overlay .cv-sr-list > :nth-child(4) { animation-delay: .09s; }
+html:not(.tv) #search-overlay .cv-sr-grid > :nth-child(n+5),
+html:not(.tv) #search-overlay .cv-sr-list > :nth-child(n+5) { animation-delay: .12s; }
+html:not(.tv) #search-overlay .cv-sr-chip:active,
+html:not(.tv) #search-overlay .cv-sr-row:active { transform: scale(.985); }
+html:not(.tv) #search-overlay .cv-explorer__preview-card { animation: cv-soft-in .28s ease both; }
+html:not(.tv) #search-overlay .cv-explorer__art img { animation: cv-soft-fade .45s ease both; }
+@keyframes cv-soft-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes cv-soft-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  html:not(.tv) #search-overlay :is(.cv-sr-row, .cv-sr-card, .cv-explorer__preview-card, .cv-explorer__art img) { animation: none; transition: none; }
+}
+html:is(.perf, .cv-reduce-motion) #search-overlay :is(.cv-sr-row, .cv-sr-card, .cv-explorer__preview-card, .cv-explorer__art img),
+body.no-animations #search-overlay :is(.cv-sr-row, .cv-sr-card, .cv-explorer__preview-card, .cv-explorer__art img) { animation: none; transition: none; }
+
+html:not(.tv) #search-overlay .cv-sr-row[data-prov="sagas"] .cv-sr-row__cover { object-fit: cover; padding: 0; }
+
+/* ── Menus et paramètres ────────────────────────────────────── */
+/* Téléphone : un choix trop large passe sous son libellé au lieu de l'écraser. */
+@media (max-width: 599px) {
+  html:not(.tv) .cv-setting { flex-wrap: wrap; row-gap: 10px; }
+  html:not(.tv) .cv-setting__text { flex: 1 1 180px; }
+  html:not(.tv) .cv-setting .cv-select { max-width: 100%; margin-left: auto; }
+  html:not(.tv) .cv-setting .cv-select select { max-width: 100%; text-overflow: ellipsis; }
+}
+html:not(.tv) .cv-setting { transition: background .18s ease; }
+html:not(.tv) .cvs-set-panel { border-color: transparent; box-shadow: 0 18px 48px rgba(0,0,0,.28); }
+.uqp-ip-noart { display: block; aspect-ratio: 2 / 3; width: 100%; border-radius: 8px; background: var(--cv-surface-2, #1c1c1f); }
+
+/* Menu « Plus » (téléphone) : des tuiles, tout sur un écran. */
+@media (max-width: 899px) {
+  html:not(.tv) .cv-more-sheet__group:not(.hidden):not(.cv-lib-hidden) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  html:not(.tv) .cv-more-sheet__group > .cv-more-sheet__overline { grid-column: 1 / -1; }
+  html:not(.tv) .cv-more-sheet__group > .cv-more-sheet__row {
+    position: relative; flex-direction: column; justify-content: flex-start; align-items: center; gap: 8px;
+    min-height: 0; margin: 0; padding: 14px 6px 12px; border-radius: 16px; background: rgba(255,255,255,.045);
+    text-align: center; font-size: 12.5px; line-height: 1.25; transition: transform .14s ease, background .14s ease;
+  }
+  html:not(.tv) .cv-more-sheet__group > .cv-more-sheet__row:active { transform: scale(.96); background: rgba(255,255,255,.09); }
+  html:not(.tv) .cv-more-sheet__group > .cv-more-sheet__row > :nth-child(3) { position: absolute; top: 8px; right: 8px; }
+}
+
+/* ── Toutes les sections : entrée en douceur, en-têtes moins encadrés ── */
+html:not(.tv) .view.active { animation: cv-soft-fade .12s ease backwards; }
+html:not(.tv) .cv-section-nav { border-color: transparent; box-shadow: 0 14px 40px rgba(0,0,0,.26); }
+@media (prefers-reduced-motion: reduce) {
+  html:not(.tv) .view.active, html:not(.tv) .view.active .cv-section-nav { animation: none; }
+}
+html:is(.perf, .cv-reduce-motion) .view.active, html:is(.perf, .cv-reduce-motion) .view.active .cv-section-nav,
+body.no-animations .view.active, body.no-animations .view.active .cv-section-nav { animation: none; }
+
+/* Le badge (« Nouveau »…) garde toute sa largeur au repos ; au survol ou au focus,
+   il laisse la place aux boutons en haut à droite. */
+html:not(.tv) body .cv-card--immersive .cv-card__badge-a { transition: opacity .2s ease; }
+html:not(.tv) body .cv-card--immersive:focus-within .cv-card__badge-a { opacity: 0; }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.tv) body .cv-card--immersive:hover .cv-card__badge-a { opacity: 0; }
+}
+
+/* ── Accueil : « À écouter », radios et bilan, habillés comme les autres rangées ── */
+html:not(.tv) body #view-home #home-lounge#home-lounge { grid-template-columns: minmax(0,1fr); gap: var(--cv-sp-8); }
+html:not(.tv) body #view-home #home-lounge#home-lounge > * { grid-column: 1 / -1; }
+html:not(.tv) body #view-home #home-lounge#home-lounge .cv-home-panel { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+html:not(.tv) body #view-home #home-lounge .cv-home-overline { display: none; }
+html:not(.tv) body #view-home #home-lounge .cv-home-panel-head { justify-content: flex-start; gap: var(--cv-sp-4); margin-bottom: 10px; }
+html:not(.tv) body #view-home #home-lounge#home-lounge :is(.cv-home-panel-head h2, .cv-row__title) { margin: 0; font: var(--cv-type-headline-sm, var(--cv-type-title)); font-size: clamp(18px, 1.3vw, 22px); font-weight: 800; letter-spacing: -.015em; }
+html:not(.tv) body #view-home #home-lounge .rd-home__head { justify-content: flex-start; gap: var(--cv-sp-4); }
+html:not(.tv) body #view-home #home-lounge .rd-home__title svg { display: none; }
+html:not(.tv) body #view-home #home-lounge .cv-home-music-track { grid-auto-columns: clamp(140px, 11vw, 200px); gap: 16px; justify-content: start; }
+html:not(.tv) body #view-home #home-lounge .cv-home-album-art { border: 0; border-radius: 12px; transition: translate .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease; }
+html:not(.tv) body #view-home #home-lounge .cv-home-album-open { opacity: 0; translate: 0 8px; width: 44px; height: 44px; right: 10px; bottom: 10px; border: 0; background: var(--cv-text-1); color: var(--cv-bg); transition: opacity .25s ease, translate .25s ease; }
+html:not(.tv) body #view-home #home-lounge .cv-home-album-open svg { width: 20px; height: 20px; }
+html:not(.tv) body #view-home #home-lounge .cv-home-album:is(:hover, :focus-visible) .cv-home-album-art { translate: 0 -4px; box-shadow: 0 14px 30px rgba(0,0,0,.45); }
+html:not(.tv) body #view-home #home-lounge .cv-home-album:is(:hover, :focus-visible) .cv-home-album-open { opacity: 1; translate: none; }
+html:not(.tv) body #view-home #home-lounge#home-lounge .rd-home__grid { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; }
+html:not(.tv) body #view-home #home-lounge#home-lounge .rd-hcard { position: relative; display: block; min-height: 0; border: 1px solid var(--cv-stroke-1); border-radius: 16px; background: var(--cv-surface-1); box-shadow: none; transition: transform .2s ease, background-color .2s ease; }
+html:not(.tv) body #view-home #home-lounge#home-lounge .rd-hcard.is-current { border-color: color-mix(in srgb, var(--cv-accent) 55%, transparent); background: color-mix(in srgb, var(--cv-accent) 12%, var(--cv-surface-1)); }
+html:not(.tv) body #view-home #home-lounge#home-lounge .rd-hcard__main { width: 100%; flex-direction: row; align-items: center; gap: 14px; padding: 12px 72px 12px 12px; }
+html:not(.tv) body #view-home #home-lounge#home-lounge .rd-logo--home { width: 72px; height: 72px; border-radius: 12px; }
+html:not(.tv) body #view-home #home-lounge#home-lounge .rd-hcard__meta { flex: 1; min-width: 0; gap: 3px; }
+html:not(.tv) body #view-home #home-lounge#home-lounge .rd-hcard__name { order: 1; font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
+html:not(.tv) body #view-home #home-lounge#home-lounge .rd-hcard__now { order: 2; font-size: 12.5px; line-height: 1.4; }
+html:not(.tv) body #view-home #home-lounge#home-lounge .rd-hcard__now span { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
+html:not(.tv) body #view-home #home-lounge#home-lounge .rd-hcard__sub { order: 2; font-size: 12.5px; }
+html:not(.tv) body #view-home #home-lounge#home-lounge .rd-hcard__live { order: 3; margin-top: 3px; font-size: 10px; }
+html:not(.tv) body #view-home #home-lounge#home-lounge .rd-hcard__play { position: absolute; right: 14px; top: 50%; bottom: auto; margin: 0; width: 46px; height: 46px; transform: translateY(-50%); }
+@media (hover: hover) and (pointer: fine) { html:not(.tv) body #view-home #home-lounge#home-lounge .rd-hcard:hover { transform: translateY(-3px); background: var(--cv-surface-2); } }
+html:not(.tv) body #view-home #home-lounge .recap-nudge { justify-self: start; width: min(100%, 520px); }
+html:not(.tv) body #view-home .cv-home-music-shelf::after { display: none; }
+html:not(.tv) body #view-home #home-music#home-music .cv-home-album strong { min-height: 0; margin-top: 10px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+html:not(.tv) body #view-home #home-music#home-music .cv-home-album-sub { margin-top: 2px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+
+
+/* ── Accueil : « Reprendre » en grandes vignettes, tout sur l'image ── */
+html:not(.tv) body #view-home .ip-row:not(.is-skeleton) .cv-row__track { grid-auto-columns: clamp(270px, 25vw, 440px); gap: 16px; }
+html:not(.tv) body #view-home .ip-row .cv-card--landscape .cv-card__link { position: relative; border-radius: 14px; }
+html:not(.tv) body #view-home .ip-row .cv-card--landscape .cv-card__art { border-radius: 14px; }
+html:not(.tv) body #view-home .ip-row .cv-card--landscape .cv-card__art::after { background: linear-gradient(0deg, rgb(0 0 0 / .9), rgb(0 0 0 / .45) 38%, transparent 66%); }
+html:not(.tv) body #view-home .ip-row .cv-card--landscape :is(.cv-card__title, .cv-card__meta) { position: absolute; left: 16px; right: 16px; z-index: 2; margin: 0; translate: none; text-shadow: 0 1px 8px rgb(0 0 0 / .7); pointer-events: none; }
+html:not(.tv) body #view-home .ip-row .cv-card--landscape .cv-card__title { bottom: 38px; padding: 0; color: #fff; font-size: 17px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html:not(.tv) body #view-home .ip-row .cv-card--landscape .cv-card__meta { bottom: 19px; color: rgb(255 255 255 / .78); }
+html:not(.tv) body #view-home .ip-row .cv-card--landscape .cv-card__progress { left: 16px; right: 16px; bottom: 10px; z-index: 4; height: 4px; border-radius: 4px; overflow: hidden; }
+html:not(.tv) body #view-home .ip-row .cv-card--landscape .cv-card__playdisc { z-index: 4; top: 40%; border: 0; background: #fff; color: #000; }
+@media (hover: none) {
+  html:not(.tv) body #view-home .ip-row .cv-card--landscape .cv-card__actions { top: 0; bottom: auto; height: auto; padding: 8px; }
+  html:not(.tv) body #view-home .ip-row .cv-card--landscape .cv-card__qbtn { background: var(--cv-surface-overlay); }
+}
+@media (max-width: 599px) { html:not(.tv) body #view-home .ip-row:not(.is-skeleton) .cv-row__track { grid-auto-columns: 84%; } }
+
+/* ── Fluidité : pas de verre flou sur les grandes barres ── */
+html:not(.tv) body #topbar.cv-topbar#topbar { -webkit-backdrop-filter: none; backdrop-filter: none; }
+html:not(.tv) body #topbar.cv-topbar#topbar.is-scrolled { background-color: color-mix(in srgb, var(--cv-bg) 96%, transparent); }
+html:not(.tv) body #sidebar.cv-rail#sidebar { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: color-mix(in srgb, var(--cv-bg) 97%, var(--cv-text-1) 1%); }
+
+/* ── Films / Séries : la grille prend tout l'écran (la barre est dans catalog-cine.css) ── */
+html:not(.tv) #views-wrap :is(#movies-grid, #series-grid) { max-width: none; }
+
+/* Grosse bibliothèque : les affiches hors écran ne sont pas calculées (fiche et changement de page
+   2 à 4 fois plus rapides). Au survol ou au clavier, la carte redevient normale : rien n'est coupé. */
+html:not(.tv) #views-wrap :is(#movies-grid, #series-grid) > .cv-card:not(:hover):not(:focus-within) {
+  content-visibility: auto; contain-intrinsic-size: auto calc(150px * var(--cv-card-scale, 1)) auto calc(285px * var(--cv-card-scale, 1)); overflow-clip-margin: 24px;
+}
+html:not(.tv) #views-wrap :is(#movies-grid, #series-grid).cat-grid--cinema > .cv-card { contain-intrinsic-size: auto calc(240px * var(--cv-card-scale, 1)) auto calc(420px * var(--cv-card-scale, 1)); }

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Applications CinéVault</title>
+  <meta name="description" content="Choisis le lecteur CinéVault pour Windows, Android, Android TV ou le navigateur, puis connecte-le à ton serveur.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0A0A09">
+  <link rel="icon" href="../favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="cinema/693134-scene.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="vitrine.css?v=20261214v11">
+  <script>(function(d){var l,q;try{q=new URLSearchParams(location.search).get('lang');if(q==='fr'||q==='en')localStorage.setItem('cv-lang',q);l=q||localStorage.getItem('cv-lang')}catch(e){}if(l!=='fr'&&l!=='en'){var n=(navigator.languages&&navigator.languages[0])||navigator.language||'fr';l=/^fr\b/i.test(n)?'fr':'en'}d.classList.add('js');d.setAttribute('data-lang',l);if(l==='en'){d.lang='en';d.classList.add('i18n-wait');setTimeout(function(){d.classList.remove('i18n-wait')},3000)}})(document.documentElement);</script>
+  <script src="i18n.js?v=20261214v5" defer></script>
+  <script src="vitrine.js?v=20261214v8" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.9v14.2a.9.9 0 0 0 1.37.77l11.3-7.1a.9.9 0 0 0 0-1.54L8.37 4.13A.9.9 0 0 0 7 4.9z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-account" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+      <symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M8 4v16M16 4v16M3.5 9H8M3.5 15H8M16 9h4.5M16 15h4.5"/></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.6l11-2.1V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+      <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="12.5" rx="2.5"/><path d="M8 21h8M12 17.5V21"/></symbol>
+      <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.4 5.4a9.3 9.3 0 0 0 0 13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2"/></symbol>
+      <symbol id="i-radio" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="m7 8 10-4.5"/><circle cx="15.5" cy="14" r="2.5"/><path d="M6.5 12.5h4M6.5 15.5h4"/></symbol>
+      <symbol id="i-clips" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/></symbol>
+      <symbol id="i-plane" viewBox="0 0 24 24"><path d="M12 2.8c.8 0 1.4.7 1.4 1.5V9.2l6.8 4v2l-6.8-2.1v4.5l2.1 1.6v1.9L12 20.2l-3.5.9v-1.9l2.1-1.6v-4.5l-6.8 2.1v-2l6.8-4V4.3c0-.8.6-1.5 1.4-1.5z"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 20a6 6 0 0 1 12 0M15.5 5.4a3.3 3.3 0 0 1 0 6.3M17.6 14.3A6 6 0 0 1 21 20"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01M12 7.5h5M12 16.5h5"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2.2"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
+      <symbol id="i-windows" viewBox="0 0 24 24"><path d="M4 5.8 10.6 4.9v6.5H4zM12.6 4.6 20 3.6v7.8h-7.4zM4 13.2h6.6v6.5L4 18.8zM12.6 13.2H20V21l-7.4-1z"/></symbol>
+      <symbol id="i-android" viewBox="0 0 24 24"><path d="M5.5 16.5v-3a6.5 6.5 0 0 1 13 0v3zM7.6 8.6 5.8 6M16.4 8.6 18.2 6M9.5 12.8h.01M14.5 12.8h.01"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M11 18.5h2"/></symbol>
+      <symbol id="i-devices" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="14" height="10" rx="1.8"/><path d="M6 18.5h6M9.5 14.5v4"/><rect x="15.5" y="9" width="6" height="11" rx="1.6"/></symbol>
+      <symbol id="i-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-rewind" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2"/><path d="M3.5 4.5v4.3h4.3M12 8v4.4l2.8 1.8"/></symbol>
+      <symbol id="i-guide" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M3 14.8h18M9 4v16"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+      <symbol id="i-cast" viewBox="0 0 24 24"><path d="M3 8V6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4M3 20h.01"/></symbol>
+      <symbol id="i-widgets" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></symbol>
+      <symbol id="i-remote" viewBox="0 0 24 24"><rect x="7.5" y="2.5" width="9" height="19" rx="4.5"/><circle cx="12" cy="8" r="2"/><path d="M10.5 13.5h.01M13.5 13.5h.01M10.5 16.5h.01M13.5 16.5h.01"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18.5h2M18.5 14h1.5"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5 13.8 9a2 2 0 0 0 1.2 1.2l5.5 1.8-5.5 1.8a2 2 0 0 0-1.2 1.2L12 20.5 10.2 15A2 2 0 0 0 9 13.8L3.5 12 9 10.2A2 2 0 0 0 10.2 9z"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 20v-6M5 10V4M12 20v-8M12 8V4M19 20v-4M19 12V4M3 14h4M10 8h4M17 16h4"/></symbol>
+      <symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M4 6h16M4 11h11M4 16h7"/><circle cx="17.5" cy="17" r="2.5"/><path d="M20 17V9.5"/></symbol>
+      <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 15.5-5-5-9 9"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-subtitles" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 12.5h4M13 12.5h4M7 15.5h7"/></symbol>
+      <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4" height="6.5" rx="1.6"/></symbol>
+      <symbol id="i-skip-back" viewBox="0 0 24 24"><path d="M18 5.5v13L8.5 12zM6 5.5v13"/></symbol>
+      <symbol id="i-skip-next" viewBox="0 0 24 24"><path d="M6 5.5v13l9.5-6.5zM18 5.5v13"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.2a1.7 1.7 0 0 0-1.7-1.7H6.2a1.7 1.7 0 0 0-1.7 1.7v7.6a1.7 1.7 0 0 0 1.7 1.7h2.3"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 15.9a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7M12 17.2h.01"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 17h.01"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#contenu">Passer au contenu</a>
+
+  <header class="top" data-top>
+    <div class="wrap top-inner">
+      <a class="brand" href="index.html" aria-label="CinéVault, accueil">
+        <img src="../favicon-64.png" width="34" height="34" alt="">
+        <span class="brand-word"><span class="brand-cine">Ciné</span><span class="brand-vault">Vault</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="index.html#fonctionnalites">Fonctionnalités</a>
+        <a href="index.html#tv">TV en direct</a>
+        <a href="index.html#musique">Musique</a>
+        <a href="applications.html" aria-current="page">Applications</a>
+        <a href="guide.html">Guide</a>
+        <div class="nav-extra">
+          <a class="btn btn-glass" href="/#/profil"><svg class="i" aria-hidden="true"><use href="#i-account"/></svg>Mon compte</a>
+        </div>
+      </nav>
+      <div class="top-actions">
+        <div class="lang" role="group" aria-label="Langue">
+          <button type="button" data-lang="fr" lang="fr" title="Français" aria-pressed="true">FR</button>
+          <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-ghost btn-sm account" href="/#/profil" aria-label="Mon compte"><svg class="i" aria-hidden="true"><use href="#i-account"/></svg><span>Mon compte</span></a>
+        <a class="btn btn-gold btn-sm" href="/#/" aria-label="Ouvrir le lecteur"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Ouvrir le lecteur</span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu" data-menu>
+          <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <section class="page-hero" aria-labelledby="apps-title">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="wrap page-hero-inner">
+        <div class="page-hero-copy">
+          <nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><svg class="i" aria-hidden="true"><use href="#i-next"/></svg><span aria-current="page">Applications</span></nav>
+          <h1 id="apps-title" data-i18n="a-title">Les lecteurs <span class="gold-text">CinéVault.</span></h1>
+          <p class="lede">Ouvre ta médiathèque dans ce navigateur ou choisis une application pour ton PC, ton téléphone ou la télé du salon.</p>
+          <div class="cta-row">
+            <a class="btn btn-gold btn-lg" href="/#/"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Ouvrir le lecteur Web</a>
+            <a class="btn btn-glass btn-lg" href="#lecteurs"><svg class="i" aria-hidden="true"><use href="#i-devices"/></svg>Comparer les applications</a>
+          </div>
+        </div>
+        <div class="page-hero-visual" aria-hidden="true">
+          <div class="devices">
+            <div class="dv-tv"><div class="dv-screen"><img src="cinema/693134-scene.jpg" alt="" width="1280" height="720" fetchpriority="high" decoding="async"><span class="dv-ui"><b>Dune : Deuxième partie</b><i><em style="width:44%"></em></i></span></div></div>
+            <div class="dv-laptop"><div class="dv-screen"><img src="cinema/100088-scene.jpg" alt="" width="1280" height="720" decoding="async"><span class="dv-ui"><b>The Last of Us</b><i><em style="width:71%"></em></i></span></div><span class="dv-base"></span></div>
+            <div class="dv-phone"><div class="dv-screen"><img src="cinema/1184918-scene.jpg" alt="" width="1280" height="720" decoding="async"><span class="dv-ui"><b>Le Robot sauvage</b><i><em style="width:28%"></em></i></span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="lecteurs" aria-labelledby="readers-title">
+      <div class="wrap">
+        <header class="head head-center" data-reveal>
+          <p class="eyebrow">Windows · Android · Android TV · Web</p>
+          <h2 id="readers-title">Choisir par appareil.</h2>
+          <p>Chaque lecteur se connecte à ton serveur&nbsp;: avec ton compte, tu retrouves tes bibliothèques, tes favoris et ta progression.</p>
+        </header>
+        <div class="apps">
+          <article class="app-card card" id="windows" data-reveal>
+            <div class="app-top"><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-windows"/></svg></span><div><h3>Windows</h3><small>Lecteur de bureau</small></div></div>
+            <p>Garde ta vidéo ou ta musique à portée de main grâce à la fenêtre flottante du lecteur de bureau.</p>
+            <ul class="facts"><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Installe le lecteur ou utilise la version portable.</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Prépare tes téléchargements pour une lecture hors ligne.</span></li></ul>
+            <ul class="tags"><li>Fenêtre flottante</li><li>Hors ligne</li></ul>
+            <div class="cta-row"><button type="button" class="btn btn-glass" data-entry="download" data-platform="windows" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Télécharger pour Windows</button></div>
+          </article>
+          <article class="app-card card" id="android" data-reveal>
+            <div class="app-top"><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><div><h3>Android</h3><small>Téléphone et tablette</small></div></div>
+            <p>Sur téléphone ou tablette, reprends un épisode depuis l’accueil et bascule en plein écran.</p>
+            <ul class="facts"><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Installe le fichier APK sur ton appareil Android.</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Entre l’adresse de ton serveur au premier lancement.</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Widgets d’écran d’accueil, diffusion vers la télé et contrôles sur l’écran verrouillé.</span></li></ul>
+            <ul class="tags"><li>Widgets</li><li>Chromecast</li><li>Hors ligne</li><li>Image dans l’image</li></ul>
+            <div class="cta-row"><button type="button" class="btn btn-glass" data-entry="download" data-platform="android" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Télécharger pour Android</button></div>
+          </article>
+          <article class="app-card card" id="android-tv" data-reveal>
+            <div class="app-top"><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-tv"/></svg></span><div><h3>Android TV</h3><small>Télé et boîtier</small></div></div>
+            <p>Choisis ta série avec les flèches de la télécommande, puis lance l’épisode avec la touche OK.</p>
+            <ul class="facts"><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Installe l’APK sur ta télé ou ton boîtier Android TV.</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Connecte la télé en scannant un code QR avec ton téléphone.</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Change la piste audio et les sous-titres en cours de lecture.</span></li></ul>
+            <ul class="tags"><li>Télécommande</li><li>Code QR</li><li>Audio et sous-titres</li></ul>
+            <div class="cta-row"><button type="button" class="btn btn-glass" data-entry="download" data-platform="tv" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Télécharger pour Android TV</button></div>
+          </article>
+          <article class="app-card card" id="navigateur" data-reveal>
+            <div class="app-top"><span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span><div><h3>Navigateur Web</h3><small>Aucune installation</small></div></div>
+            <p>Le serveur héberge aussi son lecteur. Ouvre-le directement dans ton navigateur et retrouve les bibliothèques de ton compte.</p>
+            <ul class="facts"><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Sur le réseau de la maison, utilise l’adresse affichée dans Régie.</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Sur un ordinateur partagé, déconnecte-toi depuis ton profil après la lecture.</span></li></ul>
+            <ul class="tags"><li>Aucune installation</li><li>Tous les ordis</li></ul>
+            <div class="cta-row"><a class="btn btn-gold" href="/#/"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Ouvrir le lecteur Web</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="regie" aria-labelledby="regie-title">
+      <div class="wrap">
+        <div class="regie-card card" data-reveal>
+          <span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-server"/></svg></span>
+          <div>
+            <h2 id="regie-title">Régie, sur le PC serveur</h2>
+            <p>Installe Régie sur le PC Windows qui a accès à tes médias. Elle te permet de choisir les dossiers à partager, de créer les comptes du foyer et de suivre les lectures en cours.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-gold" href="guide.html#installation"><svg class="i" aria-hidden="true"><use href="#i-server"/></svg>Installer le serveur</a>
+            <button type="button" class="btn btn-glass" data-entry="download" data-platform="regie" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Télécharger Régie</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-steps" aria-labelledby="connect-title">
+      <div class="wrap">
+        <header class="head head-center" data-reveal>
+          <p class="eyebrow">Connexion</p>
+          <h2 id="connect-title">Relier une application à ton serveur.</h2>
+        </header>
+        <ol class="steps" data-reveal>
+          <li><span class="step-n">1</span><h3>Démarre le serveur</h3><p data-i18n="a-step-1">Dans Régie, vérifie que le serveur est en ligne et relève son adresse dans <strong>Paramètres › Réseau et lecteurs</strong>.</p></li>
+          <li><span class="step-n">2</span><h3>Indique son adresse</h3><p>Relie l’appareil au réseau de la maison, puis saisis l’adresse locale dans le lecteur ou dans le navigateur.</p></li>
+          <li><span class="step-n">3</span><h3>Ouvre ta session</h3><p>Utilise ton compte du foyer pour retrouver tes bibliothèques, tes favoris et ta progression.</p></li>
+        </ol>
+        <div class="steps-after" data-reveal>
+          <a class="btn btn-glass btn-lg" href="guide.html#appareils">Voir les étapes par appareil<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" aria-label="CinéVault, accueil"><img src="../favicon-64.png" width="34" height="34" alt="" loading="lazy"><span class="brand-word"><span class="brand-cine">Ciné</span><span class="brand-vault">Vault</span></span></a>
+        <p>Ta médiathèque personnelle, sur ton propre serveur.</p>
+      </div>
+      <nav aria-label="Découvrir"><h2>Découvrir</h2><a href="index.html#fonctionnalites">Fonctionnalités</a><a href="index.html#tv">TV en direct</a><a href="index.html#musique">Musique</a><a href="index.html#appareils">Appareils</a></nav>
+      <nav aria-label="Aide"><h2>Aide</h2><a href="guide.html">Guide</a><a href="guide.html#depannage">Dépannage</a><a href="applications.html">Applications</a><a href="guide.html#faq">Questions fréquentes</a><a href="https://lenavireclem.com" target="_blank" rel="noopener">Communauté</a><a href="conditions.html">Conditions et confidentialité</a></nav>
+      <nav aria-label="Compte"><h2>Compte</h2><a href="/#/">Ouvrir le lecteur</a><a href="/#/profil">Mon compte</a></nav>
+    </div>
+    <div class="wrap foot-legal">
+      <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer"><img src="tmdb.svg" width="57" height="41" alt="TMDB" loading="lazy"></a>
+      <p>Visuels et données cinéma fournis par TMDB. <span lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</span></p>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#contenu" aria-label="Retour en haut" data-to-top><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+
+  <dialog class="entry" id="entry-dialog" aria-labelledby="entry-title" aria-describedby="entry-description">
+    <span class="ibox"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg></span>
+    <h2 id="entry-title"></h2>
+    <p id="entry-description"></p>
+    <p class="entry-meta" id="entry-meta" hidden></p>
+    <p class="entry-sha" id="entry-sha" hidden><span>Empreinte SHA-256</span><code translate="no"></code></p>
+    <div class="cta-row">
+      <a class="btn btn-gold" id="entry-download" hidden><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Télécharger</a>
+      <a class="btn btn-gold" id="entry-next" href="guide.html">Voir le guide</a>
+      <form method="dialog"><button type="submit" class="btn btn-glass" autofocus>Fermer</button></form>
+    </div>
+  </dialog>
+</body>
+</html>

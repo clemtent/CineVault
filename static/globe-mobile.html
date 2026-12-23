@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 38%,#0a1430 0%,#04060f 70%,#020308 100%);overflow:hidden;font-family:-apple-system,Roboto,sans-serif;color:#fff;}
+  #mount{position:absolute;inset:0;}
+  #mount canvas{display:block;}
+  #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);font-size:15px;font-weight:700;}
+
+  /* En-tête flottant : compteur */
+  #top{position:absolute;left:0;right:0;top:0;padding:14px 18px 26px;z-index:4;pointer-events:none;
+       background:linear-gradient(180deg,rgba(2,4,10,.75) 0%,rgba(2,4,10,0) 100%);}
+  #top .t{font-size:13px;font-weight:800;letter-spacing:.4px;color:rgba(255,255,255,.62);text-align:center;}
+  #top .n{font-size:15px;font-weight:900;color:#fff;text-align:center;margin-top:2px;}
+  #top .n b{color:#ffce4d;}
+
+  /* Indice de geste (zoom) */
+  #hint{position:absolute;left:50%;top:60px;transform:translateX(-50%);z-index:4;pointer-events:none;
+        font-size:12px;font-weight:700;color:rgba(255,255,255,.5);background:rgba(0,0,0,.35);
+        padding:5px 12px;border-radius:20px;opacity:1;transition:opacity .5s;}
+
+  /* Panneau pays (bas) */
+  #panel{position:absolute;left:0;right:0;bottom:0;z-index:5;
+         background:linear-gradient(180deg,rgba(8,14,26,0) 0%,rgba(8,14,26,.92) 22%,rgba(6,10,20,.98) 100%);
+         padding:26px 0 calc(16px + env(safe-area-inset-bottom));}
+  #panel .ph{font-size:13px;font-weight:900;letter-spacing:.5px;color:rgba(255,255,255,.5);
+             text-transform:uppercase;padding:0 18px 10px;}
+  #chips{display:flex;gap:9px;overflow-x:auto;padding:0 18px 4px;scrollbar-width:none;}
+  #chips::-webkit-scrollbar{display:none;}
+  .chip{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:14px;
+        background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);cursor:pointer;
+        transition:background .15s,border-color .15s,transform .12s;}
+  .chip:active{transform:scale(.96);}
+  .chip.on{background:rgba(255,206,77,.18);border-color:rgba(255,206,77,.6);}
+  .chip .fl{font-size:21px;line-height:1;}
+  .chip .cn{font-size:13.5px;font-weight:800;white-space:nowrap;}
+  .chip .cc{font-size:11px;font-weight:800;color:#04121c;background:#ffce4d;border-radius:9px;padding:1px 7px;}
+  .chip.empty{color:rgba(255,255,255,.55);font-size:13px;font-weight:700;border-style:dashed;}
+
+  /* Détail pays (films, chronologie) */
+  #detail{max-height:0;overflow:hidden;transition:max-height .32s ease;}
+  #detail.open{max-height:320px;}
+  #detail .dh{display:flex;align-items:center;gap:9px;padding:16px 18px 10px;}
+  #detail .dh .fl{font-size:24px;}
+  #detail .dh .dn{font-size:18px;font-weight:900;}
+  #detail .dh .ds{font-size:12px;font-weight:700;color:rgba(255,255,255,.55);margin-left:auto;}
+  #films{display:flex;gap:12px;overflow-x:auto;padding:2px 18px 6px;scrollbar-width:none;}
+  #films::-webkit-scrollbar{display:none;}
+  .film{flex:0 0 auto;width:104px;}
+  .film .pw{width:104px;height:156px;border-radius:11px;overflow:hidden;background:#141a26;
+            border:1px solid rgba(255,255,255,.08);position:relative;}
+  .film .pw img{width:100%;height:100%;object-fit:cover;display:block;}
+  .film .yr{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:900;color:#fff;
+            background:rgba(0,0,0,.66);padding:2px 7px;border-radius:8px;}
+  .film .ft{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.85);margin-top:6px;line-height:1.25;
+            display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+</style></head>
+<body>
+<div id="mount"></div>
+<div id="loading">🌍 Chargement du globe…</div>
+<div id="top" style="display:none"><div class="t">CINÉMA MONDIAL</div><div class="n" id="top-n"></div></div>
+<div id="hint" style="display:none">✌️ Pince pour zoomer · glisse pour tourner</div>
+<div id="panel" style="display:none">
+  <div class="ph">Pays explorés — touche pour voir les films</div>
+  <div id="chips"></div>
+  <div id="detail"><div class="dh"><span class="fl" id="d-fl"></span><span class="dn" id="d-name"></span><span class="ds" id="d-sub"></span></div><div id="films"></div></div>
+</div>
+<script>
+const CENTROIDS={US:[39.8,-98.6],FR:[46.2,2.2],GB:[54.0,-2.0],JP:[36.2,138.3],KR:[36.5,127.8],IN:[21.0,78.0],DE:[51.2,10.4],IT:[42.8,12.6],ES:[40.0,-4.0],CN:[35.9,104.2],CA:[56.1,-106.3],AU:[-25.3,133.8],BR:[-14.2,-51.9],MX:[23.6,-102.6],RU:[61.5,105.3],SE:[60.1,18.6],DK:[56.3,9.5],BE:[50.5,4.5],NL:[52.1,5.3],AR:[-38.4,-63.6],HK:[22.3,114.2],IR:[32.4,53.7],NO:[60.5,8.5],PL:[51.9,19.1],TR:[38.9,35.2],TH:[15.9,100.9],IE:[53.4,-8.2],NZ:[-40.9,174.9],PT:[39.4,-8.2],GR:[39.1,21.8],CH:[46.8,8.2],AT:[47.5,14.6],FI:[61.9,25.7],CZ:[49.8,15.5],HU:[47.2,19.5],RO:[45.9,24.97],ZA:[-30.6,22.9],EG:[26.8,30.8],MA:[31.8,-7.1],NG:[9.1,8.7],CO:[4.6,-74.3],CL:[-35.7,-71.5],PE:[-9.2,-75.0],CU:[21.5,-77.8],PH:[12.9,121.8],ID:[-0.8,113.9],MY:[4.2,101.98],VN:[14.06,108.3],TW:[23.7,121.0],SG:[1.35,103.8],IL:[31.0,34.85],LB:[33.9,35.9],UA:[48.4,31.2],BG:[42.7,25.5],HR:[45.1,15.2],RS:[44.0,21.0],IS:[64.96,-19.0],LU:[49.8,6.1],EE:[58.6,25.0],LT:[55.2,23.9],SK:[48.7,19.7],SI:[46.15,14.99],GE:[42.3,43.4],AM:[40.1,45.0],DZ:[28.0,1.7],TN:[33.9,9.6],SN:[14.5,-14.5],KE:[-0.0,37.9],PK:[30.4,69.3],BD:[23.7,90.4],LK:[7.9,80.8],NP:[28.4,84.1],UY:[-32.5,-55.8],VE:[6.4,-66.6],BO:[-16.3,-63.6],EC:[-1.8,-78.2]};
+function flagEmoji(code){if(!code||code.length!==2)return"🌍";const A=0x1F1E6;return String.fromCodePoint(A+code.charCodeAt(0)-65)+String.fromCodePoint(A+code.charCodeAt(1)-65);}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+async function ensureLibs(){if(window.THREE&&window.ThreeGlobe)return;await loadScript("/static/lib/globe/three.min.js");await loadScript("/static/lib/globe/three-globe.min.js");}
+
+let GL=null; // contrôleur du globe (set par buildGlobe)
+function buildGlobe(mount,countries){
+  const THREE=window.THREE,W=mount.clientWidth,H=mount.clientHeight;
+  const pts=(countries||[]).map(c=>{const ll=CENTROIDS[(c.code||"").toUpperCase()];if(!ll)return null;return{lat:ll[0],lng:ll[1],name:c.name,code:(c.code||"").toUpperCase(),count:c.count||1};}).filter(Boolean);
+  const maxC=pts.reduce((m,p)=>Math.max(m,p.count),1);
+  let sel=null; // code sélectionné
+  const Globe=new window.ThreeGlobe()
+    .globeImageUrl("/static/lib/globe/earth-blue-marble.jpg")
+    .bumpImageUrl("/static/lib/globe/earth-topology.png")
+    .showAtmosphere(true).atmosphereColor("#5ab0ff").atmosphereAltitude(0.16)
+    .pointsData(pts).pointLat("lat").pointLng("lng")
+    .pointColor(d=>d.code===sel?"#ffffff":"#ffce4d")
+    .pointAltitude(d=>0.04+(d.count/maxC)*0.22).pointRadius(d=>d.code===sel?0.9:0.55)
+    .ringsData(pts).ringColor(d=>(d.code===sel?(t=>`rgba(110,231,183,${1-t})`):(t=>`rgba(255,206,77,${1-t})`)))
+    .ringMaxRadius(d=>2+(d.count/maxC)*3).ringPropagationSpeed(1.6).ringRepeatPeriod(1400);
+  const scene=new THREE.Scene();scene.add(Globe);scene.add(new THREE.AmbientLight(0xbbccff,1.1));
+  const dir=new THREE.DirectionalLight(0xffffff,1.2);dir.position.set(1,1,1);scene.add(dir);
+  const camera=new THREE.PerspectiveCamera(50,W/H,0.1,2000);camera.position.z=320;
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setSize(W,H);renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));mount.appendChild(renderer.domElement);
+  const sg=new THREE.BufferGeometry(),sp=[];for(let i=0;i<1100;i++){const r=700+Math.random()*500,th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);sp.push(r*Math.sin(ph)*Math.cos(th),r*Math.sin(ph)*Math.sin(th),r*Math.cos(ph));}
+  sg.setAttribute("position",new THREE.Float32BufferAttribute(sp,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:1.4,sizeAttenuation:false})));
+
+  let autoRot=true,rotY=0,rotX=-0.35,dist=320;
+  let tRotY=rotY,tRotX=rotX,tDist=dist,flying=false; // cibles pour l'animation « voler vers »
+  let drag=false,px=0,py=0,pinch=0;
+  const el=renderer.domElement;
+  const clampX=v=>Math.max(-1.3,Math.min(1.3,v));
+  const dist2=(a,b)=>{const dx=a.clientX-b.clientX,dy=a.clientY-b.clientY;return Math.hypot(dx,dy);};
+
+  function onStart(x,y){drag=true;autoRot=false;flying=false;px=x;py=y;}
+  function onMove(x,y){if(!drag)return;
+    // ROTATION CORRIGÉE : glisser à droite tourne le globe vers la droite (sens naturel).
+    rotY-=(x-px)*0.005; rotX=clampX(rotX-(y-py)*0.005);
+    tRotY=rotY;tRotX=rotX; px=x;py=y;}
+  function onEnd(){drag=false;setTimeout(()=>{if(!drag&&!flying)autoRot=true;},3500);}
+  function zoom(factor){tDist=Math.max(165,Math.min(470,tDist*factor));}
+
+  el.addEventListener("touchstart",e=>{if(e.touches.length===2){pinch=dist2(e.touches[0],e.touches[1]);drag=false;autoRot=false;}else{onStart(e.touches[0].clientX,e.touches[0].clientY);}},{passive:true});
+  el.addEventListener("touchmove",e=>{
+    if(e.touches.length===2){const d=dist2(e.touches[0],e.touches[1]);if(pinch>0){tDist=Math.max(165,Math.min(470,tDist*(pinch/d)));}pinch=d;}
+    else{onMove(e.touches[0].clientX,e.touches[0].clientY);}
+  },{passive:true});
+  el.addEventListener("touchend",e=>{pinch=0;if(e.touches.length===0)onEnd();});
+  el.addEventListener("mousedown",e=>onStart(e.clientX,e.clientY));
+  window.addEventListener("mousemove",e=>onMove(e.clientX,e.clientY));
+  window.addEventListener("mouseup",onEnd);
+  el.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY>0?1.08:0.92);},{passive:false});
+
+  const clock=new THREE.Clock();
+  (function animate(){requestAnimationFrame(animate);
+    if(autoRot){rotY+=0.0016;tRotY=rotY;}
+    if(flying){rotY+=(tRotY-rotY)*0.08;rotX+=(tRotX-rotX)*0.08;if(Math.abs(tRotY-rotY)<0.002&&Math.abs(tRotX-rotX)<0.002)flying=false;}
+    dist+=(tDist-dist)*0.12;
+    camera.position.x=dist*Math.sin(rotY)*Math.cos(rotX);
+    camera.position.z=dist*Math.cos(rotY)*Math.cos(rotX);
+    camera.position.y=dist*Math.sin(rotX);
+    camera.lookAt(0,0,0);
+    if(Globe.tickTime)Globe.tickTime(clock.getElapsedTime()*1000);
+    renderer.render(scene,camera);
+  })();
+  window.addEventListener("resize",()=>{const w=mount.clientWidth,h=mount.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);});
+
+  GL={
+    // Vole vers un pays (centre approx) + zoom + surligne.
+    focus:(code)=>{const c=pts.find(p=>p.code===code);sel=code;Globe.pointsData(pts); // re-render (couleur/halo du pays sélectionné)
+      if(c){tRotX=clampX(c.lat*Math.PI/180);tRotY=-c.lng*Math.PI/180;tDist=215;autoRot=false;flying=true;}},
+  };
+}
+
+let DATA={countries:[],films:0};
+function renderPanel(){
+  const list=(DATA.countries||[]).slice();
+  const top=document.getElementById("top-n");
+  top.innerHTML=`<b>${list.length}</b> pays · <b>${DATA.films||0}</b> film${(DATA.films||0)>1?"s":""} à travers le monde`;
+  const chips=document.getElementById("chips");chips.innerHTML="";
+  if(!list.length){const e=document.createElement("div");e.className="chip empty";e.textContent="Termine un film pour explorer le monde 🎬";chips.appendChild(e);return;}
+  list.forEach(c=>{
+    const code=(c.code||"").toUpperCase();
+    const el=document.createElement("div");el.className="chip";el.dataset.code=code;
+    el.innerHTML=`<span class="fl">${flagEmoji(code)}</span><span class="cn">${c.name||code}</span><span class="cc">${c.count||(c.films||[]).length||1}</span>`;
+    el.onclick=()=>selectCountry(code);
+    chips.appendChild(el);
+  });
+}
+function selectCountry(code){
+  document.querySelectorAll(".chip").forEach(ch=>ch.classList.toggle("on",ch.dataset.code===code));
+  const c=(DATA.countries||[]).find(x=>(x.code||"").toUpperCase()===code);
+  if(!c)return;
+  if(GL)GL.focus(code);
+  document.getElementById("d-fl").textContent=flagEmoji(code);
+  document.getElementById("d-name").textContent=c.name||code;
+  const films=(c.films||[]).slice();
+  document.getElementById("d-sub").textContent=films.length+" film"+(films.length>1?"s":"");
+  const wrap=document.getElementById("films");wrap.innerHTML="";
+  films.forEach(f=>{
+    const d=document.createElement("div");d.className="film";
+    const img=f.poster_path?`<img src="/api/image?path=${encodeURIComponent(f.poster_path)}&size=w342" loading="lazy" onerror="this.style.display='none'">`:"";
+    d.innerHTML=`<div class="pw">${img}${f.year?`<span class="yr">${f.year}</span>`:""}</div><div class="ft">${(f.title||"").replace(/</g,"&lt;")}</div>`;
+    wrap.appendChild(d);
+  });
+  document.getElementById("detail").classList.add("open");
+}
+
+// Appelé par Flutter : openWorldGlobe([{code,name,count,films:[{title,year,poster_path}]}], films)
+window.openWorldGlobe=async function(countries,films){
+  try{
+    DATA={countries:countries||[],films:films||0};
+    await ensureLibs();
+    const l=document.getElementById("loading");if(l)l.remove();
+    document.getElementById("top").style.display="block";
+    document.getElementById("panel").style.display="block";
+    document.getElementById("hint").style.display="block";
+    setTimeout(()=>{const h=document.getElementById("hint");if(h)h.style.opacity="0";},4200);
+    buildGlobe(document.getElementById("mount"),countries||[]);
+    renderPanel();
+  }catch(e){const l=document.getElementById("loading");if(l)l.textContent="Globe indisponible (connexion requise).";}
+};
+</script>
+</body></html>

@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "enabled": false,
+  "cache_root": "C:\\CineVault\\lyrics-timing",
+  "model_path": "C:\\CineVault\\lyrics-models\\Qwen3-ForcedAligner-0.6B",
+  "runtime_path": "C:\\CineVault\\lyrics-runtime"
+}

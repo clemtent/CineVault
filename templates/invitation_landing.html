@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title }} · CinéVault</title>
+  <link rel="icon" href="/static/cinevault-mark.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+      --ink: #101113;
+      --paper: #f2f3f5;
+      --muted: #bfc2ca;
+      --surface: #1d1f23;
+      --raised: #26282d;
+      --line: #3c3f46;
+      --amber: #ffc583;
+      --amber-ink: #2a1707;
+      --focus: #ffd69e;
+      --fast: 120ms;
+      --standard: 180ms;
+      --ease: cubic-bezier(.2, .72, .22, 1);
+      color: var(--paper);
+      background: var(--ink);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      background: radial-gradient(ellipse at 20% 28%, #2a2c31, var(--ink) 64%);
+    }
+    .layout {
+      width: min(72rem, calc(100% - 4rem));
+      min-height: 100vh;
+      min-height: 100svh;
+      margin-inline: auto;
+      padding: 2rem 0 3rem;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 2rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -.025em;
+    }
+    .brand img { width: 2.3rem; height: 2.3rem; object-fit: contain; }
+    .entry {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-self: center;
+      border: 1px solid var(--line);
+      border-radius: 1.35rem;
+      background: var(--surface);
+      box-shadow: 0 1.5rem 4rem #0006;
+      overflow: hidden;
+    }
+    .story, .access { min-width: 0; padding: clamp(1.65rem, 4.2vw, 3.35rem); }
+    .story {
+      min-height: 31rem;
+      display: grid;
+      align-content: space-between;
+      gap: 2rem;
+      position: relative;
+      isolation: isolate;
+      background: linear-gradient(147deg, #303239, #27292d 45%, #191a1d);
+      overflow: hidden;
+    }
+    .story-copy { position: relative; z-index: 1; max-width: 35rem; }
+    .eyebrow {
+      margin: 0 0 .7rem;
+      color: var(--amber);
+      font-weight: 700;
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+    h1, h2, p { margin: 0; }
+    h1 {
+      max-width: 12ch;
+      font-family: Georgia, serif;
+      font-size: clamp(2.55rem, 5.3vw, 4.2rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -.06em;
+      text-wrap: balance;
+    }
+    .description { margin-top: .85rem; max-width: 32ch; color: var(--muted); }
+    .art {
+      position: relative;
+      min-height: 11rem;
+      display: grid;
+      align-items: center;
+      justify-items: end;
+    }
+    .art::before {
+      content: "";
+      position: absolute;
+      width: 96%;
+      height: 70%;
+      inset-inline-start: -12%;
+      top: 17%;
+      border: 1px solid #8c909a60;
+      border-radius: 50%;
+      transform: rotate(-18deg);
+    }
+    .record {
+      display: grid;
+      place-items: center;
+      width: min(17rem, 68%);
+      aspect-ratio: 1;
+      margin-block: -1rem -2rem;
+      margin-inline-end: 6%;
+      border: 1px solid #f5bf7459;
+      border-radius: 50%;
+      transform: rotate(-12deg);
+      background:
+        conic-gradient(from 25deg, transparent, #a5a8b03b 15%, transparent 31%, transparent 52%, #ffc58340 68%, transparent 86%),
+        repeating-radial-gradient(circle, #17181b 0 .31rem, #52555d .32rem .37rem, #17181b .38rem .48rem);
+      box-shadow: -.6rem 1.25rem 2.8rem #110b08ad;
+    }
+    .record::before {
+      content: "";
+      width: 36%;
+      aspect-ratio: 1;
+      grid-area: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, #120a06 0 5%, transparent 6%), linear-gradient(135deg, #f8cd8d, #bd6a48);
+      box-shadow: 0 0 0 .3rem #0f0e0c, 0 0 0 .36rem #f4c27e35;
+    }
+    .screen {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: min(19rem, 78%);
+      aspect-ratio: 1.76;
+      margin-inline-end: 7%;
+      border: 1px solid #efb58077;
+      border-radius: .7rem;
+      color: #fff0d7;
+      background: radial-gradient(ellipse at 77% 28%, #b67445, #3f2a23 60%, #211814);
+      box-shadow: .5rem 1rem 2.5rem #110b08ac, 1.15rem -.95rem 0 -.55rem #704d37;
+      transform: rotate(-6deg);
+    }
+    .screen::before {
+      content: "";
+      position: absolute;
+      inset: .7rem;
+      border: 1px solid #f5b07274;
+      border-radius: .35rem;
+    }
+    .screen::after {
+      content: "";
+      border-block: .67rem solid transparent;
+      border-inline-start: 1.05rem solid currentColor;
+      margin-inline-start: .27rem;
+    }
+    .access {
+      display: grid;
+      align-content: center;
+      gap: 1.25rem;
+      border-inline-start: 1px solid var(--line);
+    }
+    .access h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      line-height: 1.18;
+      letter-spacing: -.035em;
+    }
+    .invite-code {
+      display: grid;
+      gap: .24rem;
+      padding: .9rem 1rem;
+      background: var(--raised);
+      border: 1px solid var(--line);
+      border-radius: .66rem;
+    }
+    .invite-code span { color: var(--muted); font-size: .82rem; }
+    .invite-code code {
+      font: 650 clamp(1.06rem, 2.4vw, 1.5rem)/1.38 Consolas, monospace;
+      letter-spacing: .13em;
+      color: var(--amber);
+      overflow-wrap: anywhere;
+    }
+    .actions, .alternate { display: grid; gap: .65rem; }
+    a { color: var(--paper); }
+    a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+    .button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 3.25rem;
+      padding: .7rem .9rem .7rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: .66rem;
+      text-decoration: none;
+      font-size: .96rem;
+      font-weight: 650;
+      background: var(--raised);
+    }
+    .button::after {
+      content: "→";
+      flex: none;
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+    .button:hover { background: #303239; }
+    .button-primary { color: var(--amber-ink); border-color: var(--amber); background: var(--amber); }
+    .button-primary:hover { background: var(--focus); }
+    .alternate a {
+      width: fit-content;
+      padding: .3rem 0;
+      text-decoration-color: #8f7d67;
+      text-underline-offset: .18em;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .alternate a:hover { color: var(--paper); }
+    .launch-help { font-size: .86rem; color: var(--muted); }
+    .launch-help:empty { display: none; }
+    @media (max-width: 760px) {
+      .layout { width: min(34rem, calc(100% - 2rem)); padding: 1rem 0 1.5rem; gap: 1rem; }
+      .entry { grid-template-columns: minmax(0, 1fr); align-self: start; }
+      .story { min-height: 0; gap: .65rem; }
+      .story, .access { padding: 1.25rem; }
+      .story-copy { width: min(82%, 25rem); }
+      .description { font-size: .94rem; }
+      .art { position: absolute; inset-inline-end: -2.1rem; bottom: 0; width: 55%; min-height: 0; opacity: .43; }
+      .story--film .art, .story--room .art, .story--list .art { inset-inline-end: -4rem; bottom: .55rem; }
+      .record { width: 100%; margin: 0; }
+      .access { gap: 1rem; border-inline-start: 0; border-block-start: 1px solid var(--line); }
+    }
+    @media (max-width: 380px) {
+      .story-copy { width: 100%; }
+      .art { opacity: .21; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .entry { animation: invitation-enter var(--standard) var(--ease) both; }
+      .button { transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease); }
+    }
+    @keyframes invitation-enter {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <header class="brand"><img src="/static/cinevault-mark.png" alt="" width="37" height="37">CinéVault</header>
+    <main class="entry" aria-labelledby="invitation-title">
+      <section class="story story--{{ kind }}">
+        <div class="story-copy">
+          <p class="eyebrow">{{ title }}</p>
+          <h1 id="invitation-title">{{ heading }}</h1>
+          <p class="description">{{ description }}</p>
+        </div>
+        <div class="art" aria-hidden="true">
+          <span class="{{ 'record' if kind == 'jam' else 'screen' }}"></span>
+        </div>
+      </section>
+      <section class="access" aria-labelledby="access-title">
+        <h2 id="access-title">{{ action_title }}</h2>
+        {% if code %}
+          <div class="invite-code"><span>{{ code_label }}</span><code>{{ code }}</code></div>
+        {% endif %}
+        <div class="actions">
+          <a class="button button-primary" href="{{ primary[0] }}"{% if nonce %} id="cv-open-app"{% endif %}>{{ primary[1] }}</a>
+          {% if primary[2] != 'web' %}<a class="button" href="{{ web[0] }}">{{ web[1] }}</a>{% endif %}
+        </div>
+        {% if alternate %}
+          <div class="alternate">
+            {% for href, label, platform in alternate %}<a href="{{ href }}">{{ label }}</a>{% endfor %}
+          </div>
+        {% endif %}
+        {% if nonce %}<p id="cv-launch-help" class="launch-help" role="status"></p>{% endif %}
+      </section>
+    </main>
+  </div>
+  {% if nonce %}
+    <script nonce="{{ nonce }}">
+      (() => {
+        const openApp = () => {
+          if (document.visibilityState !== 'visible' || document.prerendering) return;
+          document.removeEventListener('visibilitychange', openApp);
+          document.removeEventListener('prerenderingchange', openApp);
+          window.setTimeout(() => {
+            if (document.visibilityState === 'visible')
+              document.getElementById('cv-launch-help').textContent =
+                {{ launch_help|tojson }};
+          }, 1700);
+          window.location.assign(document.getElementById('cv-open-app').href);
+        };
+        document.addEventListener('visibilitychange', openApp);
+        document.addEventListener('prerenderingchange', openApp);
+        openApp();
+      })();
+    </script>
+  {% endif %}
+</body>
+</html>

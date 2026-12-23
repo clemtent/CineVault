@@ -1,0 +1,378 @@
+{
+  "noovo": {
+    "name": "Noovo",
+    "url": "https://www.crave.ca/fr/noovo?id=274",
+    "hosts": [
+      "crave.ca",
+      "account.bellmedia.ca",
+      "account.bond.entpay.bellmedia.ca"
+    ],
+    "exactHosts": [
+      "account.bellmedia.ca",
+      "account.bond.entpay.bellmedia.ca"
+    ]
+  },
+  "telequebec": {
+    "name": "Télé-Québec",
+    "url": "https://players.brightcove.net/6150020952001/R35LpOeJ4_default/index.html?videoId=6391088380112",
+    "hosts": [
+      "players.brightcove.net",
+      "telequebec.tv"
+    ],
+    "exactHosts": []
+  },
+  "ici-tele": {
+    "name": "ICI Radio-Canada Télé",
+    "url": "https://ici.radio-canada.ca/tele",
+    "hosts": [
+      "ici.radio-canada.ca"
+    ],
+    "exactHosts": []
+  },
+  "tva": {
+    "name": "TVA",
+    "url": "https://www.qub.ca/tvaplus/tva/en-direct",
+    "hosts": [
+      "qub.ca"
+    ],
+    "exactHosts": []
+  },
+  "teletoon": {
+    "name": "Télétoon",
+    "url": "https://fr.teletoon.com/",
+    "hosts": [
+      "fr.teletoon.com"
+    ],
+    "exactHosts": []
+  },
+  "noovo-cinema": {
+    "name": "Noovo cinéma",
+    "url": "https://www.noovo.ca/",
+    "hosts": [
+      "noovo.ca"
+    ],
+    "exactHosts": []
+  },
+  "noovo-comedies": {
+    "name": "Noovo comédies",
+    "url": "https://www.noovo.ca/",
+    "hosts": [
+      "noovo.ca"
+    ],
+    "exactHosts": []
+  },
+  "noovo-telerealites": {
+    "name": "Noovo télé-réalités",
+    "url": "https://www.noovo.ca/",
+    "hosts": [
+      "noovo.ca"
+    ],
+    "exactHosts": []
+  },
+  "savoir-media": {
+    "name": "Savoir média",
+    "url": "https://savoir.media/",
+    "hosts": [
+      "savoir.media"
+    ],
+    "exactHosts": []
+  },
+  "cpac-fr": {
+    "name": "CPAC français",
+    "url": "https://www.cpac.ca/fr",
+    "hosts": [
+      "cpac.ca"
+    ],
+    "exactHosts": []
+  },
+  "cpac-en": {
+    "name": "CPAC English",
+    "url": "https://www.cpac.ca/",
+    "hosts": [
+      "cpac.ca"
+    ],
+    "exactHosts": []
+  },
+  "cbc-explore": {
+    "name": "CBC News Explore",
+    "url": "https://www.cbc.ca/news",
+    "hosts": [
+      "cbc.ca"
+    ],
+    "exactHosts": []
+  },
+  "ici-jeunesse": {
+    "name": "Radio-Canada Jeunesse",
+    "url": "https://ici.tou.tv/chaine/jeunesse",
+    "hosts": [
+      "ici.tou.tv",
+      "login.cbc.radio-canada.ca",
+      "rcmnb2cprod.b2clogin.com",
+      "mon-compte.radio-canada.ca"
+    ],
+    "exactHosts": [
+      "login.cbc.radio-canada.ca",
+      "rcmnb2cprod.b2clogin.com",
+      "mon-compte.radio-canada.ca"
+    ]
+  },
+  "ici-agent-jean": {
+    "name": "L’Agent Jean!",
+    "url": "https://ici.tou.tv/chaine/agent-jean",
+    "hosts": [
+      "ici.tou.tv",
+      "login.cbc.radio-canada.ca",
+      "rcmnb2cprod.b2clogin.com",
+      "mon-compte.radio-canada.ca"
+    ],
+    "exactHosts": [
+      "login.cbc.radio-canada.ca",
+      "rcmnb2cprod.b2clogin.com",
+      "mon-compte.radio-canada.ca"
+    ]
+  },
+  "tv5-quebec-canada": {
+    "name": "TV5 Québec Canada",
+    "url": "https://tv5quebeccanada.ca/capter-nos-chaines/",
+    "hosts": [
+      "tv5quebeccanada.ca"
+    ],
+    "exactHosts": []
+  },
+  "tv5-unis": {
+    "name": "TV5 Unis",
+    "url": "https://tv5quebeccanada.ca/capter-nos-chaines/",
+    "hosts": [
+      "tv5quebeccanada.ca"
+    ],
+    "exactHosts": []
+  },
+  "telemag": {
+    "name": "TéléMag",
+    "url": "https://tele-mag.tv/",
+    "hosts": [
+      "tele-mag.tv"
+    ],
+    "exactHosts": []
+  },
+  "assemblee-nationale-quebec": {
+    "name": "Canal de l’Assemblée nationale du Québec",
+    "url": "https://www.assnat.qc.ca/fr/video-audio/canal-assemblee/index.html",
+    "hosts": [
+      "assnat.qc.ca"
+    ],
+    "exactHosts": []
+  },
+  "cbc-heartland": {
+    "name": "CBC Heartland",
+    "url": "https://gem.cbc.ca/channel/cbc-heartland",
+    "hosts": [
+      "gem.cbc.ca",
+      "login.cbc.radio-canada.ca",
+      "rcmnb2cprod.b2clogin.com"
+    ],
+    "exactHosts": [
+      "login.cbc.radio-canada.ca",
+      "rcmnb2cprod.b2clogin.com"
+    ]
+  },
+  "france24-fr": {
+    "name": "France 24",
+    "url": "https://www.france24.com/fr/direct",
+    "hosts": [
+      "france24.com"
+    ],
+    "exactHosts": []
+  },
+  "euronews-fr": {
+    "name": "Euronews français",
+    "url": "https://fr.euronews.com/en-direct",
+    "hosts": [
+      "fr.euronews.com"
+    ],
+    "exactHosts": []
+  },
+  "arte-fr": {
+    "name": "ARTE",
+    "url": "https://www.arte.tv/fr/direct/",
+    "hosts": [
+      "arte.tv"
+    ],
+    "exactHosts": []
+  },
+  "tv5-info": {
+    "name": "TV5MONDE Info",
+    "url": "https://information.tv5monde.com/direct",
+    "hosts": [
+      "information.tv5monde.com"
+    ],
+    "exactHosts": []
+  },
+  "tv5-chefs": {
+    "name": "TV5MONDE Chefs",
+    "url": "https://www.tv5monde.com/",
+    "hosts": [
+      "tv5monde.com"
+    ],
+    "exactHosts": []
+  },
+  "bfmtv": {
+    "name": "BFMTV",
+    "url": "https://www.bfmtv.com/en-direct/",
+    "hosts": [
+      "bfmtv.com"
+    ],
+    "exactHosts": []
+  },
+  "bfm-business": {
+    "name": "BFM Business",
+    "url": "https://www.bfmtv.com/economie/en-direct/",
+    "hosts": [
+      "bfmtv.com"
+    ],
+    "exactHosts": []
+  },
+  "bfm2": {
+    "name": "BFM2",
+    "url": "https://www.bfmtv.com/en-direct/bfm2/",
+    "hosts": [
+      "bfmtv.com"
+    ],
+    "exactHosts": []
+  },
+  "bfm-lyon": {
+    "name": "BFM Lyon",
+    "url": "https://www.bfmtv.com/lyon/en-direct/",
+    "hosts": [
+      "bfmtv.com"
+    ],
+    "exactHosts": []
+  },
+  "rmc-story": {
+    "name": "RMC Story",
+    "url": "https://www.rmcbfmplay.com/direct-tv/rmc-story",
+    "hosts": [
+      "rmcbfmplay.com"
+    ],
+    "exactHosts": []
+  },
+  "rmc-decouverte": {
+    "name": "RMC Découverte",
+    "url": "https://www.rmcbfmplay.com/direct-tv/rmc-decouverte",
+    "hosts": [
+      "rmcbfmplay.com"
+    ],
+    "exactHosts": []
+  },
+  "rmc-life": {
+    "name": "RMC Life",
+    "url": "https://www.rmcbfmplay.com/direct-tv/rmc-life",
+    "hosts": [
+      "rmcbfmplay.com"
+    ],
+    "exactHosts": []
+  },
+  "lcp": {
+    "name": "LCP Assemblée nationale",
+    "url": "https://geo.dailymotion.com/player/xysxo.html?video=xgepjr&autoPlay=1",
+    "hosts": [
+      "geo.dailymotion.com",
+      "lcp.fr"
+    ],
+    "exactHosts": []
+  },
+  "france24-en": {
+    "name": "France 24 English",
+    "url": "https://www.france24.com/en/live",
+    "hosts": [
+      "france24.com"
+    ],
+    "exactHosts": []
+  },
+  "france24-ar": {
+    "name": "France 24 العربية",
+    "url": "https://www.france24.com/ar/live",
+    "hosts": [
+      "france24.com"
+    ],
+    "exactHosts": []
+  },
+  "france24-es": {
+    "name": "France 24 Español",
+    "url": "https://www.france24.com/es/en-vivo",
+    "hosts": [
+      "france24.com"
+    ],
+    "exactHosts": []
+  },
+  "canal-alpha-jura": {
+    "name": "Canal Alpha Jura",
+    "url": "https://www.canalalpha.ch/tv",
+    "hosts": [
+      "canalalpha.ch"
+    ],
+    "exactHosts": []
+  },
+  "canal-alpha-neuchatel": {
+    "name": "Canal Alpha Neuchâtel",
+    "url": "https://www.canalalpha.ch/tv",
+    "hosts": [
+      "canalalpha.ch"
+    ],
+    "exactHosts": []
+  },
+  "nhk-world": {
+    "name": "NHK WORLD-JAPAN",
+    "url": "https://www3.nhk.or.jp/nhkworld/en/live/",
+    "hosts": [
+      "www3.nhk.or.jp"
+    ],
+    "exactHosts": []
+  },
+  "dw-en": {
+    "name": "DW English",
+    "url": "https://www.dw.com/en/live-tv/s-100825",
+    "hosts": [
+      "dw.com"
+    ],
+    "exactHosts": []
+  },
+  "aljazeera-en": {
+    "name": "Al Jazeera English",
+    "url": "https://www.aljazeera.com/live",
+    "hosts": [
+      "aljazeera.com"
+    ],
+    "exactHosts": []
+  },
+  "cbc-montreal": {
+    "name": "CBC Montréal",
+    "url": "https://gem.cbc.ca/live",
+    "hosts": [
+      "gem.cbc.ca",
+      "login.cbc.radio-canada.ca",
+      "rcmnb2cprod.b2clogin.com"
+    ],
+    "exactHosts": [
+      "login.cbc.radio-canada.ca",
+      "rcmnb2cprod.b2clogin.com"
+    ]
+  },
+  "ici-international": {
+    "name": "ICI Télévision Montréal",
+    "url": "https://icitelevision.ca/live-video/",
+    "hosts": [
+      "icitelevision.ca"
+    ],
+    "exactHosts": []
+  },
+  "natyf-tv": {
+    "name": "Natyf TV",
+    "url": "https://iframe.dacast.com/playlist/d9ef975d-69a3-eedf-1ea9-6f607a564a42/cd66d182-e95c-9cff-cbfb-f8250ad0c1ef",
+    "hosts": [
+      "iframe.dacast.com",
+      "natyf.com"
+    ],
+    "exactHosts": []
+  }
+}

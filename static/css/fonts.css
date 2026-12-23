@@ -1,0 +1,11 @@
+/* fonts.css — Inter 4.1 embarquée (OFL). */
+/* Fichiers attendus dans static_next/fonts/ (release officielle rsms/inter 4.1,
+   dossier web/) : InterVariable.woff2, InterVariable-Italic.woff2 + LICENSE.txt.
+   Récupération vérifiée (signature wOF2) : python tools/fetch_inter.py.
+   Tant que les fichiers ne sont pas posés, index.html NE charge PAS ce
+   fichier et garde Google Fonts (une @font-face « Inter » en 404 masquerait
+   celle de Google et ferait retomber tout le texte sur system-ui). */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("/static/fonts/InterVariable.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: italic; font-weight: 100 900; font-display: swap;
+  src: url("/static/fonts/InterVariable-Italic.woff2") format("woff2"); }

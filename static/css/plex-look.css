@@ -1,0 +1,622 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Look « médiathèque » (façon Plex) — chargé EN DERNIER, uniquement du style.
+   Toutes les fonctions du site restent celles d'app.js : on ne fait que remettre la
+   barre latérale complète (déjà dans index.html, avec toutes les sections et les
+   droits par bibliothèque) en place fixe à gauche sur ordinateur, et la barre du
+   haut devient une simple barre de recherche + compte.
+   • ≥ 1200 px, hors TV : barre latérale 240 fixe, toujours dépliée.
+   • Réglages « Style : Netflix » (html.cv-nx) ou « Réduire la barre latérale » (html.cv-rail-hidden) : on garde l'ancienne
+     barre flottante du haut — le choix de l'utilisateur prime.
+   • Téléphone, tablette, TV : inchangés.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 1200px) {
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx):not(#cv-x) {
+    --cv-nav-w: calc(240 * var(--cv-dp));
+    --cv-shell-top: calc(76 * var(--cv-dp) + env(safe-area-inset-top, 0px));
+  }
+
+  /* ── Barre latérale ───────────────────────────────────────────────────── */
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar.cv-rail,
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar.cv-rail:is(:hover, :focus-within, .is-open) {
+    display: flex;
+    width: calc(240 * var(--cv-dp));
+    transform: none;
+    visibility: visible;
+    box-shadow: none;
+    transition: transform 280ms var(--cv-ease-standard), visibility 0s linear 0s;
+    z-index: var(--cv-z-rail);
+    background: color-mix(in srgb, var(--cv-surface-1) 70%, #000);
+    border-right: 1px solid var(--cv-stroke-1);
+  }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) .cv-rail__head {
+    height: calc(64 * var(--cv-dp));
+    padding: 0 calc(18 * var(--cv-dp));
+    margin-bottom: var(--cv-sp-1);
+  }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) .cv-rail__wordmark {
+    color: var(--cv-gold, var(--cv-accent));
+    font-weight: var(--cv-fw-display, 800);
+  }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar :is(.cv-rail__label, .cv-rail__wordmark, .cv-rail__section span) {
+    opacity: 1;
+    transition: none;
+  }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__section::before { opacity: 0; }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__section {
+    height: calc(28 * var(--cv-dp));
+    margin-top: var(--cv-sp-3);
+    color: var(--cv-text-3);
+  }
+  /* Recherche et « Plus » vivent ailleurs (barre du haut / tout est déjà listé). */
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar [data-tier="rail"],
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__pin { display: none; }
+
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__item {
+    height: calc(40 * var(--cv-dp));
+    margin: calc(1 * var(--cv-dp)) calc(10 * var(--cv-dp));
+    padding: 0 calc(12 * var(--cv-dp));
+    gap: calc(14 * var(--cv-dp));
+    border-radius: var(--cv-r-md);
+    color: var(--cv-text-2);
+    font-weight: 500;
+    transition: background-color var(--cv-dur-fast) var(--cv-ease-standard), color var(--cv-dur-fast) var(--cv-ease-standard);
+  }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__item svg {
+    width: calc(20 * var(--cv-dp));
+    height: calc(20 * var(--cv-dp));
+    flex: none;
+  }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__item:hover {
+    background: var(--cv-fill-1);
+    color: var(--cv-text-1);
+  }
+  /* Section active : barre dorée à gauche + fond léger (lisible sans couleur seule). */
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__item:is([aria-current="page"], .active) {
+    position: relative;
+    background: var(--cv-fill-2);
+    color: var(--cv-text-1);
+    font-weight: 650;
+  }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__item:is([aria-current="page"], .active) svg { color: var(--cv-accent); }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__item:focus-visible {
+    outline: none;
+    box-shadow: var(--cv-focus-ring-shadow);
+  }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__badge {
+    position: static;
+    margin-left: auto;
+  }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__foot {
+    padding-top: var(--cv-sp-2);
+    border-top: 1px solid var(--cv-stroke-1);
+  }
+
+  /* ── Contenu ──────────────────────────────────────────────────────────── */
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #main {
+    margin-left: var(--cv-nav-w);
+    /* Pas de transition sur margin-left (toute la page se recalculait à chaque image) :
+       plex-shell.js fait glisser le contenu avec un transform, le temps que le menu glisse. */
+    transition: none;
+  }
+
+  /* ── Barre du haut : recherche à gauche, actions et compte à droite ─── */
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar.cv-topbar,
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar.cv-topbar:is(.is-scrolled, .is-solid) {
+    /* La barre est positionnée dans #main (déjà décalé de la barre latérale). */
+    top: 0;
+    left: 0;
+    right: var(--cv-plx-sb, 0px);
+    width: auto;
+    max-width: none;
+    margin: 0;
+    transform: none;
+    height: calc(64 * var(--cv-dp));
+    display: flex;
+    justify-content: flex-start;
+    padding: 0 clamp(var(--cv-sp-4), 2.4vw, var(--cv-sp-8));
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--cv-sp-3);
+    border: 0;
+    border-bottom: 1px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    transition: background-color 220ms var(--cv-ease-standard), border-color 220ms var(--cv-ease-standard), backdrop-filter 220ms var(--cv-ease-standard);
+  }
+  html.cv-plx-scrolled:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar.cv-topbar {
+    background: color-mix(in srgb, var(--cv-bg) 82%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+    border-bottom-color: var(--cv-stroke-1);
+  }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar.cv-topbar::before { opacity: 0; }
+  /* La navigation est dans la barre latérale : on retire ses doublons du haut. */
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar :is(.cv-topnav, .cv-topbar__logo, .cv-topbar__menu, .cv-topbar__search) { display: none; }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar .cv-navigation-island { display: contents; }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar .topbar-left { flex: none; min-width: 0; }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar .topbar-right {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--cv-sp-2);
+  }
+  /* Champ de recherche toujours visible, comme une médiathèque. */
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar .topbar-center,
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar .topbar-center:focus-within {
+    position: static;
+    display: flex;
+    flex: 0 1 calc(520 * var(--cv-dp));
+    margin-right: auto;
+  }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar .cv-search,
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar .topbar-center:focus-within .cv-search {
+    width: 100%;
+    height: calc(40 * var(--cv-dp));
+    padding: 0 var(--cv-sp-4);
+    justify-content: flex-start;
+    border: 1px solid var(--cv-stroke-1);
+    border-radius: calc(12 * var(--cv-dp));
+    background: color-mix(in srgb, var(--cv-surface-2) 72%, transparent);
+    color: var(--cv-text-2);
+  }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar .cv-search:hover { border-color: var(--cv-stroke-2); }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar .cv-search:focus-within {
+    border-color: color-mix(in srgb, var(--cv-accent) 55%, transparent);
+    background: var(--cv-surface-2);
+    color: var(--cv-text-1);
+  }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar .cv-search input,
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar .cv-search:not(:focus-within) input {
+    position: static;
+    width: 100%;
+    opacity: 1;
+    cursor: text;
+  }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar .cv-search:not(:focus-within) .cv-search__kbd { display: inline-flex; }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar.search-focused.search-focused .cv-topnav { visibility: visible; }
+
+  /* Mini-lecteur musique / radio : centré sur la zone de contenu. */
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) :is(#music-bar, .rd-bar) {
+    margin-left: calc(var(--cv-nav-w) / 2);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Menu de gauche repliable + en-têtes de section qui se collent (js/plex-shell.js)
+   ═══════════════════════════════════════════════════════════════════════════ */
+html:not(.cv-plx) .cv-plx-railbtn { display: none !important; }
+@media (min-width: 1200px) {
+  html.cv-plx #topbar .cv-plx-railbtn {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: calc(40 * var(--cv-dp));
+    height: calc(40 * var(--cv-dp));
+    margin-right: var(--cv-sp-1);
+    border: 0;
+    border-radius: calc(10 * var(--cv-dp));
+    background: transparent;
+    color: var(--cv-text-2);
+    cursor: pointer;
+    transition: background-color 160ms var(--cv-ease-standard), color 160ms var(--cv-ease-standard);
+  }
+  html.cv-plx #topbar .cv-plx-railbtn:hover { background: var(--cv-fill-1); color: var(--cv-text-1); }
+  html.cv-plx #topbar .cv-plx-railbtn:focus-visible { outline: none; box-shadow: var(--cv-focus-ring-shadow); }
+  html.cv-plx #topbar .cv-plx-railbtn svg { width: calc(22 * var(--cv-dp)); height: calc(22 * var(--cv-dp)); }
+  html.cv-plx #topbar .cv-plx-railbtn__chev { transition: transform 280ms var(--cv-ease-standard); transform-origin: 14px 12px; }
+  html.cv-plx.cv-plx-rail-off #topbar .cv-plx-railbtn__chev { transform: scaleX(-1); }
+  html.cv-plx #topbar .topbar-left { display: flex; align-items: center; gap: var(--cv-sp-1); }
+
+  /* Menu caché : il glisse hors de l'écran, le contenu reprend toute la largeur. */
+  html.cv-plx.cv-plx-rail-off:not(.tv):not(.cv-rail-hidden):not(.cv-nx):not(#cv-x) { --cv-nav-w: 0px; }
+  html.cv-plx.cv-plx-rail-off:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar.cv-rail,
+  html.cv-plx.cv-plx-rail-off:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar.cv-rail:is(:hover, :focus-within, .is-open) {
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 280ms var(--cv-ease-standard), visibility 0s linear 280ms;
+  }
+  /* Sans le menu, le logo revient dans la barre du haut. */
+  html.cv-plx.cv-plx-rail-off:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar .cv-topbar__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cv-sp-2);
+    margin-right: var(--cv-sp-2);
+    animation: cv-plx-fade 240ms var(--cv-ease-standard);
+  }
+  html.cv-plx.cv-plx-rail-off body:not(#cv-x) #topbar .cv-topbar__word { color: var(--cv-gold, var(--cv-accent)); font-weight: 800; }
+
+  /* En-tête de section : il défile avec la page. */
+  html.cv-plx #views-wrap > .view > .cv-section-nav { position: relative !important; top: auto !important; }
+
+  /* ── Onglets de section dans la barre du haut (js/plex-shell.js) ───────── */
+  html.cv-tb:not(#cv-x) #views-wrap > .view > .cv-section-nav.cv-tb-host {
+    position: static !important; z-index: auto !important; isolation: auto !important; contain: none !important;
+    transform: none !important; translate: none !important; filter: none !important; will-change: auto !important; animation: none !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important;
+    min-height: 0 !important; padding-block: 0 !important; padding-inline: 0 !important;
+  }
+  html.cv-tb:not(#cv-x) #views-wrap > .view > .cv-section-nav.cv-tb-host::before,
+  html.cv-tb:not(#cv-x) #views-wrap > .view > .cv-section-nav.cv-tb-host::after { content: none !important; }
+  html.cv-tb:not(#cv-x) #views-wrap .cv-tb-host > :is(.cv-section-search, .cv-section-return, .cv-section-liquid-sheen) { display: none !important; }
+  /* La page ne doit ni déplacer les onglets ni les faire passer sous la barre du haut : pas de
+     contexte d'empilement sur la vue (un fondu « forwards » en crée un qui reste). */
+  html.cv-tb:not(#cv-x) #views-wrap > .view.active {
+    z-index: auto !important; isolation: auto !important; transform: none !important; translate: none !important; filter: none !important;
+    contain: none !important; will-change: auto !important; animation: cv-plx-fade .14s ease backwards !important;
+  }
+  html.cv-tb.cv-reduce-motion:not(#cv-x) #views-wrap > .view.active { animation: none !important; }
+
+  html.cv-tb:not(#cv-x) #views-wrap .view .cv-tb-bar {
+    position: fixed !important; z-index: calc(var(--cv-z-topbar) + 1) !important;
+    top: 0 !important; left: var(--cv-tb-x) !important; right: auto !important; bottom: auto !important;
+    display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; gap: 6px !important;
+    width: max-content !important; max-width: none !important; min-width: 0 !important; height: var(--cv-tb-h) !important;
+    margin: 0 !important; padding: 0 !important; overflow: visible !important;
+    border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important; transform: none !important; animation: none !important;
+  }
+  html.cv-tb:not(#cv-x) #views-wrap .view .cv-tb-bar > * { flex: none !important; }
+  html.cv-tb:not(#cv-x) #views-wrap .view .cv-tb-bar:not(.cvb) :is(.cvs-tabs, .clp-tabs) {
+    display: flex !important; gap: 4px !important; width: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important;
+    border: 0 !important; background: none !important; box-shadow: none !important;
+  }
+  html.cv-tb:not(#cv-x) #views-wrap .view .cv-tb-bar:not(.cvb) button {
+    display: inline-flex !important; flex: none !important; align-items: center; justify-content: center; gap: 8px;
+    height: calc(38 * var(--cv-dp)) !important; min-height: 0 !important; margin: 0 !important; padding: 0 14px !important;
+    border: 0 !important; border-radius: calc(10 * var(--cv-dp)) !important; background: transparent !important; box-shadow: none !important;
+    color: var(--cv-text-2) !important; font-size: calc(14 * var(--cv-dp)) !important; font-weight: 600 !important; line-height: 1 !important; white-space: nowrap;
+  }
+  html.cv-tb:not(#cv-x) #views-wrap .view .cv-tb-bar:not(.cvb) button:hover { background: var(--cv-surface-2) !important; color: var(--cv-text-1) !important; }
+  html.cv-tb:not(#cv-x) #views-wrap .view .cv-tb-bar:not(.cvb) button:is([aria-selected="true"], .active) { background: var(--cv-cta) !important; color: var(--cv-cta-ink) !important; }
+  html.cv-tb:not(#cv-x) #views-wrap .view .cv-tb-bar:not(.cvb) button:focus-visible { outline: 2px solid var(--cv-focus-ring) !important; outline-offset: -2px; }
+  html.cv-tb:not(#cv-x) #views-wrap .view .cv-tb-bar:not(.cvb) button::before,
+  html.cv-tb:not(#cv-x) #views-wrap .view .cv-tb-bar:not(.cvb) button::after { content: none !important; }
+  html.cv-tb:not(#cv-x) #views-wrap .view .cv-tb-bar:not(.cvb) button :is(svg, .cv-section-tab-icon, .cvs-count, [class*="count"]) { display: none !important; }
+  html.cv-tb:not(#cv-x) #views-wrap .view .cv-tb-bar:not(.cvb) [hidden] { display: none !important; }
+  html.cv-tb:not(#cv-x) #views-wrap .view .cv-tb-bar.cvb { gap: 8px !important; }
+  html.cv-tb:not(#cv-x) #views-wrap .view .cv-tb-bar.cvb :is(.cvb-btn, .cvb-link) { height: calc(38 * var(--cv-dp)); }
+  html.cv-tb:not(#cv-x) #views-wrap .view .cv-tb-bar.cvb .cvb-seg button { height: calc(30 * var(--cv-dp)); }
+  /* Ce qui ne rentre pas : invisible au bout de la barre, repris par « Plus ». */
+  html.cv-tb:not(#cv-x) #views-wrap .view .cv-tb-bar .cv-tb-over {
+    position: absolute !important; top: 13px; right: 0; visibility: hidden !important; pointer-events: none !important;
+  }
+  #cv-tb-more {
+    position: fixed; z-index: calc(var(--cv-z-topbar) + 1); top: calc((var(--cv-tb-h, 64px) - 38px) / 2); height: 38px; padding: 0 12px;
+    border: 0; border-radius: 10px; background: var(--cv-surface-2); color: var(--cv-text-1); font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  #cv-tb-more[hidden], html:not(.cv-tb) #cv-tb-more { display: none; }
+
+  /* La recherche se range à droite et laisse la place aux onglets. */
+  html.cv-tb body:not(.cv-search-open):not(#cv-x) #topbar .topbar-right { flex: 1 1 0 !important; min-width: 0; }
+  html.cv-tb body:not(.cv-search-open):not(#cv-x) #topbar .topbar-center {
+    position: static !important; inset: auto !important; transform: none !important; translate: none !important;
+    display: flex; flex: 1 1 0 !important; justify-content: flex-end !important; width: auto !important; min-width: 0; max-width: none !important;
+    margin: 0 var(--cv-sp-3) 0 var(--cv-tb-space) !important;
+  }
+  html.cv-tb body:not(.cv-search-open):not(#cv-x) #topbar .topbar-center .cv-search { max-width: calc(460 * var(--cv-dp)); }
+  html.cv-tb.cv-tb-icon body:not(.cv-search-open):not(#cv-x) #topbar .topbar-center .cv-search {
+    flex: none; width: calc(44 * var(--cv-dp)) !important; padding: 0 !important; justify-content: center !important;
+  }
+  html.cv-tb.cv-tb-icon body:not(.cv-search-open):not(#cv-x) #topbar .topbar-center .cv-search input {
+    position: absolute !important; width: 0 !important; min-width: 0; padding: 0 !important; opacity: 0 !important;
+  }
+  html.cv-tb.cv-tb-icon body:not(.cv-search-open):not(#cv-x) #topbar .topbar-center .cv-search :is(kbd, .cv-search__kbd, .cv-search__clear) { display: none !important; }
+  html.cv-tb.cv-plx-scrolled body:not(#cv-x) #topbar.cv-topbar { background: color-mix(in srgb, var(--cv-bg) 94%, transparent) !important; }
+  html.cv-tb body:is(.cv-search-open, .cv-actor-open) :is(.view .cv-tb-bar, #cv-tb-more),
+  html.cv-tb.cv-tb-moving body :is(.view .cv-tb-bar, #cv-tb-more) { visibility: hidden !important; }
+}
+@keyframes cv-plx-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html.cv-plx #sidebar.cv-rail, html.cv-plx #main, html.cv-plx #topbar .cv-topbar__logo { transition: none !important; animation: none !important; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Animations — sobres : une seule courbe de décélération, courtes, sans rebond.
+   Coupées sous « réduire les animations » (système ou réglage) et en mode perf.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (min-width: 1200px) {
+  /* Repère doré de la section active : pousse depuis le centre. */
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__item::before {
+    content: "";
+    position: absolute;
+    left: calc(4 * var(--cv-dp));
+    top: calc(10 * var(--cv-dp));
+    bottom: calc(10 * var(--cv-dp));
+    width: calc(3 * var(--cv-dp));
+    border-radius: 3px;
+    background: var(--cv-accent);
+    transform: scaleY(0);
+    transition: transform var(--cv-dur-slow, 240ms) var(--cv-ease-standard);
+  }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__item { position: relative; }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__item:is([aria-current="page"], .active)::before { transform: scaleY(1); }
+  /* Icône : glisse de 2 px au survol, se teinte quand la section est active. */
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__item svg {
+    transition: transform var(--cv-dur-base, 180ms) var(--cv-ease-standard), color var(--cv-dur-base, 180ms) var(--cv-ease-standard);
+  }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__item:hover svg { transform: translateX(calc(2 * var(--cv-dp))); }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__item:active { transform: scale(.98); }
+
+  /* Arrivée de la barre latérale (une fois, au chargement) : entrées en cascade. */
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar :is(.cv-rail__item, .cv-rail__section) {
+    animation: cv-plx-rail-in 360ms var(--cv-ease-standard) backwards;
+  }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__nav > :nth-child(-n+4)  { animation-delay: 40ms; }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__nav > :nth-child(n+5)   { animation-delay: 80ms; }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__nav > :nth-child(n+9)   { animation-delay: 120ms; }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__nav > :nth-child(n+14)  { animation-delay: 160ms; }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar .cv-rail__foot > *              { animation-delay: 200ms; }
+
+
+  /* Recherche : le champ s'éclaire doucement au focus. */
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar .cv-search {
+    transition: border-color var(--cv-dur-base, 180ms) var(--cv-ease-standard), background-color var(--cv-dur-base, 180ms) var(--cv-ease-standard), box-shadow var(--cv-dur-base, 180ms) var(--cv-ease-standard);
+  }
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #topbar .cv-search:focus-within {
+    box-shadow: 0 0 0 calc(4 * var(--cv-dp)) color-mix(in srgb, var(--cv-accent) 14%, transparent);
+  }
+}
+@keyframes cv-plx-rail-in { from { opacity: 0; transform: translateX(calc(-8 * var(--cv-dp))); } }
+@keyframes cv-plx-rise    { from { opacity: 0; transform: translateY(calc(12 * var(--cv-dp))); } }
+
+@media (prefers-reduced-motion: reduce) {
+  #sidebar :is(.cv-rail__item, .cv-rail__section), .view.active > * { animation: none !important; }
+  #sidebar .cv-rail__item::before, #sidebar .cv-rail__item svg { transition: none !important; }
+}
+html:is(.perf, .cv-reduce-motion) :is(#sidebar .cv-rail__item, #sidebar .cv-rail__section, .view.active > *),
+body.no-animations :is(#sidebar .cv-rail__item, #sidebar .cv-rail__section, .view.active > *) { animation: none !important; }
+
+/* Profil : « Calendrier » est rangé avec les actions de la couverture (js/calendar.js). */
+#view-profile:has(.pf-actions [data-view-calendar]) > [data-view-calendar] { display: none; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Recherche (ordinateur) : un seul champ — celui de la barre du haut, qui pilote
+   déjà les résultats — et une page en trois colonnes sous la barre, à côté du menu.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (min-width: 1200px) {
+  html.cv-plx #search-overlay.cv-search-panel {
+    top: calc(64 * var(--cv-dp)) !important;
+    left: var(--cv-nav-w) !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    border: 0 !important;
+    border-top: 1px solid var(--cv-stroke-1) !important;
+    border-radius: 0 !important;
+    background: var(--cv-bg) !important;
+    box-shadow: none !important;
+  }
+  html.cv-plx #search-overlay.so-visible { animation: cv-plx-search-in 220ms cubic-bezier(.2, .8, .2, 1); }
+  html.cv-plx #search-overlay .so-header { display: none !important; }
+  html.cv-plx #search-overlay .so-inner {
+    grid-template-columns: calc(210 * var(--cv-dp)) minmax(0, 1fr) minmax(calc(340 * var(--cv-dp)), calc(440 * var(--cv-dp))) !important;
+    gap: clamp(20px, 2vw, 40px) !important;
+    max-width: calc(1880 * var(--cv-dp));
+    height: 100% !important;
+    margin: 0 auto;
+    padding: clamp(20px, 2.2vw, 36px) clamp(20px, 2.4vw, 40px) 24px !important;
+  }
+  /* Catégories : une simple liste, comme le menu de gauche. */
+  html.cv-plx #search-overlay .cv-explorer__categories {
+    align-self: start;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  html.cv-plx #search-overlay .cv-explorer__heading {
+    margin: 0 0 12px 12px !important;
+    color: var(--cv-text-3) !important;
+    font-size: .72rem !important;
+    font-weight: 700 !important;
+    letter-spacing: .12em !important;
+    text-transform: uppercase;
+  }
+  html.cv-plx #search-overlay .cv-search-panel__chips { gap: 2px !important; }
+  html.cv-plx #search-overlay .cv-sr-chip {
+    height: calc(40 * var(--cv-dp)) !important;
+    padding: 0 12px !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    color: var(--cv-text-2) !important;
+    box-shadow: none !important;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+  html.cv-plx #search-overlay .cv-sr-chip:hover { background: var(--cv-fill-1) !important; color: var(--cv-text-1) !important; }
+  html.cv-plx #search-overlay .cv-sr-chip:is(.active, [aria-pressed="true"], [aria-selected="true"]) {
+    background: var(--cv-fill-2) !important;
+    color: var(--cv-text-1) !important;
+    font-weight: 650;
+  }
+  html.cv-plx #search-overlay .cv-sr-chip:is(.active, [aria-pressed="true"], [aria-selected="true"]) svg { color: var(--cv-accent); }
+  /* Résultats : toute la hauteur, défilement propre. */
+  html.cv-plx #search-overlay .cv-explorer__center { min-height: 0; height: 100%; }
+  html.cv-plx #search-overlay .cv-explorer__result-head h2 { font-size: 1.15rem !important; font-weight: 750 !important; letter-spacing: -.01em; }
+  html.cv-plx #search-overlay .cv-search-panel__results { scrollbar-width: thin; scrollbar-color: var(--cv-stroke-2) transparent; }
+  /* Aperçu : panneau calme à droite. */
+  html.cv-plx #search-overlay .cv-explorer__preview {
+    align-self: start;
+    max-height: 100%;
+    overflow: auto;
+    border: 1px solid var(--cv-stroke-1) !important;
+    border-radius: 18px !important;
+    background: var(--cv-surface-1) !important;
+    box-shadow: 0 24px 60px -36px #000 !important;
+  }
+  html.cv-plx #search-overlay .cv-explorer__preview-card { border: 0 !important; background: none !important; box-shadow: none !important; }
+}
+@keyframes cv-plx-search-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { html.cv-plx #search-overlay.so-visible { animation: none; } }
+/* Recherche ouverte : le bouton Retour de la barre du haut la referme (la recherche est dans la pile de navigation). */
+@media (min-width: 1200px) {
+  html.cv-plx body.cv-search-open #topbar #hdr-back-btn.hidden { display: inline-flex !important; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Barre de recherche : au centre de la barre du haut, plus généreuse, halo doré au focus.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (min-width: 1200px) {
+  html.cv-plx #topbar .topbar-center,
+  html.cv-plx #topbar .topbar-center:focus-within {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: clamp(320px, calc(100% - 640px), 620px) !important;
+    flex: none !important;
+    margin: 0 !important;
+    transition: width 320ms cubic-bezier(.2, .8, .2, 1) !important;
+  }
+  html.cv-plx #topbar .topbar-center:focus-within,
+  html.cv-plx body.cv-search-open #topbar .topbar-center { width: clamp(320px, calc(100% - 560px), 720px) !important; }
+  html.cv-plx #topbar .topbar-right { justify-content: flex-end !important; border-left: 0 !important; padding-left: 0 !important; }
+
+  html.cv-plx #topbar .cv-search,
+  html.cv-plx #topbar .topbar-center:focus-within .cv-search {
+    height: calc(44 * var(--cv-dp)) !important;
+    gap: 10px;
+    padding: 0 10px 0 16px !important;
+    border: 1px solid rgba(255, 255, 255, .08) !important;
+    border-radius: 14px !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .035)) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 10px 28px -16px rgba(0, 0, 0, .7) !important;
+  }
+  html.cv-plx #topbar .cv-search:hover { border-color: rgba(255, 255, 255, .14) !important; }
+  html.cv-plx #topbar .cv-search:focus-within,
+  html.cv-plx body.cv-search-open #topbar .cv-search {
+    border-color: color-mix(in srgb, var(--cv-accent) 55%, transparent) !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .05)), var(--cv-surface-1) !important;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cv-accent) 14%, transparent), 0 16px 40px -18px rgba(0, 0, 0, .8) !important;
+  }
+  html.cv-plx #topbar .cv-search__icon {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    color: var(--cv-text-3);
+    transition: color 200ms ease, transform 200ms ease;
+  }
+  html.cv-plx #topbar .cv-search:focus-within .cv-search__icon { color: var(--cv-accent); transform: scale(1.06); }
+  html.cv-plx #topbar .cv-search input {
+    font-size: .95rem !important;
+    font-weight: 500;
+    color: var(--cv-text-1) !important;
+    background: transparent !important;
+  }
+  html.cv-plx #topbar .cv-search input::placeholder { color: var(--cv-text-3); opacity: 1; }
+  html.cv-plx #topbar .cv-search__kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border: 1px solid var(--cv-stroke-2);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, .04);
+    color: var(--cv-text-3);
+    font: 600 11px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  html.cv-plx #topbar .cv-search:focus-within .cv-search__kbd { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.cv-plx #topbar .topbar-center, html.cv-plx #topbar .cv-search__icon { transition: none !important; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Intérieur du menu : en-tête aligné sur la barre du haut (64 px), titres de
+   section alignés sur les icônes, éléments un peu plus compacts, et quand la liste
+   dépasse : fondus en haut / en bas + fine barre de défilement au survol
+   (plex-shell.js pose data-fade-top / data-fade-bottom selon la position).
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (min-width: 1200px) {
+  html.cv-plx #sidebar.cv-rail { padding-top: 0 !important; padding-bottom: calc(10 * var(--cv-dp)) !important; }
+  html.cv-plx #sidebar .cv-rail__head {
+    height: calc(64 * var(--cv-dp)) !important;
+    margin-bottom: 0 !important;
+    padding: 0 calc(20 * var(--cv-dp)) !important;
+    border-bottom: 1px solid var(--cv-stroke-1);
+  }
+  html.cv-plx #sidebar .cv-rail__brand { gap: calc(10 * var(--cv-dp)); }
+  html.cv-plx #sidebar .cv-rail__logo { width: calc(28 * var(--cv-dp)); height: calc(28 * var(--cv-dp)); }
+  html.cv-plx #sidebar .cv-rail__wordmark { font-size: calc(17 * var(--cv-dp)); letter-spacing: -.01em; }
+
+  html.cv-plx #sidebar .cv-rail__nav {
+    --cv-fade-top: 0px;
+    --cv-fade-bottom: 0px;
+    padding: calc(6 * var(--cv-dp)) 0 calc(10 * var(--cv-dp)) !important;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+    overscroll-behavior: contain;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--cv-fade-top), #000 calc(100% - var(--cv-fade-bottom)), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--cv-fade-top), #000 calc(100% - var(--cv-fade-bottom)), transparent 100%);
+  }
+  html.cv-plx #sidebar .cv-rail__nav:is(:hover, :focus-within) { scrollbar-color: var(--cv-stroke-2) transparent; }
+  html.cv-plx #sidebar .cv-rail__nav[data-fade-top] { --cv-fade-top: calc(28 * var(--cv-dp)); }
+  html.cv-plx #sidebar .cv-rail__nav[data-fade-bottom] { --cv-fade-bottom: calc(36 * var(--cv-dp)); }
+
+  html.cv-plx #sidebar .cv-rail__section {
+    height: auto !important;
+    margin: calc(18 * var(--cv-dp)) 0 calc(6 * var(--cv-dp)) !important;
+    padding: 0 calc(22 * var(--cv-dp)) !important;
+    font-size: calc(10.5 * var(--cv-dp)) !important;
+    font-weight: 700;
+    letter-spacing: .14em !important;
+    color: var(--cv-text-3) !important;
+  }
+  html.cv-plx #sidebar .cv-rail__nav > .cv-rail__section:first-child { margin-top: calc(10 * var(--cv-dp)) !important; }
+  html.cv-plx #sidebar .cv-rail__item {
+    height: calc(38 * var(--cv-dp)) !important;
+    gap: calc(13 * var(--cv-dp)) !important;
+    font-size: calc(14 * var(--cv-dp));
+  }
+  html.cv-plx #sidebar .cv-rail__item svg { width: calc(19 * var(--cv-dp)) !important; height: calc(19 * var(--cv-dp)) !important; }
+  /* Actif : fond doré très léger + repère à l'intérieur de la pastille. */
+  html.cv-plx #sidebar .cv-rail__item:is([aria-current="page"], .active) {
+    background: linear-gradient(90deg, rgba(var(--cv-accent-rgb, 212, 170, 85), .16), rgba(var(--cv-accent-rgb, 212, 170, 85), .05)) !important;
+    color: var(--cv-text-1) !important;
+  }
+  html.cv-plx #sidebar .cv-rail__foot {
+    padding-top: calc(8 * var(--cv-dp)) !important;
+    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .18));
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Repère doré de la section active : toujours centré verticalement, à l'intérieur
+   de la pastille (shell.css posait top:50% + margin-top:-10px, qui s'additionnaient
+   avec top:10px et le collaient en haut). Vaut pour toutes les tailles hors TV.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html:not(.tv) #sidebar .cv-rail__item::before {
+  top: 50% !important;
+  bottom: auto !important;
+  left: calc(5 * var(--cv-dp)) !important;
+  height: calc(18 * var(--cv-dp)) !important;
+  margin-top: calc(-9 * var(--cv-dp)) !important;
+  border-radius: 3px !important;
+}
+html:not(.tv) #sidebar .cv-rail__item[aria-current="page"] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cv-accent) 20%, transparent) !important;
+}
+
+/* Paramètres et Administration : deux pages (même vue, rubriques triées). */
+#view-settings[data-mode="prefs"] .cvs-set-nav .cvs-admin-only,
+#view-settings[data-mode="admin"] .cvs-set-nav > :not(.cvs-admin-only),
+#view-settings[data-mode="admin"] .cvs-set-nav > .cvs-set-nav__label { display: none !important; }
+
+/* Menu de gauche en verre, comme la barre du haut. */
+@media (min-width: 1200px) {
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar.cv-rail,
+  html:not(.tv):not(.cv-rail-hidden):not(.cv-nx) body:not(#cv-x) #sidebar.cv-rail:is(:hover, :focus-within, .is-open) {
+    background: color-mix(in srgb, var(--cv-bg) 72%, transparent) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
+    border-right: 1px solid color-mix(in srgb, var(--cv-stroke-1) 80%, transparent);
+  }
+  html.cv-plx #sidebar .cv-rail__foot { background: transparent !important; }
+}

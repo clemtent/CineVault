@@ -1,0 +1,116 @@
+{
+  "lrc": "[00:10.000]Lumière Oh\n[00:10.500](Ah)\n[00:11.000]Un autre ciel\n[00:20.000]Reviens",
+  "plain": "",
+  "synced": true,
+  "lines": [
+    {
+      "id": "ttml-p0-v0",
+      "role": "lead",
+      "t": 10.0,
+      "text": "Lumière Oh",
+      "end": 18.0,
+      "words": [
+        {
+          "t": 10.0,
+          "text": "Lu",
+          "end": 11.0,
+          "group": 0
+        },
+        {
+          "t": 11.0,
+          "text": "mière ",
+          "end": 12.0,
+          "group": 0
+        },
+        {
+          "t": 12.0,
+          "text": "Oh",
+          "end": 17.0
+        }
+      ],
+      "agent": "v1"
+    },
+    {
+      "id": "ttml-p0-v1",
+      "role": "background",
+      "t": 10.5,
+      "text": "(Ah)",
+      "end": 13.5,
+      "words": [
+        {
+          "t": 10.5,
+          "text": "(Ah)",
+          "end": 13.5
+        }
+      ],
+      "agent": "v3",
+      "parent": "ttml-p0-v0",
+      "annotations": [
+        {
+          "text": "(Ah)",
+          "type": "parenthetical",
+          "presentationOnly": true
+        }
+      ]
+    },
+    {
+      "id": "ttml-p1-v0",
+      "role": "lead",
+      "t": 11.0,
+      "text": "Un autre ciel",
+      "end": 16.0,
+      "words": [
+        {
+          "t": 11.0,
+          "text": "Un ",
+          "end": 12.0
+        },
+        {
+          "t": 12.0,
+          "text": "autre ",
+          "end": 14.0
+        },
+        {
+          "t": 14.0,
+          "text": "ciel",
+          "end": 16.0
+        }
+      ],
+      "agent": "v2"
+    },
+    {
+      "id": "ttml-p2-v0",
+      "role": "lead",
+      "t": 20.0,
+      "text": "Reviens",
+      "end": 22.0,
+      "words": [
+        {
+          "t": 20.0,
+          "text": "Reviens",
+          "end": 22.0
+        }
+      ],
+      "agent": "v1"
+    }
+  ],
+  "sync_level": "word",
+  "source": "sidecar_ttml",
+  "agents": [
+    {
+      "id": "v1",
+      "type": "person",
+      "name": "Aurore"
+    },
+    {
+      "id": "v2",
+      "type": "person",
+      "name": "Léo"
+    },
+    {
+      "id": "v3",
+      "type": "group",
+      "name": "Chœur"
+    }
+  ]
+}

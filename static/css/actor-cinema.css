@@ -1,0 +1,279 @@
+/* CinéVault — page acteur : un grand portrait, l'essentiel, puis les affiches.
+   Une seule image de fond (rapide à afficher), aucun flou en direct. */
+#actor-overlay {
+  --cv-person-page-w: min(1320px, 100%);
+  --cv-person-inset: clamp(var(--cv-sp-5), 4vw, var(--cv-sp-12));
+  --cv-person-portrait: clamp(180px, 17vw, 260px);
+  --cv-person-card: clamp(132px, 11vw, 178px);
+  background: var(--cv-bg);
+}
+
+#actor-overlay .cv-person__scroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scroll-padding-top: calc(var(--cv-shell-top) + var(--cv-hit-min) + var(--cv-sp-4));
+  padding-bottom: calc(var(--cv-sp-12) + var(--cv-safe-bottom, 0px));
+}
+
+/* ── En-tête ── */
+#actor-overlay .cv-person__hero {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: calc(var(--cv-shell-top) + clamp(72px, 9vw, 130px)) 0 0;
+  text-align: left;
+}
+
+#actor-overlay .cv-person__backdrop {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: calc(var(--cv-shell-top) + clamp(300px, 34vw, 500px));
+  overflow: hidden;
+  filter: none;
+  transform: none;
+  opacity: .5;
+  z-index: var(--cv-dz-media);
+}
+#actor-overlay .cv-person__backdrop::after {
+  background: linear-gradient(0deg, var(--cv-bg) 2%, color-mix(in srgb, var(--cv-bg) 55%, transparent) 45%, transparent),
+    linear-gradient(90deg, var(--cv-bg), color-mix(in srgb, var(--cv-bg) 35%, transparent) 55%, transparent);
+}
+#actor-overlay .cv-person__scene { position: absolute; inset: 0; display: block; }
+#actor-overlay .cv-person__scene img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+
+#actor-overlay .cv-person__glass { position: relative; z-index: var(--cv-dz-text); width: var(--cv-person-page-w); margin: 0 auto; }
+#actor-overlay .cv-person__glass-reflection { display: none; }
+
+#actor-overlay .cv-person__profile {
+  display: grid;
+  grid-template-columns: var(--cv-person-portrait) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  column-gap: clamp(var(--cv-sp-6), 3vw, var(--cv-sp-10));
+  padding: 0 var(--cv-person-inset) var(--cv-sp-6);
+}
+
+#actor-overlay .cv-person__photo {
+  position: relative;
+  grid-row: 1 / 3;
+  width: var(--cv-person-portrait);
+  height: auto;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  background: var(--cv-surface-2);
+  box-shadow: 0 24px 60px rgb(0 0 0 / .55), inset 0 0 0 1px var(--cv-stroke-2);
+}
+#actor-overlay .cv-person__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+#actor-overlay .cv-person__photo:has(img) .cv-person__initials { visibility: hidden; }
+#actor-overlay .cv-person__initials { background: linear-gradient(160deg, var(--cv-surface-3), var(--cv-surface-1)); color: var(--cv-text-2); font: var(--cv-type-display); }
+
+#actor-overlay .cv-person__bar {
+  inset: calc(var(--cv-shell-top) + var(--cv-sp-3)) 0 auto;
+  height: auto;
+  padding: 0 var(--cv-person-inset);
+  z-index: var(--cv-dz-bar);
+}
+#actor-overlay .cv-person__back { border-color: var(--cv-stroke-2); border-radius: var(--cv-r-pill); background: var(--cv-surface-overlay); }
+
+#actor-overlay .cv-person__info { align-items: flex-start; gap: var(--cv-sp-3); width: 100%; max-width: 760px; margin: 0; }
+#actor-overlay .cv-person__kicker { color: var(--cv-accent); }
+#actor-overlay .cv-person__name {
+  max-width: 100%;
+  font: var(--cv-type-display);
+  font-size: clamp(34px, 4.6vw, 62px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -.028em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* Naissance, lieu, métier : une seule ligne de texte */
+#actor-overlay .cv-person__facts { display: flex; flex-wrap: wrap; row-gap: var(--cv-sp-1); max-width: 100%; order: 0; }
+#actor-overlay .cv-person__facts > .cv-person__meta { margin: 0; color: var(--cv-text-2); font: var(--cv-type-body-sm); }
+#actor-overlay .cv-person__facts > .cv-person__meta:not(.hidden) ~ .cv-person__meta::before { content: "·"; margin: 0 10px; opacity: .55; }
+
+#actor-overlay .cv-person__bio-wrap { order: 1; align-self: flex-start; margin: 0; max-width: 100%; gap: var(--cv-sp-1); }
+#actor-overlay .cv-person__bio { color: var(--cv-text-1); font: var(--cv-type-body); line-height: 1.6; -webkit-line-clamp: 3; line-clamp: 3; }
+#actor-overlay #actor-bio-more { align-self: flex-start; min-height: 32px; padding: 0; color: var(--cv-text-2); font: var(--cv-type-body-sm); font-weight: 700; }
+
+#actor-overlay .cv-person__summary {
+  grid-column: 2;
+  align-self: start;
+  justify-self: start;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cv-sp-2);
+  margin: var(--cv-sp-4) 0 0;
+  padding: 8px 16px;
+  border: 1px solid var(--cv-stroke-2);
+  border-radius: var(--cv-r-pill);
+  background: var(--cv-fill-1);
+  color: var(--cv-text-2);
+  font: var(--cv-type-body-sm);
+}
+#actor-overlay .cv-person__summary strong { margin: 0; color: var(--cv-text-1); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ── Onglets ── */
+#actor-overlay .cv-person__tabs {
+  position: relative;
+  top: auto;
+  z-index: var(--cv-dz-tabs);
+  display: flex;
+  justify-content: flex-start;
+  width: auto;
+  max-width: none;
+  gap: var(--cv-sp-6);
+  margin: 0 var(--cv-person-inset) var(--cv-sp-5);
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--cv-stroke-1);
+  border-radius: 0;
+  background: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+#actor-overlay .cv-person__tabs .cv-seg__item {
+  position: relative;
+  flex: none;
+  min-width: 0;
+  min-height: var(--cv-hit-min);
+  height: auto;
+  gap: var(--cv-sp-2);
+  padding: var(--cv-sp-3) 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--cv-text-2);
+  font: var(--cv-type-title);
+  scale: 1;
+  transition: color var(--cv-dur-fast) var(--cv-ease-standard);
+}
+#actor-overlay .cv-person__tabs .cv-seg__item::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--cv-accent);
+  transform: scaleX(0);
+  transition: transform var(--cv-dur-base) var(--cv-ease-standard);
+}
+#actor-overlay .cv-person__tabs .cv-seg__item[aria-selected="true"] { color: var(--cv-text-1); background: transparent; }
+#actor-overlay .cv-person__tabs .cv-seg__item[aria-selected="true"]::after { transform: scaleX(1); }
+#actor-overlay .cv-person__tabs .cv-seg__item:focus-visible { outline: none; box-shadow: inset 0 0 0 var(--cv-focus-ring-w) var(--cv-focus-ring); }
+#actor-overlay .cv-person__count { opacity: 1; color: var(--cv-text-3); font: var(--cv-type-caption); }
+
+/* ── Affiches ── */
+#actor-overlay .cv-person__section,
+#actor-overlay .cv-person__loading,
+#actor-overlay .cv-person__empty { width: var(--cv-person-page-w); margin-inline: auto; }
+
+#actor-overlay .cv-person__section { gap: var(--cv-sp-3); padding: 0 var(--cv-person-inset) var(--cv-sp-8); }
+#actor-overlay .cv-person__section-head { display: flex; align-items: center; justify-content: space-between; gap: var(--cv-sp-4); }
+#actor-overlay .cv-person__section-head .cv-detail__h { margin: 0; padding: 0; font: var(--cv-type-title-lg); color: var(--cv-text-1); }
+#actor-overlay .cv-person__all { display: none; }
+
+#actor-overlay .cv-person__grid {
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fill, minmax(var(--cv-person-card), 1fr));
+  gap: var(--cv-sp-6) var(--cv-sp-4);
+  min-width: 0;
+  overflow: visible;
+}
+#actor-overlay .cv-person__grid .cv-detail__card { position: relative; min-width: 0; gap: var(--cv-sp-2); transition: transform var(--cv-dur-base) var(--cv-ease-standard); }
+#actor-overlay .cv-person__grid .cv-detail__card-art { aspect-ratio: 2 / 3; border-radius: 12px; box-shadow: var(--cv-inner-outline); transition: box-shadow var(--cv-dur-base) var(--cv-ease-standard); }
+#actor-overlay .cv-person__grid .cv-detail__card-title { font: var(--cv-type-body-sm); font-weight: 700; }
+#actor-overlay .cv-person__grid .cv-detail__card-meta { font: var(--cv-type-caption); color: var(--cv-text-3); }
+
+#actor-overlay .cv-person__state {
+  position: absolute;
+  z-index: var(--cv-dz-text);
+  left: var(--cv-sp-2);
+  bottom: var(--cv-sp-2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cv-sp-1);
+  max-width: calc(100% - var(--cv-sp-4));
+  padding: var(--cv-sp-1) var(--cv-sp-2);
+  border-radius: var(--cv-r-pill);
+  background: var(--cv-surface-overlay);
+  color: var(--cv-text-1);
+  font: var(--cv-type-caption);
+}
+#actor-overlay .cv-person__state svg { width: var(--cv-icon-sm); height: var(--cv-icon-sm); flex: none; }
+#actor-overlay .cv-person__state.is-watched svg { color: var(--cv-watched); }
+#actor-overlay .cv-person__state.is-progress svg { color: var(--cv-accent); }
+#actor-overlay .cv-person__state-bar { width: var(--cv-sp-10); height: var(--cv-sp-1); overflow: hidden; background: var(--cv-progress-track-on-image); border-radius: var(--cv-r-xs); }
+#actor-overlay .cv-person__state-bar > span { display: block; width: calc(var(--p, 0) * 100%); height: 100%; background: var(--cv-progress); }
+
+#actor-overlay .cv-person__loading { padding: 0 var(--cv-person-inset); }
+#actor-overlay .cv-person__empty { padding: var(--cv-sp-12) var(--cv-person-inset); }
+
+@media (hover: hover) and (pointer: fine) {
+  #actor-overlay .cv-person__back:hover { background: var(--cv-surface-3); }
+  #actor-overlay .cv-person__tabs .cv-seg__item:not([aria-selected="true"]):hover { color: var(--cv-text-1); background: transparent; }
+  #actor-overlay .cv-person__grid .cv-detail__card:hover { z-index: 2; transform: translateY(-4px) scale(1.05); }
+  #actor-overlay .cv-person__grid .cv-detail__card:hover .cv-detail__card-art { box-shadow: 0 0 0 2px var(--cv-accent), 0 18px 36px rgb(0 0 0 / .55); }
+}
+
+/* ── Petits écrans ── */
+@media (max-width: 759px) {
+  #actor-overlay { --cv-person-portrait: 112px; --cv-person-card: 104px; }
+  #actor-overlay .cv-person__hero { padding-top: calc(var(--cv-shell-top) + 76px); }
+  #actor-overlay .cv-person__backdrop { height: calc(var(--cv-shell-top) + 260px); }
+  #actor-overlay .cv-person__profile { grid-template-rows: auto auto auto; column-gap: var(--cv-sp-4); align-items: center; }
+  #actor-overlay .cv-person__info { display: contents; }
+  #actor-overlay .cv-person__photo { grid-row: 1 / 3; grid-column: 1; }
+  #actor-overlay .cv-person__kicker { grid-column: 2; grid-row: 1; align-self: end; }
+  #actor-overlay .cv-person__name { grid-column: 2; grid-row: 2; align-self: start; margin-top: var(--cv-sp-1); font-size: clamp(24px, 7.4vw, 34px); }
+  #actor-overlay .cv-person__facts,
+  #actor-overlay .cv-person__bio-wrap,
+  #actor-overlay .cv-person__summary { grid-column: 1 / -1; margin-top: var(--cv-sp-4); }
+  #actor-overlay .cv-person__tabs { gap: var(--cv-sp-5); }
+  #actor-overlay .cv-person__grid { gap: var(--cv-sp-4) var(--cv-sp-3); }
+}
+
+#actor-overlay .cv-person__back:focus-visible { outline: none; box-shadow: var(--cv-focus-ring-shadow); }
+html.tv #actor-overlay .cv-person__grid .cv-detail__card:focus-visible .cv-detail__card-art { box-shadow: var(--cv-e-focus); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.perf):not(.tv):not(.reduce-motion) #actor-overlay.visible .cv-person__info { animation: cv-person-cinema-enter .35s var(--cv-ease-standard) both; }
+}
+@keyframes cv-person-cinema-enter {
+  from { opacity: 0; transform: translateY(var(--cv-sp-3)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+html:is(.tv,.perf,.cv-reduce-motion,.reduce-motion) #actor-overlay .cv-person__grid .cv-detail__card,
+body.no-animations #actor-overlay .cv-person__grid .cv-detail__card { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  #actor-overlay .cv-person__grid .cv-detail__card,
+  #actor-overlay .cv-person__tabs .cv-seg__item::after { transition: none; }
+  #actor-overlay .cv-person__grid .cv-detail__card:hover { transform: none; }
+}
+
+/* La barre est le même nœud que sur l'accueil. Au-dessus du portrait, elle reste
+   active même si la fiche qui se trouve derrière a rendu <main> inerte. */
+html:not(.tv) body.cv-actor-open:not(#cv-x) #topbar.cv-topbar {
+  z-index: calc(var(--cv-person-z) + 2);
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+body.cv-actor-open #search-overlay { z-index: calc(var(--cv-person-z) + 4); }
+body.cv-actor-open .cv-more-sheet { z-index: calc(var(--cv-person-z) + 5); }
+body.cv-actor-open .cv-tabbar { z-index: calc(var(--cv-person-z) + 1); }
+
+/* Le sélecteur d'id de cette feuille ne doit jamais rendre visibles les
+   panneaux, onglets ou métadonnées masqués par le contrôleur. */
+#actor-overlay [hidden],
+#actor-overlay .hidden { display: none; }

@@ -1,0 +1,7 @@
+/* Vitesse : le navigateur ne calcule que ce qui est à l'écran.
+   Les affiches d'une rangée hors écran ne coûtent plus rien (la piste coupe déjà
+   tout ce qui dépasse, donc rien ne change à l'œil). */
+#views-wrap .view .cv-row__viewport {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 330px;
+}

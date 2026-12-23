@@ -1,0 +1,97 @@
+/* Noir franc, et un seul style « choisi » partout : pastille blanche, encre noire.
+   Chargé en dernier. Le thème clair garde ses fonds ; la télé garde sa propre
+   sélection (chez elle, le blanc montre où est la télécommande). */
+
+/* ── Fonds : noir, plus de gris ─────────────────────────────────────────── */
+html[data-cv-color-scheme="dark"]:not(#cv-x) {
+  --cv-bg: #000000;
+  --cv-surface-1: #0C0C0D;
+  --cv-surface-2: #161618;
+  --cv-surface-3: #232326;
+  --cv-surface-overlay: rgba(0, 0, 0, .95);
+  --cv-surface-player: rgba(14, 14, 15, .94);
+  --cv-scrim: rgba(0, 0, 0, .86);
+  --cv-glass-bg: rgba(12, 12, 13, .86);
+  --cv-painted-bg: linear-gradient(155deg, #1B1B1E 0%, #0C0C0D 100%);
+  --cv-progress-track-on-image: rgba(0, 0, 0, .75);
+  --cv-grad-hero-bottom: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, .85) 22%, rgba(0, 0, 0, 0) 60%);
+  --cv-grad-hero-left: linear-gradient(90deg, rgba(0, 0, 0, .88) 0%, rgba(0, 0, 0, .55) 32%, rgba(0, 0, 0, 0) 60%);
+  --cv-grad-row-edge-start: linear-gradient(90deg, rgba(0, 0, 0, .85), rgba(0, 0, 0, 0));
+  --cv-grad-row-edge-end: linear-gradient(270deg, rgba(0, 0, 0, .85), rgba(0, 0, 0, 0));
+  --cv-grad-chipbar: linear-gradient(180deg, #000 70%, rgba(0, 0, 0, 0));
+  --cv-grad-still-watching: linear-gradient(90deg, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .85) 45%, rgba(0, 0, 0, .4) 100%);
+  --cv-grad-spot: linear-gradient(90deg, rgba(0, 0, 0, .96) 0%, rgba(0, 0, 0, .84) 30%, rgba(0, 0, 0, .35) 58%, rgba(0, 0, 0, 0) 78%),
+                  linear-gradient(0deg, rgba(0, 0, 0, .78) 0%, rgba(0, 0, 0, 0) 45%);
+  --cv-grad-spot-compact: linear-gradient(0deg, rgba(0, 0, 0, .97) 0%, rgba(0, 0, 0, .82) 48%, rgba(0, 0, 0, .15) 85%);
+  --cv-grad-ambiance: linear-gradient(180deg, rgba(0, 0, 0, .42) 0%, rgba(0, 0, 0, .68) 45%, rgba(0, 0, 0, .9) 100%),
+                      radial-gradient(120% 90% at 70% 15%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .55) 100%);
+  --cv-image-outline: 0 0 0 2px rgba(0, 0, 0, .72);
+  --cv-music-neutral-bg: #000000;
+  --cv-music-neutral-surface: #0C0C0D;
+  --cv-music-neutral-raised: #161618;
+  --cv-music-controls-glass: #0C0C0DED;
+  --cv-music-controls-panel: #161618;
+  --cv-music-gallery-depth-veil: linear-gradient(90deg, #000000B8, transparent 23% 78%, #0000009C), linear-gradient(0deg, #000, transparent 55%);
+  --cv-album-page-veil: linear-gradient(180deg, #00000048, #000000 92%);
+  --cv-album-page-panel: #161618DB;
+  --cv-panorama-bg: #000000;
+  --cv-panorama-panel: #0C0C0DED;
+  --cv-search-stage: #000000;
+  --cv-search-panel: #0E0E10;
+}
+html[data-cv-color-scheme="dark"] body:not(#cv-x) { background-color: #000; }
+.cv-appearance__choice:is([data-theme="dark"], [data-theme="console"]) .cv-appearance__sample { --cv-sample-bg: #000; --cv-sample-control: #161618; }
+
+/* ── « Choisi » : la pastille blanche ───────────────────────────────────── */
+html:not(.tv):not(#cv-x) body :is(
+  #sidebar .cv-rail__item:is([aria-current="page"], .active),
+  .cv-chip:is(.is-on, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]),
+  .cv-seg__item:is([aria-selected="true"], [aria-checked="true"], .active),
+  .cvs-tabs > :is([aria-selected="true"], .active),
+  .cvs-set-nav__item:is(.active, [aria-current="true"]),
+  .cvb-seg > button[aria-selected="true"], .cvb-link[aria-pressed="true"], .cvb-btn[aria-pressed="true"],
+  .cat-menu__item[aria-checked="true"], .cvf__chips button:is([aria-checked="true"], [aria-pressed="true"]),
+  .cv-sr-chip:is([aria-selected="true"], [aria-pressed="true"], .active),
+  .ytx-tabs button[aria-pressed="true"], .ytx-sorts button[aria-pressed="true"], .ytx-availability button[aria-pressed="true"],
+  .ytx-count-options button[aria-pressed="true"], .ytx-channel-chip[aria-pressed="true"],
+  .cv-pip-settings__modes button[aria-pressed="true"],
+  .auth-tab.active, .recap-period-btn.active, .mv-add-tab.active, .hdr-dd-item.active, .music-tab.active,
+  .mlc-letter[aria-pressed="true"], .mlc-picker-option:is(.is-active, [aria-selected="true"]),
+  .music-directory-sort-options > button[aria-selected="true"],
+  .music-album-edition-tools [data-cv-format-choice][aria-pressed="true"],
+  .plx-sub-presets [aria-pressed="true"], .plx-sub-effects button[aria-pressed="true"], .plx-btn--pill.is-on,
+  .cv-saga-score__nav button.is-selected, .cv-saga-score__layouts button.is-selected,
+  .cv-tabbar__item[aria-current="page"] .cv-tabbar__pill,
+  .cv-more-sheet__row[aria-current="page"]
+) {
+  background: var(--cv-cta) !important;
+  border-color: var(--cv-cta) !important;
+  color: var(--cv-cta-ink) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+/* Icônes, compteurs et sous-textes suivent l'encre de la pastille. */
+html:not(.tv):not(#cv-x) body :is(
+  #sidebar .cv-rail__item:is([aria-current="page"], .active),
+  .cv-chip:is(.is-on, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]),
+  .cv-seg__item:is([aria-selected="true"], [aria-checked="true"], .active),
+  .cvs-set-nav__item:is(.active, [aria-current="true"]),
+  .cat-menu__item[aria-checked="true"], .cvb-btn[aria-pressed="true"], .cv-more-sheet__row[aria-current="page"],
+  .cv-sr-chip:is([aria-selected="true"], [aria-pressed="true"], .active),
+  .ytx-channel-chip[aria-pressed="true"], .mlc-picker-option:is(.is-active, [aria-selected="true"])
+) :is(svg, span, small, strong, b, em) { color: inherit !important; }
+html:not(.tv):not(#cv-x) body :is(.cv-chip, .cv-seg__item):is(.is-on, .active, [aria-pressed="true"], [aria-selected="true"]) .cv-chip__count {
+  background: transparent !important; opacity: .65;
+}
+/* L'ancien repère doré (trait à gauche, soulignement) n'a plus lieu d'être. */
+html:not(.tv):not(#cv-x) body :is(#sidebar .cv-rail__item:is([aria-current="page"], .active), .cvb-link[aria-pressed="true"])::before,
+html:not(.tv):not(#cv-x) body .cvb-link[aria-pressed="true"]::after,
+html:not(.tv):not(#cv-x) body #view-settings .cvs-set-nav__item[aria-current="true"]::after { content: none !important; }
+/* Recherche ouverte : la page derrière n'est plus « choisie ». */
+html:not(.tv):not(#cv-x) body.cv-search-open #sidebar .cv-rail__item:is([aria-current="page"], .active) {
+  background: transparent !important; color: var(--cv-text-2) !important;
+}
+/* Cartes à choisir (thème, pochette) : contour blanc. */
+html:not(.tv):not(#cv-x) body :is(.cv-appearance__choice:has(input:checked), .cv-pip-choice.is-selected) {
+  border-color: var(--cv-cta) !important; box-shadow: 0 0 0 1px var(--cv-cta) !important;
+}

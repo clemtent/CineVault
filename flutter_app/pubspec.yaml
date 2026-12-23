@@ -1,0 +1,79 @@
+name: cinevault
+description: "CinéVault — films & séries (natif Flutter)"
+publish_to: 'none'
+version: 2.47.21+162
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  dio: ^5.7.0
+  shared_preferences: ^2.3.2
+  provider: ^6.1.2
+  cached_network_image: ^3.4.1
+  # Cache DISQUE des images (image_cache.dart) : déjà résolu par cached_network_image
+  # (même version dans pubspec.lock), déclaré en direct puisqu'on l'importe.
+  flutter_cache_manager: ^3.4.1
+  google_fonts: ^6.2.1
+  video_player: ^2.9.2
+  # Seek du direct au-delà de la durée connue à l'ouverture (retour en arrière TV) :
+  # déjà résolu par video_player (même version dans pubspec.lock).
+  video_player_platform_interface: ^6.7.0
+  chewie: ^1.8.5
+  wakelock_plus: ^1.2.5
+  flutter_chrome_cast: ^1.4.6
+  path_provider: ^2.1.5
+  flutter_local_notifications: ^20.1.0
+  image_picker: ^1.2.2
+  file_selector: ^1.1.0
+  google_mlkit_text_recognition: ^0.13.1
+  url_launcher: ^6.3.1
+  palette_generator: ^0.3.3+5
+  sensors_plus: ^6.1.1
+  audioplayers: ^6.1.0
+  audio_service: ^0.18.15
+  permission_handler: ^12.0.0
+  flutter_svg: ^2.0.10+1
+  record: ^6.0.0
+  webview_flutter: ^4.10.0
+  home_widget: ^0.7.0
+  speech_to_text: ^7.4.0
+  timezone: ^0.10.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/cinevault-mark.png
+    - assets/cinevault-logo.png
+    - assets/lyrics/
+    - assets/lyrics/js/
+    - assets/lyrics/css/
+    - assets/lyrics/vendor/spicy-motion/
+    - assets/lyrics/vendor/spicy-motion/source/
+    - assets/lyrics/vendor/spicy-motion/source/d3-ease-3.0.1/
+    - assets/media/
+    - assets/media/js/
+    - assets/media/css/
+    - assets/media/assets/saga-marks/
+    - assets/media/fonts/
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/cinevault-mark.png"
+  adaptive_icon_background: "#0A0E14"
+  adaptive_icon_foreground: "assets/cinevault-mark.png"
+  min_sdk_android: 24
+
+dependency_overrides:
+  # Patch CineVault : plus de seekTo(1) à la recréation de la surface vidéo (Android 9).
+  video_player_android:
+    path: third_party/video_player_android

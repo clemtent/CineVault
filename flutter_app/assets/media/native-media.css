@@ -1,0 +1,37 @@
+/* Seules l'intégration dans l'activité et les tailles tactiles diffèrent du web. */
+:root{--cv-shell-top:0px;--cv-tabbar-h:0px}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;src:url('fonts/InterVariable.woff2') format('woff2');font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--cv-text-1);font-family:Inter,system-ui,sans-serif}
+#views-wrap{height:100%;margin:0;padding:0;max-width:none;overflow:hidden}#view-music.view{position:relative;display:block;height:100%;width:100%;padding:16px 20px var(--native-bottom,24px);margin:0;overflow:auto;scrollbar-width:none;background:transparent}#view-music[hidden],#sagas-root[hidden]{display:none!important}
+#music-content{position:relative;z-index:1;max-width:1400px;margin:0 auto;min-height:100%}body[data-kind=music] #view-music:has(.music-album-panorama){background:transparent!important;padding-top:12px}#view-music .music-album-page-backdrop{inset:0;position:fixed}
+.native-collection-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.native-collection-actions button{min-height:44px}.native-track-more{border:0;background:transparent;color:var(--cv-text-2);font-size:20px;min-width:36px;min-height:40px;cursor:pointer}.native-track-more:focus-visible{outline:2px solid var(--cv-accent)}
+#sagas-root{height:100%;overflow:auto;padding:0 16px var(--native-bottom,24px);scrollbar-width:none}.native-sagas .uv-grid{display:flex;gap:24px;overflow:auto;scroll-snap-type:x proximity;padding:8px 0 24px}.native-sagas .uv-card{width:clamp(240px,29vw,350px);flex:0 0 clamp(240px,29vw,350px);scroll-snap-align:start}.native-sagas .uv-coffret__link{display:block}
+#sagas-root .uv-dossier{margin:0;min-height:100%;border:0;border-radius:0}.native-disc #view-music{display:flex;padding:0;align-items:center;justify-content:center;overflow:hidden}.native-disc #music-content{width:100%;height:100%;min-height:0;display:grid;place-items:center}.native-disc .music-album-physical{width:min(67vw,67vh);height:auto;margin:0;overflow:visible}.native-disc .music-album-scene{position:relative;aspect-ratio:1;perspective:1600px}.native-disc .music-album-physical[data-cv-media=cd]{width:min(60vw,60vh)}.native-disc .music-album-physical .malbum-cover{width:100%;height:100%}.native-disc .cv-edition-source,.native-disc .cv-edition-details,.native-disc .music-album-edition-tools{display:none!important}.native-disc .music-vinyl-record{animation:nativeDiscSpin 24s linear infinite;animation-play-state:paused}.native-disc[data-playing=true] .music-vinyl-record{animation-play-state:running}
+@keyframes nativeDiscSpin{to{rotate:360deg}}body[data-visible=false] *,html.cv-reduce-motion *{animation-play-state:paused!important}html.cv-reduce-motion *,body[data-visible=false] *{transition:none!important}
+.native-disc .cv-format-choices{position:absolute;top:0;right:0;z-index:4}.native-sagas .uv-coffret__film-name{pointer-events:none}
+@media(max-width:600px){#view-music.view{padding:8px 12px var(--native-bottom,24px)}.native-sagas .uv-card{width:260px;flex-basis:260px}#view-music .plrow{grid-template-columns:24px minmax(0,1fr) 44px 40px;gap:8px}#view-music .plrow-album{display:none}#view-music .plrow-tools{opacity:1}.native-collection-actions button{font-size:13px}.native-disc .music-album-physical{width:64vw}.native-disc .music-album-physical[data-cv-media=cd]{width:58vw}}
+html::before{display:none!important}
+#views-wrap>#view-music.view{animation:none;transition:none;padding:16px 20px var(--native-bottom,24px)!important;transform:none;opacity:1}
+#views-wrap>#view-music.view:has(.music-album-panorama){padding-top:24px!important}
+.native-disc #views-wrap>#view-music.view{padding:0!important;background:transparent!important}
+.native-disc .cv-music-gallery-bg,.native-disc .music-album-page-backdrop{display:none!important}
+.native-disc #music-content>.mlc-library{width:100%;height:100%;margin:0;padding:0;min-height:0}
+.native-disc .native-playing-shelf{border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;height:100%;display:flex;flex-direction:column}
+.native-disc .mlc-browser-stage{height:auto;flex:1;min-height:0;width:100%;overflow:visible}
+.native-disc .mlc-browser-album{--mlc-card-w:min(55vw,calc(100vh - 100px));left:46%;top:6%;transform:translateX(-50%) rotateY(-9deg);width:var(--mlc-card-w)}
+.native-disc .mlc-browser-actions{position:relative;display:flex;min-height:48px;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:0;padding:0 8px}
+.native-disc .mlc-wood-shelf,.native-disc .mlc-browser-stage::before,.native-disc .mlc-browser-stage::after,.native-disc .cv-cd-art-note{display:none!important}
+.native-disc .mlc-vinyl-record{animation:nativeDiscSpin 24s linear infinite;animation-play-state:paused}
+.native-disc[data-playing=true] .mlc-vinyl-record{animation-play-state:running}
+.native-disc .mlc-browser-album[data-cv-media=cd]{--mlc-card-w:min(52vw,calc(100vh - 100px));left:57%}
+.native-disc .cv-edition-format-switch{margin:0}
+.native-disc .native-playing-shelf::before,.native-disc .native-playing-shelf::after{display:none}
+.native-disc .mlc-browser-stage,.native-disc .mlc-browser-album.cv-cd-shell{perspective:2400px;perspective-origin:50% 50%}
+.native-disc .mlc-browser-album[data-cv-media=cd]:is([data-cv-case-open=true],:hover:not([data-cv-case-open=false]),:focus-visible:not([data-cv-case-open=false])){--mlc-card-w:min(39vw,calc(100vh - 120px));left:66%;top:14%}
+.native-disc .mlc-browser-album{transition:transform .7s cubic-bezier(.2,.8,.2,1),width .7s cubic-bezier(.2,.8,.2,1),left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1)}
+#view-music .plrow-tools:has(.native-track-more)>.plrow-btn{display:none}
+@media(max-width:600px){#views-wrap>#view-music.view{padding:10px 12px var(--native-bottom,24px)!important}.native-disc .mlc-browser-album{--mlc-card-w:min(55vw,calc(100vh - 86px))}.native-disc .mlc-browser-album[data-cv-media=cd]{--mlc-card-w:min(52vw,calc(100vh - 86px))}}
+@media(max-height:230px){.native-disc .mlc-browser-actions{display:none}.native-disc .mlc-browser-album{--mlc-card-w:min(55vw,calc(100vh - 24px))}.native-disc .mlc-browser-album[data-cv-media=cd]{--mlc-card-w:min(52vw,calc(100vh - 28px))}.native-disc .mlc-browser-album[data-cv-media=cd]:is([data-cv-case-open=true],:hover:not([data-cv-case-open=false]),:focus-visible:not([data-cv-case-open=false])){--mlc-card-w:min(39vw,calc(100vh - 44px));top:14%}}
+#view-music .pl-head .pl-new{min-width:0;max-width:100%;width:100%;display:flex;gap:8px}
+#view-music .pl-head .pl-new>.cv-field{flex:1;min-width:0}
+#view-music .pl-head .pl-new input{width:100%;min-width:0}

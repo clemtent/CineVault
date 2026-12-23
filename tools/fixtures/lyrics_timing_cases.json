@@ -1,0 +1,48 @@
+[
+  {
+    "name": "standard_offset_stable_repeat",
+    "input": "[ar:NOVA]\n[offset:500]\n[00:02.00]B\n[00:01.000][00:03.00]A",
+    "level": "line",
+    "lines": [{"t":0.5,"text":"A","end":1.5},{"t":1.5,"text":"B","end":2.5},{"t":2.5,"text":"A"}]
+  },
+  {
+    "name": "enhanced_offset_repeated_chorus",
+    "input": "[offset:-250]\n[00:10.00][00:20.00]<00:10.00>Bon<00:10.50>jour <00:11.00>toi<00:12.00>",
+    "level": "word",
+    "lines": [
+      {"t":10.25,"text":"Bonjour toi","end":12.25,"words":[{"t":10.25,"text":"Bon","end":10.75,"group":0},{"t":10.75,"text":"jour ","end":11.25,"group":0},{"t":11.25,"text":"toi","end":12.25}]},
+      {"t":20.25,"text":"Bonjour toi","end":22.25,"words":[{"t":20.25,"text":"Bon","end":20.75,"group":0},{"t":20.75,"text":"jour ","end":21.25,"group":0},{"t":21.25,"text":"toi","end":22.25}]}
+    ]
+  },
+  {
+    "name": "standard_does_not_invent_words",
+    "input": "[00:01.00]Hello world\n[00:03.00]Again",
+    "level": "line",
+    "lines": [{"t":1,"text":"Hello world","end":3},{"t":3,"text":"Again"}]
+  },
+  {
+    "name": "plain_unicode_metadata",
+    "input": "[ar:NOVA]\nBonjour\nL’e\u0301te\u0301 s’approche",
+    "level": "none",
+    "plain": "Bonjour\nL’été s’approche",
+    "lines": [{"t":-1,"text":"Bonjour"},{"t":-1,"text":"L’été s’approche"}]
+  },
+  {
+    "name": "empty_cue_is_real_boundary",
+    "input": "[00:01.00]Hi\n[00:02.00]\n[00:03.00]Bye",
+    "level": "line",
+    "lines": [{"t":1,"text":"Hi","end":2},{"t":2,"text":"","end":3},{"t":3,"text":"Bye"}]
+  },
+  {
+    "name": "unknown_final_word_end",
+    "input": "[00:05.500]<00:05.500>Encore <00:06.000>un instant",
+    "level": "word",
+    "lines": [{"t":5.5,"text":"Encore un instant","words":[{"t":5.5,"text":"Encore ","end":6},{"t":6,"text":"un instant"}]}]
+  },
+  {
+    "name": "parenthetical_presentation_without_invented_backing_time",
+    "input": "[00:01]Traverse la ville (ah)",
+    "level": "line",
+    "lines": [{"t":1,"text":"Traverse la ville (ah)","annotations":[{"text":"(ah)","type":"parenthetical","presentationOnly":true}]}]
+  }
+]

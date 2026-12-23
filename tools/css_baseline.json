@@ -1,0 +1,76 @@
+{
+  "files": {
+    "auth.css": {
+      "important": 10,
+      "color_literals": 13,
+      "backdrop": 0,
+      "zindex_literal": 5,
+      "font_size_lit": 0,
+      "lines": 111
+    },
+    "bubbles.css": {
+      "important": 5,
+      "color_literals": 49,
+      "backdrop": 8,
+      "zindex_literal": 6,
+      "font_size_lit": 6,
+      "lines": 205
+    },
+    "cv-legacy.css": {
+      "important": 0,
+      "color_literals": 2,
+      "backdrop": 0,
+      "zindex_literal": 0,
+      "font_size_lit": 0,
+      "lines": 43
+    },
+    "detail.css": {
+      "important": 13,
+      "color_literals": 61,
+      "backdrop": 6,
+      "zindex_literal": 0,
+      "font_size_lit": 8,
+      "lines": 193
+    },
+    "fonts.css": {
+      "important": 0,
+      "color_literals": 0,
+      "backdrop": 0,
+      "zindex_literal": 0,
+      "font_size_lit": 0,
+      "lines": 7
+    },
+    "motion.css": {
+      "important": 18,
+      "color_literals": 7,
+      "backdrop": 0,
+      "zindex_literal": 2,
+      "font_size_lit": 0,
+      "lines": 175
+    },
+    "style.css": {
+      "important": 670,
+      "color_literals": 2842,
+      "backdrop": 216,
+      "zindex_literal": 169,
+      "font_size_lit": 795,
+      "lines": 9162
+    },
+    "tokens.css": {
+      "important": 0,
+      "color_literals": 0,
+      "backdrop": 10,
+      "zindex_literal": 0,
+      "font_size_lit": 0,
+      "lines": 747
+    }
+  },
+  "total": {
+    "important": 716,
+    "color_literals": 2974,
+    "backdrop": 240,
+    "zindex_literal": 182,
+    "font_size_lit": 809
+  },
+  "legacy_accent": 12
+}
